@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="es">
+<!--
+╔══════════════════════════════════════════════════════════════════════╗
+║  clientes.html — Módulo de Clientes MARCOM                          ║
+║  Módulo  : Marketing y Comercial · ERP ADSO 3171727                 ║
+║  Versión : 1.0                                                       ║
+║                                                                      ║
+║  ESTRUCTURA                                                          ║
+║  ── KPIs (4 tarjetas)                                               ║
+║  ── Toolbar (buscar, filtros, exportar, nuevo)                       ║
+║  ── Bulk action bar (selección múltiple)                             ║
+║  ── Tabla de clientes (ordenable, paginada)                          ║
+║  ── Drawer lateral (resumen rápido)                                  ║
+║  ── Modal nuevo cliente                                              ║
+╚══════════════════════════════════════════════════════════════════════╝
+-->
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta http-equiv="Cache-Control" content="no-store"/>
+  <title>Clientes · MARCOM</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/clientes.css"/>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- ═══════════════════════════════════════════════════════
+       SIDEBAR
+  ═══════════════════════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Navegación principal">
+
+    <div class="sb-brand">
+      <div class="sb-brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="18" y1="20" x2="18" y2="10"/>
+          <line x1="12" y1="20" x2="12" y2="4"/>
+          <line x1="6"  y1="20" x2="6"  y2="14"/>
+        </svg>
+      </div>
+      <div class="sb-brand-text">
+        <span class="sb-brand-name">MARCOM</span>
+        <span class="sb-brand-sub">Marketing &amp; Comercial</span>
+      </div>
+    </div>
+
+    <nav class="sb-nav" id="sb-nav" aria-label="Menú principal">
+      <!-- init.js inyecta aquí -->
+    </nav>
+
+    <div class="sb-footer">
+      <div class="sb-user">
+        <div class="sb-avatar" data-user-avatar>AD</div>
+        <div class="sb-user-text">
+          <span class="sb-user-name" data-user-name>Cargando...</span>
+          <span class="sb-user-role" data-user-role></span>
+        </div>
+      </div>
+      <button class="sb-logout" id="btn-logout" aria-label="Cerrar sesión" title="Cerrar sesión">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════════════════
+       MAIN WRAP
+  ═══════════════════════════════════════════════════════ -->
+  <div class="main-wrap">
+
+    <!-- HEADER -->
+    <header class="app-header" role="banner">
+      <button class="mob-menu-btn" id="mob-menu-btn" aria-label="Abrir menú" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6"  x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <nav class="hdr-breadcrumb" aria-label="Breadcrumb">
+        <span class="bc-root">MARCOM</span>
+        <span class="bc-sep">›</span>
+        <span class="bc-current" aria-current="page">Clientes</span>
+      </nav>
+
+      <div class="hdr-spacer"></div>
+
+      <div class="hdr-actions">
+        <span class="date-badge" id="date-badge"></span>
+        <button class="hdr-icon-btn" id="btn-notif" aria-label="Notificaciones">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span class="notif-dot" id="notif-dot"></span>
+        </button>
+        <button class="hdr-icon-btn" id="btn-dark" aria-label="Cambiar tema">
+          <svg id="dark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="main-content" role="main">
+
+      <!-- ── Encabezado de página ──────────────────────────── -->
+      <div class="page-header anim anim-1">
+        <div>
+          <h1 class="page-title">Clientes</h1>
+          <p class="page-sub" id="page-sub">Cargando...</p>
+        </div>
+        <div class="page-actions">
+          <button class="btn-export" id="btn-exportar" aria-label="Exportar CSV">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            Exportar
+          </button>
+          <button class="btn-primary" id="btn-nuevo-cliente">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="12" y1="5" x2="12" y2="19"/>
+              <line x1="5"  y1="12" x2="19" y2="12"/>
+            </svg>
+            Nuevo Cliente
+          </button>
+        </div>
+      </div>
+
+      <!-- ── KPIs ─────────────────────────────────────────── -->
+      <div class="kpis-grid" id="kpis-clientes" aria-label="KPIs de clientes">
+        <!-- render.js inyecta aquí -->
+      </div>
+
+      <!-- ── Toolbar de búsqueda y filtros ────────────────── -->
+      <div class="clientes-toolbar anim anim-3">
+
+        <div class="search-wrap">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input type="text" class="search-input" id="search-clientes"
+                 placeholder="Buscar cliente, empresa, ciudad..."
+                 aria-label="Buscar clientes"/>
+        </div>
+
+        <select class="filter-select" id="filter-estado" aria-label="Filtrar por estado">
+          <option value="">Todos los estados</option>
+          <option value="activo">Activo</option>
+          <option value="inactivo">Inactivo</option>
+        </select>
+
+        <select class="filter-select" id="filter-tamano" aria-label="Filtrar por tamaño">
+          <option value="">Tamaño empresa</option>
+          <option value="Pequeña">Pequeña</option>
+          <option value="Mediana">Mediana</option>
+          <option value="Grande">Grande</option>
+        </select>
+
+        <select class="filter-select" id="filter-responsable" aria-label="Filtrar por responsable">
+          <option value="">Responsable</option>
+          <!-- init.js inyecta las opciones -->
+        </select>
+
+      </div>
+
+      <!-- ── Bulk action bar ──────────────────────────────── -->
+      <div class="bulk-bar" id="bulk-bar" role="toolbar" aria-label="Acciones de selección múltiple">
+        <span class="bulk-count" id="bulk-count">0 seleccionados</span>
+        <button class="btn-bulk" id="btn-bulk-email" aria-label="Enviar email masivo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+            <polyline points="22,6 12,13 2,6"/>
+          </svg>
+          Email masivo
+        </button>
+        <button class="btn-bulk" id="btn-bulk-export" aria-label="Exportar seleccionados">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="7 10 12 15 17 10"/>
+            <line x1="12" y1="15" x2="12" y2="3"/>
+          </svg>
+          Exportar
+        </button>
+        <button class="btn-bulk" id="btn-bulk-deselect" aria-label="Deseleccionar todo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6"  y1="6" x2="18" y2="18"/>
+          </svg>
+          Cancelar
+        </button>
+      </div>
+
+      <!-- ── Tabla de Clientes ─────────────────────────────── -->
+      <div class="table-card anim anim-4">
+        <div class="table-scroll">
+          <table class="clientes-table" aria-label="Lista de clientes">
+            <thead>
+              <tr>
+                <th class="col-check">
+                  <input type="checkbox" id="select-all" class="row-checkbox" aria-label="Seleccionar todos"/>
+                </th>
+                <th class="th-sortable" data-col="nombre">
+                  Cliente
+                  <span class="th-sort-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <polyline points="18 15 12 9 6 15"/>
+                    </svg>
+                  </span>
+                </th>
+                <th class="th-sortable" data-col="empresa">
+                  Empresa
+                  <span class="th-sort-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <polyline points="18 15 12 9 6 15"/>
+                    </svg>
+                  </span>
+                </th>
+                <th class="th-sortable" data-col="ciudad">
+                  Ciudad
+                  <span class="th-sort-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <polyline points="18 15 12 9 6 15"/>
+                    </svg>
+                  </span>
+                </th>
+                <th>Segmentos</th>
+                <th class="th-sortable" data-col="valor">
+                  Valor Cliente
+                  <span class="th-sort-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <polyline points="18 15 12 9 6 15"/>
+                    </svg>
+                  </span>
+                </th>
+                <th class="th-sortable" data-col="ultimaCompra">
+                  Última Compra
+                  <span class="th-sort-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                      <polyline points="18 15 12 9 6 15"/>
+                    </svg>
+                  </span>
+                </th>
+                <th>Estado</th>
+                <th>Responsable</th>
+                <th style="width:80px"></th>
+              </tr>
+            </thead>
+            <tbody id="clientes-tbody">
+              <tr>
+                <td colspan="10" style="text-align:center;padding:40px;color:var(--text-muted)">
+                  Cargando clientes...
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Footer tabla -->
+        <div class="table-card-footer">
+          <span id="tabla-count-footer">Mostrando todos los clientes</span>
+          <div class="pagination" role="navigation" aria-label="Paginación">
+            <button class="pg-btn" aria-label="Anterior">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15 18 9 12 15 6"/>
+              </svg>
+            </button>
+            <button class="pg-btn pg-active">1</button>
+            <button class="pg-btn">2</button>
+            <button class="pg-btn">3</button>
+            <button class="pg-btn" aria-label="Siguiente">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9 18 15 12 9 6"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div><!-- /main-wrap -->
+</div><!-- /app-shell -->
+
+
+<!-- ═══════════════════════════════════════════════════════
+     DRAWER LATERAL — RESUMEN RÁPIDO DEL CLIENTE
+═══════════════════════════════════════════════════════ -->
+<div class="drawer-overlay" id="drawer-overlay" aria-hidden="true"></div>
+
+<aside class="cliente-drawer" id="cliente-drawer"
+       role="complementary" aria-label="Resumen del cliente" aria-hidden="true">
+
+  <!-- Header del drawer -->
+  <div class="drawer-header">
+    <div class="drawer-id-wrap">
+      <div class="drawer-avatar av-blue" id="d-avatar">CM</div>
+      <div>
+        <h2 class="drawer-name" id="d-nombre">Nombre del cliente</h2>
+        <p class="drawer-empresa" id="d-empresa">Empresa · Ciudad</p>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
+      <span class="badge badge-success" id="d-estado">Activo</span>
+      <button class="drawer-close-btn" id="drawer-close-btn" aria-label="Cerrar drawer">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6"  y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Stats rápidos -->
+  <div class="drawer-stats">
+    <div class="dstat-item">
+      <span class="dstat-label">Valor Cliente</span>
+      <span class="dstat-val dv-green" id="d-valor">—</span>
+    </div>
+    <div class="dstat-item">
+      <span class="dstat-label">Facturas</span>
+      <span class="dstat-val dv-blue" id="d-facturas">—</span>
+    </div>
+    <div class="dstat-item">
+      <span class="dstat-label">Última Compra</span>
+      <span class="dstat-val" id="d-ultima">—</span>
+    </div>
+  </div>
+
+  <!-- Acciones rápidas -->
+  <div class="drawer-quick-actions">
+    <button class="qa-btn qa-email" title="Enviar email">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+        <polyline points="22,6 12,13 2,6"/>
+      </svg>
+      Email
+    </button>
+    <button class="qa-btn qa-call" title="Llamar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      Llamar
+    </button>
+    <button class="qa-btn qa-whatsapp" title="WhatsApp">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+      </svg>
+      WhatsApp
+    </button>
+  </div>
+
+  <!-- Body del drawer -->
+  <div class="drawer-body">
+
+    <!-- Resumen info -->
+    <div class="drawer-section">
+      <h4 class="drawer-section-title">Información</h4>
+      <div class="info-list" id="d-info-list">
+        <!-- render.js inyecta aquí -->
+      </div>
+    </div>
+
+    <!-- Segmentación -->
+    <div class="drawer-section">
+      <h4 class="drawer-section-title">Segmentación</h4>
+      <div class="seg-chips" id="d-segmentos">
+        <!-- render.js inyecta aquí -->
+      </div>
+    </div>
+
+    <!-- Actividad reciente -->
+    <div class="drawer-section">
+      <h4 class="drawer-section-title">Actividad Reciente</h4>
+      <div class="activity-list" id="d-actividad">
+        <!-- render.js inyecta aquí -->
+      </div>
+    </div>
+
+  </div><!-- /drawer-body -->
+
+  <!-- Footer: ir al perfil completo -->
+  <div class="drawer-footer">
+    <a href="cliente-perfil.html" class="btn-ver-perfil" id="btn-ver-perfil">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+        <circle cx="12" cy="7" r="4"/>
+      </svg>
+      Ver Perfil Completo
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" style="width:14px;height:14px;margin-left:auto">
+        <polyline points="9 18 15 12 9 6"/>
+      </svg>
+    </a>
+  </div>
+
+</aside>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     MODAL — NUEVO CLIENTE
+═══════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-overlay" aria-hidden="true" role="dialog">
+  <div class="modal" role="document">
+
+    <div class="modal-header">
+      <h3 class="modal-title">Nuevo Cliente</h3>
+      <button class="modal-close" id="modal-close" aria-label="Cerrar modal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6"  y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="modal-body">
+      <div class="form-grid">
+
+        <!-- Nombre -->
+        <div class="form-group">
+          <label class="form-label" for="form-nombre">Nombre *</label>
+          <input type="text" class="form-input" id="form-nombre" placeholder="Juan Pérez" required/>
+        </div>
+
+        <!-- Cargo -->
+        <div class="form-group">
+          <label class="form-label" for="form-cargo">Cargo</label>
+          <input type="text" class="form-input" id="form-cargo" placeholder="Gerente de Compras"/>
+        </div>
+
+        <!-- Email -->
+        <div class="form-group">
+          <label class="form-label" for="form-email">Email *</label>
+          <input type="email" class="form-input" id="form-email" placeholder="contacto@empresa.co" required/>
+        </div>
+
+        <!-- Teléfono -->
+        <div class="form-group">
+          <label class="form-label" for="form-tel">Teléfono</label>
+          <input type="tel" class="form-input" id="form-tel" placeholder="3001234567"/>
+        </div>
+
+        <!-- Empresa -->
+        <div class="form-group">
+          <label class="form-label" for="form-empresa">Empresa *</label>
+          <input type="text" class="form-input" id="form-empresa" placeholder="ACME S.A." required/>
+        </div>
+
+        <!-- Ciudad -->
+        <div class="form-group">
+          <label class="form-label" for="form-ciudad">Ciudad</label>
+          <input type="text" class="form-input" id="form-ciudad" placeholder="Bogotá"/>
+        </div>
+
+        <!-- Industria -->
+        <div class="form-group">
+          <label class="form-label" for="form-industria">Industria</label>
+          <select class="form-select" id="form-industria">
+            <option value="">Seleccionar...</option>
+            <option>Tecnología</option>
+            <option>Manufactura</option>
+            <option>Consultoría</option>
+            <option>Distribución</option>
+            <option>Construcción</option>
+            <option>Retail</option>
+            <option>Logística</option>
+            <option>Finanzas</option>
+            <option>Otro</option>
+          </select>
+        </div>
+
+        <!-- Tamaño -->
+        <div class="form-group">
+          <label class="form-label" for="form-tamano">Tamaño empresa</label>
+          <select class="form-select" id="form-tamano">
+            <option value="">Seleccionar...</option>
+            <option>Pequeña</option>
+            <option>Mediana</option>
+            <option>Grande</option>
+          </select>
+        </div>
+
+        <!-- Responsable -->
+        <div class="form-group">
+          <label class="form-label" for="form-responsable">Responsable</label>
+          <select class="form-select" id="form-responsable">
+            <option value="">Seleccionar...</option>
+            <option>Ana Torres</option>
+            <option>Pedro Ruiz</option>
+            <option>Luis Mora</option>
+          </select>
+        </div>
+
+        <!-- Fuente -->
+        <div class="form-group">
+          <label class="form-label" for="form-fuente">Fuente</label>
+          <select class="form-select" id="form-fuente">
+            <option value="">Seleccionar...</option>
+            <option>Referido</option>
+            <option>Email Mkt</option>
+            <option>LinkedIn</option>
+            <option>Instagram</option>
+            <option>Web Orgánico</option>
+            <option>Otro</option>
+          </select>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-secondary" id="btn-cancelar">Cancelar</button>
+      <button class="btn-primary"   id="btn-guardar">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <polyline points="20 6 9 17 4 12"/>
+        </svg>
+        Guardar Cliente
+      </button>
+    </div>
+
+  </div>
+</div>
+
+<!-- Overlays globales -->
+<div class="sb-overlay"      id="sb-overlay"      aria-hidden="true"></div>
+<div class="toast-container" id="toast-container" role="status" aria-live="polite"></div>
+
+
+<!-- ═══════════════════════════════════════════════════════
+     SCRIPTS
+═══════════════════════════════════════════════════════ -->
+<script src="../js/font.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/dashboard/config.js"></script>
+<script src="../js/clientes/data.js"></script>
+<script src="../js/clientes/render.js"></script>
+<script src="../js/clientes/init.js"></script>
+
+</body>
+</html>

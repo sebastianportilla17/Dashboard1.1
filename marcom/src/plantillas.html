@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="es">
+<!--
+╔══════════════════════════════════════════════════════════════════════╗
+║  plantillas.html — Módulo Plantillas de Correo                      ║
+║  Módulo  : Marketing y Comercial · ERP ADSO 3171727                 ║
+║  Versión : 1.0                                                       ║
+║                                                                      ║
+║  Persistencia: localStorage('marcom-plantillas')                    ║
+╚══════════════════════════════════════════════════════════════════════╝
+-->
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta http-equiv="Cache-Control" content="no-store"/>
+  <title>Plantillas de Correo · MARCOM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/campanas.css"/>
+  <style>
+    /* ── Grid de plantillas ──────────────────────────────── */
+    .plantillas-grid {
+      display              : grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap                  : 18px;
+      margin-top           : 4px;
+    }
+
+    .pl-empty {
+      grid-column: 1/-1; text-align:center; padding:60px 24px;
+      color:var(--text-muted);
+    }
+    .pl-empty svg { width:48px; height:48px; margin:0 auto 12px; opacity:.3; }
+    .pl-empty p   { font-size:.9rem; margin-bottom:16px; }
+
+    .pl-card {
+      background   : var(--card);
+      border       : 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow   : var(--shadow-sm);
+      overflow     : hidden;
+      transition   : box-shadow var(--dur), transform var(--dur);
+      display      : flex;
+      flex-direction: column;
+    }
+    .pl-card:hover { box-shadow:var(--shadow); transform:translateY(-2px); }
+
+    .plc-header {
+      display        : flex;
+      align-items    : center;
+      justify-content: space-between;
+      padding        : 14px 16px 10px;
+      border-bottom  : 1px solid var(--border);
+      background     : var(--card-2);
+    }
+    .plc-icon {
+      width:32px; height:32px; border-radius:var(--radius-sm);
+      background:var(--accent-bg); color:var(--accent);
+      display:flex; align-items:center; justify-content:center;
+    }
+    .plc-icon svg { width:15px; height:15px; }
+    .plc-actions  { display:flex; gap:4px; }
+    .plc-btn {
+      width:28px; height:28px; border-radius:var(--radius-sm);
+      display:flex; align-items:center; justify-content:center;
+      background:var(--bg-2); border:1px solid var(--border);
+      color:var(--text-muted); cursor:pointer; transition:all var(--dur);
+    }
+    .plc-btn:hover         { background:var(--accent-bg); color:var(--accent); border-color:var(--accent); }
+    .plc-btn-danger:hover  { background:var(--danger-bg); color:var(--danger); border-color:var(--danger); }
+    .plc-btn svg { width:12px; height:12px; }
+
+    .plc-body    { padding:14px 16px; flex:1; }
+    .plc-nombre  { font-family:var(--font); font-size:.9rem; font-weight:700; color:var(--text); margin-bottom:4px; }
+    .plc-asunto  { font-size:.78rem; color:var(--accent); font-weight:500; margin-bottom:8px; }
+    .plc-preview { font-size:.75rem; color:var(--text-muted); line-height:1.5; }
+
+    .plc-footer {
+      display        : flex;
+      align-items    : center;
+      justify-content: space-between;
+      padding        : 10px 16px 12px;
+      border-top     : 1px solid var(--border);
+    }
+    .plc-meta { font-size:.68rem; color:var(--text-muted); }
+
+    .plc-vars {
+      display  : flex;
+      gap      : 4px;
+      flex-wrap: wrap;
+      padding  : 0 16px 12px;
+    }
+    .var-chip {
+      font-family   : var(--font-mono);
+      font-size     : .65rem;
+      padding       : 2px 7px;
+      border-radius : 20px;
+      background    : var(--info-bg);
+      color         : var(--info);
+      border        : 1px solid var(--info-bg);
+    }
+    .var-chip-btn {
+      cursor    : pointer;
+      transition: all var(--dur);
+      border    : 1px solid var(--border);
+      background: var(--bg-2);
+      color     : var(--text-muted);
+    }
+    .var-chip-btn:hover {
+      background  : var(--accent-bg);
+      color       : var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* ── Modal plantilla ─────────────────────────────────── */
+    .mp-modal-box {
+      background   : var(--card);
+      border       : 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow   : var(--shadow-lg);
+      width        : 100%;
+      max-width    : 680px;
+      max-height   : 92vh;
+      overflow     : hidden;
+      display      : flex;
+      flex-direction: column;
+      animation    : modalIn .25s var(--ease);
+    }
+
+    /* Tabs editor / preview */
+    .mp-tabs {
+      display       : flex;
+      gap           : 0;
+      padding       : 0 24px;
+      border-bottom : 1px solid var(--border);
+      background    : var(--card);
+      flex-shrink   : 0;
+    }
+    .mp-tab {
+      padding   : 10px 16px;
+      font-size : .82rem;
+      font-weight:500;
+      color     : var(--text-muted);
+      border-bottom: 2px solid transparent;
+      cursor    : pointer;
+      transition: all var(--dur);
+    }
+    .mp-tab:hover         { color:var(--text); }
+    .mp-tab.mp-tab-active { color:var(--accent); border-bottom-color:var(--accent); font-weight:600; }
+
+    .mp-body { flex:1; overflow-y:auto; padding:20px 24px; }
+
+    .mp-editor-area {
+      display     : flex;
+      flex-direction: column;
+      gap         : 4px;
+      margin-bottom: 12px;
+    }
+    .mp-code-editor {
+      width       : 100%;
+      min-height  : 220px;
+      padding     : 12px;
+      border      : 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background  : var(--bg);
+      color       : var(--text);
+      font-family : var(--font-mono);
+      font-size   : .78rem;
+      line-height : 1.6;
+      resize      : vertical;
+      outline     : none;
+      transition  : border-color var(--dur), box-shadow var(--dur);
+    }
+    .mp-code-editor:focus { border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-bg); }
+
+    .mp-vars-label {
+      font-size:.72rem; font-weight:600; color:var(--text-muted);
+      text-transform:uppercase; letter-spacing:.05em; margin-bottom:6px;
+    }
+    .vars-sugeridas-wrap { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
+
+    /* iFrame preview */
+    .mp-iframe-wrap {
+      border       : 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      overflow     : hidden;
+      height       : 380px;
+    }
+    .mp-iframe-wrap iframe { width:100%; height:100%; border:none; background:#fff; }
+
+    /* ── Modal preview full ───────────────────────────────── */
+    .pv-modal-box {
+      background   : var(--card);
+      border       : 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow   : var(--shadow-lg);
+      width        : 100%;
+      max-width    : 660px;
+      max-height   : 92vh;
+      display      : flex;
+      flex-direction: column;
+      animation    : modalIn .25s var(--ease);
+      overflow     : hidden;
+    }
+    .pv-header {
+      padding:18px 24px 14px; border-bottom:1px solid var(--border);
+      display:flex; align-items:flex-start; justify-content:space-between; gap:12px;
+      flex-shrink:0;
+    }
+    .pv-nombre { font-family:var(--font); font-size:1rem; font-weight:700; color:var(--text); }
+    .pv-asunto { font-size:.78rem; color:var(--text-muted); margin-top:3px; }
+    .pv-frame-wrap { flex:1; overflow:hidden; padding:16px 20px; background:var(--bg-2); }
+    .pv-frame-wrap iframe { width:100%; height:100%; border:none; border-radius:var(--radius-sm); background:#fff; }
+
+    /* ── Section header ──────────────────────────────────── */
+    .section-header {
+      display:flex; align-items:center; justify-content:space-between;
+      margin-bottom:20px; flex-wrap:wrap; gap:12px;
+    }
+    .section-title { font-family:var(--font); font-size:1rem; font-weight:700; color:var(--text); }
+    .section-count {
+      background:var(--bg-2); border:1px solid var(--border);
+      border-radius:20px; padding:1px 9px;
+      font-size:.72rem; font-weight:600; color:var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-brand">
+      <div class="sb-brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>
+        </svg>
+      </div>
+      <div class="sb-brand-text">
+        <span class="sb-brand-name">MARCOM</span>
+        <span class="sb-brand-sub">Marketing &amp; Comercial</span>
+      </div>
+    </div>
+    <nav class="sb-nav" id="sb-nav"></nav>
+    <div class="sb-footer">
+      <div class="sb-user">
+        <div class="sb-avatar" data-user-avatar>AD</div>
+        <div class="sb-user-text">
+          <span class="sb-user-name" data-user-name>Cargando...</span>
+          <span class="sb-user-role" data-user-role></span>
+        </div>
+      </div>
+      <button class="sb-logout" id="btn-logout">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <div class="main-wrap">
+
+    <!-- HEADER -->
+    <header class="app-header">
+      <button class="mob-menu-btn" id="mob-menu-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <nav class="hdr-breadcrumb">
+        <span class="bc-root">MARCOM</span>
+        <span class="bc-sep">›</span>
+        <a href="campanas.html" class="bc-root" style="text-decoration:none">Campañas</a>
+        <span class="bc-sep">›</span>
+        <span class="bc-current">Plantillas de Correo</span>
+      </nav>
+      <div class="hdr-spacer"></div>
+      <div class="hdr-actions">
+        <span class="date-badge" id="date-badge"></span>
+        <button class="hdr-icon-btn" id="btn-notif">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+        </button>
+        <button class="hdr-icon-btn" id="btn-dark">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN -->
+    <main class="main-content" id="main-content">
+
+      <!-- Page header -->
+      <div class="page-header anim anim-1">
+        <div>
+          <h1 class="page-title">Plantillas de Correo</h1>
+          <p class="page-sub">Crea y gestiona plantillas reutilizables para tus campañas</p>
+        </div>
+        <button class="btn-primary" id="btn-nueva-plantilla">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+          </svg>
+          Nueva Plantilla
+        </button>
+      </div>
+
+      <!-- Grid plantillas -->
+      <div class="section-header anim anim-2">
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="section-title">Todas las plantillas</span>
+          <span class="section-count" id="pl-count">0</span>
+        </div>
+      </div>
+
+      <div class="plantillas-grid anim anim-3" id="plantillas-grid">
+        <!-- plantillas-init.js inyecta aquí -->
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     MODAL: CREAR / EDITAR PLANTILLA
+═══════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-plantilla">
+  <div class="mp-modal-box">
+
+    <div class="modal-header" style="flex-shrink:0">
+      <span class="modal-title" id="mp-title">Nueva Plantilla</span>
+      <button class="modal-close" id="mp-close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Tabs -->
+    <div class="mp-tabs">
+      <div class="mp-tab mp-tab-active" id="mp-tab-editor">✏️ Editor</div>
+      <div class="mp-tab" id="mp-tab-preview">👁️ Vista Previa</div>
+    </div>
+
+    <div class="mp-body">
+
+      <!-- Editor -->
+      <div id="mp-editor-content">
+        <div class="form-grid-2" style="margin-bottom:14px">
+          <div class="form-field ff-full">
+            <label class="form-label">Nombre de la plantilla *</label>
+            <input class="form-input" id="mp-nombre" placeholder="Ej: Bienvenida leads nuevos"/>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Tipo de campaña</label>
+            <select class="form-select" id="mp-tipo">
+              <option>Generación de Leads</option>
+              <option>Promocional / Ventas</option>
+              <option>Nutrición (Nurturing)</option>
+              <option>Re-engagement</option>
+              <option>Branding / Reconocimiento</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="form-label">Asunto del correo *</label>
+            <input class="form-input" id="mp-asunto" placeholder="Ej: {{nombre}}, tenemos algo para ti"/>
+          </div>
+          <div class="form-field ff-full">
+            <label class="form-label">Variables dinámicas (separadas por coma)</label>
+            <input class="form-input" id="mp-vars" placeholder="{{nombre}}, {{empresa}}, {{descuento}}"/>
+          </div>
+        </div>
+
+        <!-- Variables sugeridas -->
+        <div class="mp-vars-label">Variables sugeridas — clic para insertar en el cuerpo</div>
+        <div class="vars-sugeridas-wrap" id="vars-sugeridas"></div>
+
+        <!-- Editor HTML -->
+        <div class="mp-editor-area">
+          <label class="form-label">Cuerpo del correo (HTML) *</label>
+          <textarea class="mp-code-editor" id="mp-cuerpo" placeholder="<div>Hola {{nombre}}, ...</div>" spellcheck="false"></textarea>
+          <span style="font-size:.68rem;color:var(--text-muted)">Escribe HTML directamente. Usa variables como <code style="font-family:var(--font-mono);background:var(--bg-2);padding:0 4px;border-radius:3px">{{nombre}}</code> para personalización.</span>
+        </div>
+      </div>
+
+      <!-- Preview inline -->
+      <div id="mp-preview-content" style="display:none">
+        <p style="font-size:.78rem;color:var(--text-muted);margin-bottom:10px">Vista previa con datos de ejemplo (variables resaltadas en amarillo)</p>
+        <div class="mp-iframe-wrap">
+          <iframe id="mp-inline-frame" sandbox="allow-same-origin"></iframe>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="modal-footer">
+      <button class="btn-secondary" id="mp-cancel">Cancelar</button>
+      <button class="btn-primary"   id="mp-guardar">Guardar Plantilla</button>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     MODAL: VISTA PREVIA COMPLETA
+═══════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-preview">
+  <div class="pv-modal-box">
+    <div class="pv-header">
+      <div>
+        <div class="pv-nombre" id="pv-nombre">—</div>
+        <div class="pv-asunto" id="pv-asunto"></div>
+      </div>
+      <button class="modal-close" id="pv-close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="pv-frame-wrap">
+      <iframe id="preview-frame" sandbox="allow-same-origin"></iframe>
+    </div>
+  </div>
+</div>
+
+<!-- Overlays -->
+<div class="sb-overlay"      id="sb-overlay"></div>
+<div class="toast-container" id="toast-container" role="status" aria-live="polite"></div>
+
+<script src="../js/font.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/dashboard/config.js"></script>
+<script src="../js/plantillas/init.js"></script>
+</body>
+</html>

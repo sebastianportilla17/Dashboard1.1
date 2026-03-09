@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="es">
+<!--
+╔══════════════════════════════════════════════════════════════════════╗
+║  cliente-perfil.html — Perfil Completo del Cliente                  ║
+║  Módulo  : Marketing y Comercial · ERP ADSO 3171727                 ║
+║  Versión : 1.0                                                       ║
+║                                                                      ║
+║  Se abre desde clientes.html con ?id=c001                           ║
+║  Estructura:                                                         ║
+║  ── Header (avatar, nombre, empresa, KPIs, acciones)                ║
+║  ── Grid 2 columnas:                                                 ║
+║     Col 1: Info general + Segmentación + Notas                      ║
+║     Col 2: KPIs + Timeline de actividad + Campañas & Eventos        ║
+╚══════════════════════════════════════════════════════════════════════╝
+-->
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta http-equiv="Cache-Control" content="no-store"/>
+  <title>Perfil Cliente · MARCOM</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/cliente-perfil.css"/>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- ═══════════════════════════════════════════════════════
+       SIDEBAR
+  ═══════════════════════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Navegación principal">
+    <div class="sb-brand">
+      <div class="sb-brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="18" y1="20" x2="18" y2="10"/>
+          <line x1="12" y1="20" x2="12" y2="4"/>
+          <line x1="6"  y1="20" x2="6"  y2="14"/>
+        </svg>
+      </div>
+      <div class="sb-brand-text">
+        <span class="sb-brand-name">MARCOM</span>
+        <span class="sb-brand-sub">Marketing &amp; Comercial</span>
+      </div>
+    </div>
+
+    <nav class="sb-nav" id="sb-nav" aria-label="Menú principal">
+      <!-- init.js inyecta aquí -->
+    </nav>
+
+    <div class="sb-footer">
+      <div class="sb-user">
+        <div class="sb-avatar" data-user-avatar>AD</div>
+        <div class="sb-user-text">
+          <span class="sb-user-name" data-user-name>Cargando...</span>
+          <span class="sb-user-role" data-user-role></span>
+        </div>
+      </div>
+      <button class="sb-logout" id="btn-logout" aria-label="Cerrar sesión">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════════════════
+       MAIN WRAP
+  ═══════════════════════════════════════════════════════ -->
+  <div class="main-wrap">
+
+    <!-- HEADER -->
+    <header class="app-header" role="banner">
+      <button class="mob-menu-btn" id="mob-menu-btn" aria-label="Abrir menú" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6"  x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <nav class="hdr-breadcrumb" aria-label="Breadcrumb">
+        <span class="bc-root">MARCOM</span>
+        <span class="bc-sep">›</span>
+        <a href="clientes.html" class="bc-root" style="text-decoration:none">Clientes</a>
+        <span class="bc-sep">›</span>
+        <span class="bc-current" id="bc-nombre" aria-current="page">Perfil</span>
+      </nav>
+
+      <div class="hdr-spacer"></div>
+
+      <div class="hdr-actions">
+        <span class="date-badge" id="date-badge"></span>
+        <button class="hdr-icon-btn" id="btn-notif" aria-label="Notificaciones">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+        </button>
+        <button class="hdr-icon-btn" id="btn-dark" aria-label="Cambiar tema">
+          <svg id="dark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="main-content" role="main">
+
+      <!-- ── Volver ──────────────────────────────────────── -->
+      <a href="clientes.html" class="btn-back anim anim-1">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="15 18 9 12 15 6"/>
+        </svg>
+        Volver a Clientes
+      </a>
+
+      <!-- ══════════════════════════════════════════════════
+           HEADER DEL PERFIL
+      ══════════════════════════════════════════════════ -->
+      <div class="profile-header-card anim anim-2">
+
+        <!-- Avatar con dot de estado -->
+        <div class="ph-avatar-wrap">
+          <div class="ph-avatar av-blue" id="ph-avatar">CM</div>
+          <span class="ph-status-dot psd-activo" id="ph-status-dot"></span>
+        </div>
+
+        <!-- Info principal -->
+        <div class="ph-info">
+          <h1 class="ph-name" id="ph-name">Cargando...</h1>
+          <div class="ph-meta">
+            <span class="ph-meta-item" id="ph-cargo-wrap">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="2" y="7" width="20" height="14" rx="2"/>
+                <path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+              </svg>
+              <span id="ph-cargo">—</span>
+            </span>
+            <span class="ph-meta-sep">·</span>
+            <span class="ph-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                <polyline points="9 22 9 12 15 12 15 22"/>
+              </svg>
+              <span id="ph-empresa">—</span>
+            </span>
+            <span class="ph-meta-sep">·</span>
+            <span class="ph-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <span id="ph-ciudad">—</span>
+            </span>
+          </div>
+          <div class="ph-badges" id="ph-badges">
+            <!-- init inyecta badges de estado y segmentación -->
+          </div>
+        </div>
+
+        <!-- KPIs compactos -->
+        <div class="ph-kpis">
+          <div class="ph-kpi-item">
+            <span class="ph-kpi-label">Valor Total</span>
+            <span class="ph-kpi-val pkv-green" id="ph-valor">—</span>
+          </div>
+          <div class="ph-kpi-item">
+            <span class="ph-kpi-label">Facturas</span>
+            <span class="ph-kpi-val pkv-blue" id="ph-facturas">—</span>
+          </div>
+          <div class="ph-kpi-item">
+            <span class="ph-kpi-label">Responsable</span>
+            <span class="ph-kpi-val" id="ph-resp" style="font-size:.85rem">—</span>
+          </div>
+        </div>
+
+        <!-- Acciones rápidas -->
+        <div class="ph-actions">
+          <button class="ph-action-btn pab-email" id="btn-email">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+              <polyline points="22,6 12,13 2,6"/>
+            </svg>
+            Enviar Email
+          </button>
+          <button class="ph-action-btn pab-call" id="btn-call">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.62 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            Llamar
+          </button>
+          <button class="ph-action-btn pab-primary" id="btn-nota">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <polyline points="14 2 14 8 20 8"/>
+              <line x1="16" y1="13" x2="8" y2="13"/>
+              <line x1="16" y1="17" x2="8" y2="17"/>
+            </svg>
+            Añadir Nota
+          </button>
+        </div>
+
+      </div><!-- /profile-header-card -->
+
+      <!-- ══════════════════════════════════════════════════
+           GRID PRINCIPAL (2 columnas)
+      ══════════════════════════════════════════════════ -->
+      <div class="profile-grid">
+
+        <!-- ────────────────────────────────────────────────
+             COLUMNA IZQUIERDA
+        ──────────────────────────────────────────────── -->
+
+        <!-- Card: Información General -->
+        <div class="profile-card anim anim-3">
+          <div class="pc-header">
+            <div>
+              <div class="pc-title">Información General</div>
+              <div class="pc-subtitle">Datos del cliente y empresa</div>
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="info-grid-2col" id="info-grid">
+              <!-- cliente-perfil-init.js inyecta aquí -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Card: KPIs del cliente -->
+        <div class="profile-card anim anim-3">
+          <div class="pc-header">
+            <div>
+              <div class="pc-title">Métricas del Cliente</div>
+              <div class="pc-subtitle">Resumen comercial</div>
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="kpi-mini-grid" id="kpis-grid">
+              <!-- cliente-perfil-init.js inyecta aquí -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Card: Timeline de actividad (ocupa toda la altura) -->
+        <div class="profile-card anim anim-4">
+          <div class="pc-header">
+            <div>
+              <div class="pc-title">Timeline de Actividad</div>
+              <div class="pc-subtitle">Historial de interacciones</div>
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="timeline" id="timeline">
+              <!-- cliente-perfil-init.js inyecta aquí -->
+            </div>
+          </div>
+        </div>
+
+        <!-- ────────────────────────────────────────────────
+             COLUMNA DERECHA — segunda fila
+        ──────────────────────────────────────────────── -->
+
+        <!-- Card: Campañas & Eventos -->
+        <div class="profile-card anim anim-4">
+          <div class="pc-header">
+            <div>
+              <div class="pc-title">Campañas &amp; Eventos</div>
+              <div class="pc-subtitle">Participación en marketing</div>
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="campaign-list" id="campanas-list">
+              <!-- cliente-perfil-init.js inyecta aquí -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Card: Segmentación -->
+        <div class="profile-card anim anim-5">
+          <div class="pc-header">
+            <div>
+              <div class="pc-title">Segmentación</div>
+              <div class="pc-subtitle">Clasificación del cliente</div>
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="seg-chips-lg" id="seg-chips">
+              <!-- cliente-perfil-init.js inyecta aquí -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Card: Notas internas -->
+        <div class="profile-card anim anim-5">
+          <div class="pc-header">
+            <div>
+              <div class="pc-title">Notas Internas</div>
+              <div class="pc-subtitle">Visibles solo para el equipo</div>
+            </div>
+          </div>
+          <div class="pc-body">
+            <div class="nota-input-wrap">
+              <textarea
+                class="nota-textarea"
+                id="nota-textarea"
+                placeholder="Escribe una nota sobre este cliente..."
+                rows="3"
+                aria-label="Nueva nota"></textarea>
+            </div>
+            <div style="display:flex;justify-content:flex-end;margin-bottom:16px">
+              <button class="btn-primary btn-sm" id="btn-guardar-nota">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                  <polyline points="20 6 9 17 4 12"/>
+                </svg>
+                Guardar nota
+              </button>
+            </div>
+            <!-- Notas guardadas -->
+            <div class="timeline" id="notas-list">
+              <!-- notas aparecen aquí -->
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /profile-grid -->
+
+    </main>
+  </div><!-- /main-wrap -->
+</div><!-- /app-shell -->
+
+<!-- Overlays globales -->
+<div class="sb-overlay"      id="sb-overlay"      aria-hidden="true"></div>
+<div class="toast-container" id="toast-container" role="status" aria-live="polite"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     SCRIPTS
+═══════════════════════════════════════════════════════ -->
+<script src="../js/font.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/dashboard/config.js"></script>
+<script src="../js/clientes/data.js"></script>
+<script src="../js/clientes/perfil-init.js"></script>
+
+</body>
+</html>

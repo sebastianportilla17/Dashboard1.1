@@ -1,0 +1,460 @@
+/* ================================================================
+   pipeline.css — Estilos exclusivos del Embudo de Ventas
+   Módulo  : Marketing y Comercial · ERP ADSO 3171727
+   Versión : 1.0
+   ================================================================ */
+
+/* ── Page header ─────────────────────────────────────────────── */
+.page-header {
+  display        : flex;
+  align-items    : flex-start;
+  justify-content: space-between;
+  margin-bottom  : 24px;
+  gap            : 16px;
+  flex-wrap      : wrap;
+}
+.page-title { font-family:var(--font); font-size:1.4rem; font-weight:700; color:var(--text); }
+.page-sub   { font-size:.82rem; color:var(--text-muted); margin-top:3px; }
+
+/* ── KPIs resumen ────────────────────────────────────────────── */
+.kpis-row {
+  display              : grid;
+  grid-template-columns: repeat(4,1fr);
+  gap                  : 16px;
+  margin-bottom        : 24px;
+}
+@media(max-width:1000px){ .kpis-row{ grid-template-columns:repeat(2,1fr); } }
+@media(max-width:560px) { .kpis-row{ grid-template-columns:1fr; } }
+
+.kpi-card {
+  background   : var(--card);
+  border       : 1px solid var(--border);
+  border-radius: var(--radius);
+  padding      : 16px 20px;
+  box-shadow   : var(--shadow-sm);
+  border-top   : 3px solid transparent;
+  transition   : box-shadow var(--dur), transform var(--dur);
+}
+.kpi-card:hover { box-shadow:var(--shadow); transform:translateY(-1px); }
+.kc-blue   { border-top-color:var(--accent);  }
+.kc-green  { border-top-color:var(--success); }
+.kc-purple { border-top-color:var(--info);    }
+.kc-orange { border-top-color:var(--warning); }
+
+.kpi-card-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+.kc-icon {
+  width:32px; height:32px; border-radius:var(--radius-sm);
+  display:flex; align-items:center; justify-content:center;
+}
+.kc-icon svg { width:15px; height:15px; }
+.kci-blue   { background:var(--accent-bg);  color:var(--accent);  }
+.kci-green  { background:var(--success-bg); color:var(--success); }
+.kci-purple { background:var(--info-bg);    color:var(--info);    }
+.kci-orange { background:var(--warning-bg); color:var(--warning); }
+
+.kc-trend {
+  font-size:.72rem; font-weight:600; padding:2px 7px; border-radius:20px;
+}
+.kct-up   { background:var(--success-bg); color:var(--success); }
+.kct-info { background:var(--accent-bg);  color:var(--accent);  }
+
+.kc-value { font-family:var(--font); font-size:1.5rem; font-weight:700; color:var(--text); line-height:1.1; margin-bottom:3px; }
+.kc-label { font-size:.78rem; color:var(--text-muted); font-weight:500; }
+
+/* ── Filtros ─────────────────────────────────────────────────── */
+.filters-bar {
+  display      : flex;
+  align-items  : center;
+  gap          : 10px;
+  margin-bottom: 20px;
+  flex-wrap    : wrap;
+}
+.filter-label { font-size:.78rem; font-weight:600; color:var(--text-muted); white-space:nowrap; }
+.filter-select {
+  padding:7px 10px; border:1px solid var(--border); border-radius:var(--radius-sm);
+  background:var(--card); color:var(--text); font-size:.82rem; cursor:pointer;
+  outline:none; transition:border-color var(--dur);
+}
+.filter-select:focus { border-color:var(--accent); }
+.filter-divider { width:1px; height:20px; background:var(--border); }
+
+/* ── Layout principal: embudo + motivos ──────────────────────── */
+.funnel-layout {
+  display              : grid;
+  grid-template-columns: 1fr 300px;
+  gap                  : 20px;
+  margin-bottom        : 24px;
+}
+@media(max-width:1000px){ .funnel-layout{ grid-template-columns:1fr; } }
+
+/* ── Embudo visual ───────────────────────────────────────────── */
+.funnel-card {
+  background   : var(--card);
+  border       : 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow   : var(--shadow-sm);
+  overflow     : hidden;
+}
+
+.funnel-card-header {
+  display        : flex;
+  align-items    : center;
+  justify-content: space-between;
+  padding        : 16px 20px 14px;
+  border-bottom  : 1px solid var(--border);
+}
+.funnel-card-title { font-family:var(--font); font-size:.875rem; font-weight:700; color:var(--text); }
+.funnel-card-sub   { font-size:.75rem; color:var(--text-muted); margin-top:1px; }
+
+.funnel-body { padding:20px 24px; }
+
+/* Fila de etapa en el embudo */
+.funnel-stage {
+  display       : flex;
+  align-items   : center;
+  gap           : 0;
+  margin-bottom : 6px;
+  cursor        : pointer;
+  border-radius : var(--radius-sm);
+  padding       : 2px 4px;
+  transition    : background var(--dur);
+  position      : relative;
+}
+.funnel-stage:hover  { background: var(--bg-2); }
+.funnel-stage.fs-active { background: var(--accent-bg); }
+.funnel-stage:last-child { margin-bottom:0; }
+
+/* Etiqueta izquierda */
+.fs-label {
+  width       : 130px;
+  flex-shrink : 0;
+  display     : flex;
+  align-items : center;
+  gap         : 8px;
+  font-size   : .82rem;
+  font-weight : 600;
+  color       : var(--text);
+  padding-right: 12px;
+}
+.fs-dot {
+  width        : 8px;
+  height       : 8px;
+  border-radius: 50%;
+  flex-shrink  : 0;
+}
+
+/* Barra del embudo */
+.fs-bar-wrap {
+  flex    : 1;
+  position: relative;
+  height  : 36px;
+  display : flex;
+  align-items: center;
+}
+.fs-bar {
+  height       : 100%;
+  border-radius: var(--radius-sm);
+  transition   : width .6s var(--ease);
+  min-width    : 20px;
+  position     : relative;
+  display      : flex;
+  align-items  : center;
+  padding-left : 10px;
+}
+.fs-bar-leads {
+  font-family : var(--font-mono);
+  font-size   : .78rem;
+  font-weight : 700;
+  color       : #fff;
+  white-space : nowrap;
+  text-shadow : 0 1px 2px rgba(0,0,0,.3);
+}
+
+/* Métricas derechas */
+.fs-metrics {
+  display    : flex;
+  align-items: center;
+  gap        : 0;
+  flex-shrink: 0;
+  margin-left: 12px;
+}
+.fs-metric {
+  width     : 110px;
+  text-align: right;
+  padding   : 0 10px;
+}
+.fs-metric:not(:last-child) { border-right:1px solid var(--border); }
+
+.fsm-val {
+  font-family: var(--font-mono);
+  font-size  : .80rem;
+  font-weight: 600;
+  color      : var(--text);
+  display    : block;
+}
+.fsm-lbl {
+  font-size: .65rem;
+  color    : var(--text-muted);
+  display  : block;
+  margin-top: 1px;
+}
+
+/* Flecha de conversión entre etapas */
+.fs-conversion {
+  display        : flex;
+  align-items    : center;
+  gap            : 6px;
+  padding        : 3px 4px 3px 142px;
+  margin-bottom  : 4px;
+}
+.fsc-arrow {
+  display        : flex;
+  align-items    : center;
+  justify-content: center;
+  color          : var(--text-muted);
+}
+.fsc-arrow svg { width:12px; height:12px; }
+.fsc-pct {
+  font-family: var(--font-mono);
+  font-size  : .72rem;
+  font-weight: 600;
+  padding    : 1px 6px;
+  border-radius: 20px;
+}
+.fsc-good { background:var(--success-bg); color:var(--success); }
+.fsc-mid  { background:var(--warning-bg); color:var(--warning); }
+.fsc-low  { background:var(--danger-bg);  color:var(--danger);  }
+.fsc-label { font-size:.70rem; color:var(--text-muted); }
+
+/* Separador ganado/perdido */
+.fs-separator {
+  height       : 1px;
+  background   : var(--border);
+  margin       : 10px 0;
+  position     : relative;
+}
+.fs-separator-label {
+  position   : absolute;
+  left       : 50%;
+  top        : 50%;
+  transform  : translate(-50%,-50%);
+  background : var(--card);
+  padding    : 0 10px;
+  font-size  : .68rem;
+  color      : var(--text-muted);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  white-space: nowrap;
+}
+
+/* ── Card motivos de pérdida ─────────────────────────────────── */
+.motivos-card {
+  background   : var(--card);
+  border       : 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow   : var(--shadow-sm);
+  overflow     : hidden;
+  display      : flex;
+  flex-direction: column;
+}
+
+.motivos-header {
+  padding      : 16px 20px 14px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink  : 0;
+}
+.motivos-title { font-family:var(--font); font-size:.875rem; font-weight:700; color:var(--text); }
+.motivos-sub   { font-size:.75rem; color:var(--text-muted); margin-top:1px; }
+
+.motivos-body { padding:16px 20px; flex:1; }
+
+.motivo-item { margin-bottom:14px; }
+.motivo-item:last-child { margin-bottom:0; }
+
+.motivo-top {
+  display        : flex;
+  justify-content: space-between;
+  align-items    : center;
+  margin-bottom  : 5px;
+}
+.motivo-nombre { font-size:.82rem; font-weight:500; color:var(--text); }
+.motivo-pct    { font-family:var(--font-mono); font-size:.78rem; font-weight:700; color:var(--text-muted); }
+
+.motivo-bar-wrap {
+  height       : 6px;
+  background   : var(--bg-2);
+  border-radius: 3px;
+  overflow     : hidden;
+}
+.motivo-bar-fill {
+  height       : 100%;
+  border-radius: 3px;
+  background   : var(--danger);
+  transition   : width .7s var(--ease);
+}
+.motivo-bar-fill.mb-1 { background:#F04438; }
+.motivo-bar-fill.mb-2 { background:#F79009; }
+.motivo-bar-fill.mb-3 { background:#6366F1; }
+.motivo-bar-fill.mb-4 { background:#94A3B8; }
+.motivo-bar-fill.mb-5 { background:#CBD5E1; }
+
+.motivo-cantidad { font-size:.70rem; color:var(--text-muted); margin-top:3px; }
+
+/* ── Tabla de leads ──────────────────────────────────────────── */
+.leads-section {
+  background   : var(--card);
+  border       : 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow   : var(--shadow-sm);
+  overflow     : hidden;
+}
+
+.leads-section-header {
+  display        : flex;
+  align-items    : center;
+  justify-content: space-between;
+  padding        : 16px 20px 14px;
+  border-bottom  : 1px solid var(--border);
+  flex-wrap      : wrap;
+  gap            : 10px;
+}
+.ls-title-wrap { display:flex; align-items:center; gap:10px; }
+.ls-title { font-family:var(--font); font-size:.875rem; font-weight:700; color:var(--text); }
+.ls-count {
+  background   : var(--bg-2);
+  border       : 1px solid var(--border);
+  border-radius: 20px;
+  padding      : 1px 9px;
+  font-size    : .72rem;
+  font-weight  : 600;
+  color        : var(--text-muted);
+}
+
+/* Tabs de etapa en la sección de tabla */
+.stage-tabs {
+  display   : flex;
+  gap       : 4px;
+  padding   : 12px 20px;
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex-wrap : wrap;
+}
+.stage-tab {
+  display      : inline-flex;
+  align-items  : center;
+  gap          : 6px;
+  padding      : 5px 12px;
+  border-radius: 20px;
+  font-size    : .78rem;
+  font-weight  : 500;
+  color        : var(--text-muted);
+  border       : 1px solid transparent;
+  background   : transparent;
+  cursor       : pointer;
+  white-space  : nowrap;
+  transition   : all var(--dur);
+}
+.stage-tab:hover { background:var(--bg-2); color:var(--text); }
+.stage-tab.st-active {
+  background  : var(--accent-bg);
+  color       : var(--accent);
+  border-color: var(--accent);
+  font-weight : 600;
+}
+.st-dot { width:7px; height:7px; border-radius:50%; flex-shrink:0; }
+.st-badge {
+  background   : var(--bg-2);
+  border-radius: 20px;
+  padding      : 0 5px;
+  font-size    : .65rem;
+  font-weight  : 700;
+  color        : var(--text-muted);
+  min-width    : 18px;
+  text-align   : center;
+}
+.stage-tab.st-active .st-badge {
+  background: var(--accent);
+  color     : #fff;
+}
+
+/* Tabla */
+.leads-table-scroll { overflow-x:auto; scrollbar-width:thin; scrollbar-color:var(--border) transparent; }
+
+.leads-table {
+  width          : 100%;
+  border-collapse: collapse;
+  font-size      : .845rem;
+}
+.leads-table thead tr { border-bottom:1px solid var(--border); background:var(--card-2); }
+.leads-table th {
+  padding:10px 16px; text-align:left;
+  font-size:.72rem; font-weight:600; color:var(--text-muted);
+  text-transform:uppercase; letter-spacing:.05em; white-space:nowrap;
+}
+.leads-table tbody tr {
+  border-bottom:1px solid var(--border);
+  transition:background var(--dur);
+  cursor:pointer;
+}
+.leads-table tbody tr:last-child { border-bottom:none; }
+.leads-table tbody tr:hover { background:var(--bg-2); }
+.leads-table td { padding:11px 16px; color:var(--text-2); white-space:nowrap; }
+
+/* Celda lead */
+.lead-cell  { display:flex; align-items:center; gap:10px; }
+.lead-name  { font-weight:600; font-size:.855rem; color:var(--text); }
+.lead-emp   { font-size:.72rem; color:var(--text-muted); margin-top:1px; }
+
+/* Score */
+.score-wrap { display:flex; align-items:center; gap:8px; }
+.score-bar  { flex:1; height:5px; background:var(--bg-2); border-radius:3px; overflow:hidden; max-width:52px; }
+.score-fill { height:100%; border-radius:3px; }
+.sf-high { background:var(--success); }
+.sf-mid  { background:var(--warning); }
+.sf-low  { background:var(--danger);  }
+.score-val { font-family:var(--font-mono); font-size:.78rem; font-weight:600; min-width:22px; }
+.sv-high { color:var(--success); }
+.sv-mid  { color:var(--warning); }
+.sv-low  { color:var(--danger);  }
+
+/* Aging */
+.aging-ok   { color:var(--success); font-family:var(--font-mono); font-size:.78rem; font-weight:600; }
+.aging-warn { color:var(--warning); font-family:var(--font-mono); font-size:.78rem; font-weight:600; }
+.aging-crit { color:var(--danger);  font-family:var(--font-mono); font-size:.78rem; font-weight:600; }
+
+/* Valor */
+.valor-mono { font-family:var(--font-mono); font-size:.82rem; font-weight:600; color:var(--text); }
+
+/* Empty */
+.table-empty {
+  text-align:center; padding:40px 24px; color:var(--text-muted);
+}
+.table-empty svg { width:36px; height:36px; margin:0 auto 10px; opacity:.35; }
+.table-empty p { font-size:.875rem; }
+
+/* ── Animaciones ──────────────────────────────────────────────── */
+.anim { opacity:0; transform:translateY(10px); animation:fadeUp .45s var(--ease) forwards; }
+.anim-1 { animation-delay:.04s; }
+.anim-2 { animation-delay:.08s; }
+.anim-3 { animation-delay:.13s; }
+.anim-4 { animation-delay:.18s; }
+.anim-5 { animation-delay:.23s; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(10px); }
+  to   { opacity:1; transform:translateY(0);    }
+}
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media(max-width:768px) {
+  .fs-metrics  { display:none; }
+  .fs-label    { width:100px; }
+  .page-header { flex-direction:column; }
+  .filters-bar { gap:8px; }
+}
+@media(max-width:480px) {
+  .funnel-body { padding:14px; }
+  .fs-label    { width:90px; font-size:.75rem; }
+}

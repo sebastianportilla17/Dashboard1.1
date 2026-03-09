@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es" class="light">
+<!--
+╔══════════════════════════════════════════════════════════════════════╗
+║  dashboard.html — Panel Principal MARCOM                            ║
+║  Módulo  : Marketing y Comercial · ERP ADSO 3171727                 ║
+║  Versión : 4.0 — Definitivo                                         ║
+║                                                                      ║
+║  ESTE ARCHIVO SOLO DEFINE ESTRUCTURA.                               ║
+║  Todo el contenido (métricas, gráficas, tablas, nav) lo             ║
+║  construyen los scripts JS al final del body.                       ║
+║                                                                      ║
+║  ── VISTA GERENCIAL ─────────────────────────────────────────────  ║
+║                                                                      ║
+║  Fila 1 · Tendencias y Rendimiento (4 KPIs)                        ║
+║    · Total Leads                                                     ║
+║    · Leads Nuevos (período)                                         ║
+║    · Conversion Rate (Lead → Cliente)                               ║
+║    · Revenue Generado                                               ║
+║                                                                      ║
+║  Fila 2 · Gráficas (3 columnas)                                    ║
+║    · Leads vs Conversiones por mes (barras verticales)              ║
+║    · Origen de leads por canal (donut)                              ║
+║    · ROI por canal (barras horizontales)                            ║
+║                                                                      ║
+║  Fila 3 · Diagnóstico del Embudo + Salud Financiera (lado a lado)  ║
+║    Embudo   : Conv. Rate · Funnel · T. Cierre · Leads Perdidos      ║
+║    Financiera: CPA · Pipeline Value · Valor Cliente · ROI           ║
+║                                                                      ║
+║  Fila 4 · Tabla de Campañas                                        ║
+║    Campaña | Canal | Leads | Conversión | ROI | Estado              ║
+║                                                                      ║
+║  ── VISTA OPERATIVA ─────────────────────────────────────────────  ║
+║                                                                      ║
+║  Fila 1 · Acción Inmediata (4 KPIs)                                ║
+║    · Leads Activos en el funnel                                     ║
+║    · Leads sin contacto hoy                                         ║
+║    · Leads en riesgo de expirar                                     ║
+║    · Acciones pendientes del día                                    ║
+║                                                                      ║
+║  Fila 2 · Gráficas (2 columnas)                                    ║
+║    · Embudo de ventas por etapa (barras horizontales)               ║
+║    · Temperatura de leads (donut frío/tibio/caliente)               ║
+║                                                                      ║
+║  Fila 3 · Tabla de Leads Recientes                                 ║
+║    Lead | Empresa | Etapa | Score | Aging | Último contacto | Resp. ║
+║                                                                      ║
+║  Fila 4 · Acciones del Día                                         ║
+║    Lista de tareas ordenadas por urgencia con hora                  ║
+║                                                                      ║
+║  ── SCRIPTS (orden crítico) ─────────────────────────────────────  ║
+║  font.js      → tema oscuro/claro (PRIMERO — evita FOUC)           ║
+║  auth.js      → sesión y protección de ruta                        ║
+║  config.js    → NAV_ITEMS, ICONS, COLORS, THRESHOLDS, API          ║
+║  utils.js     → funciones puras reutilizables                      ║
+║  data.js      → fetch + FALLBACK_DATA                              ║
+║  components/  → MetricCard, ChartCard, TableCard, AlertItem        ║
+║  charts/      → barChart, donutChart, hBarChart                    ║
+║  render.js    → ensambla componentes en el DOM                     ║
+║  events.js    → addEventListener centralizados                     ║
+║  init.js      → DOMContentLoaded, coordina todo el flujo           ║
+╚══════════════════════════════════════════════════════════════════════╝
+-->
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-store" />
+
+  <title>Dashboard — MARCOM</title>
+
+  <!--
+    TIPOGRAFÍA
+    Sora          → Títulos, KPIs, valores numéricos grandes
+    IBM Plex Sans → Cuerpo de texto, labels, tablas
+    IBM Plex Mono → Números en tablas, fechas, códigos
+  -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap"
+        rel="stylesheet" />
+
+  <!--
+    ESTILOS
+    style.css     → Variables CSS, reset, tema claro/oscuro,
+                    utilitarios globales (badges, avatares, toasts)
+    dashboard.css → Layout (sidebar + main), componentes del
+                    dashboard (cards, gráficas, tablas, tareas)
+  -->
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+
+<body>
+
+<!-- ================================================================
+  APP SHELL
+  Contenedor raíz. CSS Grid de 2 columnas:
+    · Columna 1: sidebar fijo (--sb-w definido en style.css)
+    · Columna 2: main-wrap flexible (resto del ancho disponible)
+================================================================ -->
+<div class="app-shell" id="app-shell">
+
+  <!-- ==============================================================
+    SIDEBAR
+    Navegación lateral fija.
+    · Desktop : siempre visible, sticky top:0, height:100vh
+    · Móvil   : oculto por defecto (translateX -100%),
+                se abre con el botón hamburguesa (#mob-menu-btn)
+                y se cierra tocando el overlay (#sb-overlay)
+  ============================================================== -->
+  <aside class="sidebar" id="sidebar"
+         role="navigation" aria-label="Navegación principal">
+
+    <!--
+      MARCA DEL MÓDULO
+      Logotipo e identidad visual de MARCOM.
+      El ícono de barras ascendentes representa el módulo.
+    -->
+    <div class="sb-brand">
+      <div class="sb-brand-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="20" x2="18" y2="10"/>
+          <line x1="12" y1="20" x2="12" y2="4"/>
+          <line x1="6"  y1="20" x2="6"  y2="14"/>
+        </svg>
+      </div>
+      <div class="sb-brand-text">
+        <span class="sb-brand-name">MARCOM</span>
+        <span class="sb-brand-sub">Marketing &amp; Comercial</span>
+      </div>
+    </div>
+
+    <!--
+      NAVEGACIÓN PRINCIPAL
+      render.js lee NAV_ITEMS de config.js y construye aquí
+      los enlaces <a class="sb-item"> con su ícono, label y
+      badge opcional (ej: número de leads sin atender).
+      La clase .sb-item--active se aplica al item de la página actual.
+    -->
+    <nav class="sb-nav" id="sb-nav" aria-label="Menú principal">
+      <!-- render.js inyecta los items del menú aquí -->
+    </nav>
+
+    <!--
+      PIE DEL SIDEBAR — Usuario + Logout
+      auth.js puebla los atributos data-user-* con los datos
+      del usuario autenticado guardados en localStorage.
+        data-user-avatar → iniciales (ej: "AD")
+        data-user-name   → nombre completo
+        data-user-role   → rol del usuario
+      El botón logout llama a Auth.logout() vía events.js.
+    -->
+    <div class="sb-footer">
+      <div class="sb-user">
+        <div class="sb-avatar" data-user-avatar aria-hidden="true">--</div>
+        <div class="sb-user-text">
+          <span class="sb-user-name" data-user-name>Cargando...</span>
+          <span class="sb-user-role" data-user-role></span>
+        </div>
+      </div>
+      <button class="sb-logout" id="btn-logout"
+              aria-label="Cerrar sesión" title="Cerrar sesión">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+      </button>
+    </div>
+
+  </aside>
+  <!-- /sidebar -->
+
+  <!-- ============================================================
+    ÁREA PRINCIPAL
+    Columna derecha. Flex column: [header fijo] + [main scroll]
+  ============================================================ -->
+  <div class="main-wrap">
+
+    <!-- ==========================================================
+      HEADER GLOBAL
+      Sticky — siempre visible aunque el contenido haga scroll.
+      Distribución horizontal (flex):
+        [hamburguesa] [breadcrumb] [spacer] [toggle] [acciones]
+    ========================================================== -->
+    <header class="app-header" id="app-header" role="banner">
+
+      <!--
+        BOTÓN HAMBURGUESA
+        Solo visible en móvil (display:none en desktop vía CSS).
+        events.js conecta el click para abrir el sidebar y
+        mostrar el overlay. aria-expanded refleja el estado.
+      -->
+      <button class="mob-menu-btn" id="mob-menu-btn"
+              aria-label="Abrir menú lateral"
+              aria-expanded="false"
+              aria-controls="sidebar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6"  x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <!--
+        BREADCRUMB
+        Muestra la ruta de navegación actual.
+        En otras páginas (leads.html, campanas.html) este texto
+        cambia, pero la estructura HTML es idéntica.
+      -->
+      <nav class="hdr-breadcrumb" aria-label="Ruta de navegación">
+        <span class="bc-root">MARCOM</span>
+        <span class="bc-sep" aria-hidden="true">/</span>
+        <span class="bc-current" aria-current="page">Dashboard</span>
+      </nav>
+
+      <!-- Empuja las acciones a la derecha -->
+      <div class="hdr-spacer" aria-hidden="true"></div>
+
+      <!--
+        TOGGLE DE VISTAS: Gerencial ↔ Operativa
+        events.js conecta el click en cada botón:
+          · Agrega .vt-active al botón pulsado, lo quita del otro
+          · Agrega .view-active a la sección correspondiente
+          · Actualiza aria-pressed y aria-hidden para accesibilidad
+        El atributo data-view conecta el botón con su sección:
+          data-view="gerencial" → activa #view-gerencial
+          data-view="operativa" → activa #view-operativa
+      -->
+      <div class="view-toggle" role="group" aria-label="Cambiar vista">
+        <button class="vt-btn vt-active" id="btn-gerencial"
+                aria-pressed="true" data-view="gerencial">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" width="13" height="13" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10"/>
+            <line x1="12" y1="20" x2="12" y2="4"/>
+            <line x1="6"  y1="20" x2="6"  y2="14"/>
+          </svg>
+          Gerencial
+        </button>
+        <button class="vt-btn" id="btn-operativa"
+                aria-pressed="false" data-view="operativa">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" width="13" height="13" aria-hidden="true">
+            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+          </svg>
+          Operativa
+        </button>
+      </div>
+
+      <!--
+        ACCIONES DEL HEADER
+        Elementos de control alineados a la derecha.
+      -->
+      <div class="hdr-actions">
+
+        <!--
+          FECHA DE HOY
+          init.js la puebla con Utils.formatDate(new Date()).
+          Ejemplo resultado: "lun. 8 mar. 2026"
+          font-family: IBM Plex Mono para alineación uniforme.
+        -->
+        <span class="date-badge" id="date-badge" aria-label="Fecha actual">—</span>
+
+        <!--
+          BOTÓN NOTIFICACIONES
+          events.js conecta el click.
+          .notif-dot es el punto rojo; se muestra/oculta con CSS
+          cuando hay alertas activas (init.js lo controla).
+        -->
+        <button class="hdr-icon-btn notif-btn" id="btn-notif"
+                aria-label="Notificaciones" title="Ver notificaciones">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span class="notif-dot" id="notif-dot" aria-hidden="true"></span>
+        </button>
+
+        <!--
+          BOTÓN TEMA OSCURO / CLARO
+          events.js conecta el click a toggleDark() de font.js.
+          font.js reemplaza el innerHTML del SVG según el tema:
+            · Modo claro activo  → muestra luna  (click → oscuro)
+            · Modo oscuro activo → muestra sol   (click → claro)
+          El id "dark-icon" es buscado por font.js con:
+          document.querySelectorAll('[id*="dark-icon"]')
+        -->
+        <button class="hdr-icon-btn" id="btn-dark"
+                aria-label="Cambiar tema" title="Modo oscuro / claro">
+          <svg id="dark-icon" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round">
+            <!-- font.js actualiza este SVG al cargar y al cambiar tema -->
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+
+      </div>
+      <!-- /hdr-actions -->
+
+    </header>
+    <!-- /app-header -->
+
+    <!-- ==========================================================
+      CONTENIDO PRINCIPAL
+      Área con scroll. Contiene las dos vistas del dashboard.
+      Una sola vista tiene .view-active a la vez.
+      events.js intercambia la clase al pulsar el toggle.
+    ========================================================== -->
+    <main class="main-content" id="main-content" role="main">
+
+      <!-- ========================================================
+        VISTA GERENCIAL
+        Para el director/gerente que revisa resultados globales.
+        Responde: ¿crecemos? ¿dónde falla el embudo? ¿es rentable?
+        Visible por defecto (.view-active).
+      ======================================================== -->
+      <section class="dashboard-view view-active"
+               id="view-gerencial"
+               role="region"
+               aria-label="Vista gerencial"
+               aria-hidden="false">
+
+        <!--
+          ENCABEZADO DE VISTA
+          render.js inyecta aquí el título y subtítulo:
+            <h1 class="view-title">Dashboard Gerencial</h1>
+            <p class="view-sub">Período: Marzo 2026</p>
+        -->
+        <div class="view-header" id="view-header-gerencial"></div>
+
+        <!-- ──────────────────────────────────────────────────────
+          FILA 1 — TENDENCIAS Y RENDIMIENTO
+          ──────────────────────────────────────────────────────
+          4 tarjetas MetricCard() construidas por render.js.
+          Fuente de datos: FALLBACK_DATA.gerencial.tendencias[]
+
+          · Total Leads       — total acumulado del período
+          · Leads Nuevos      — captados en el período actual
+          · Conversion Rate   — % leads convertidos a clientes
+          · Revenue Generado  — ingresos en COP atribuidos a mkt
+        ────────────────────────────────────────────────────── -->
+        <div class="section-block">
+          <h2 class="section-label">Tendencias y Rendimiento</h2>
+          <div class="kpis-grid" id="kpis-tendencias"
+               aria-label="KPIs de tendencias y rendimiento">
+            <!-- 4 × MetricCard — render.js inyecta aquí -->
+          </div>
+        </div>
+
+        <!-- ──────────────────────────────────────────────────────
+          FILA 2 — GRÁFICAS GERENCIALES
+          ──────────────────────────────────────────────────────
+          3 contenedores ChartCard() en grid de 3 columnas.
+          render.js crea los contenedores; luego cada función
+          de charts/ dibuja dentro del slot por su id.
+
+          #bar-gerencial   → barChart()
+            Leads captados vs Conversiones por mes (6 meses)
+            Datos: FALLBACK_DATA.gerencial.barras[]
+            { mes, leads, conv }
+
+          #donut-gerencial → donutChart()
+            Distribución de leads por canal de origen
+            Datos: FALLBACK_DATA.gerencial.fuentes[]
+            { name, count, color, pct }
+
+          #hbar-roi        → hBarChart()
+            ROI por canal (positivo en verde, negativo en rojo)
+            Datos: FALLBACK_DATA.gerencial.roiCanales[]
+            { canal, roi, positivo }
+        ────────────────────────────────────────────────────── -->
+        <div class="charts-row" id="charts-gerencial"
+             aria-label="Gráficas gerenciales">
+          <!-- 3 × ChartCard — render.js inyecta aquí -->
+        </div>
+
+        <!-- ──────────────────────────────────────────────────────
+          FILA 3 — DIAGNÓSTICO + SALUD FINANCIERA
+          ──────────────────────────────────────────────────────
+          Dos bloques en paralelo (grid 2 columnas en desktop,
+          1 columna en móvil). Cada bloque tiene 4 KPIs.
+
+          BLOQUE IZQUIERDO — Diagnóstico del Embudo
+            · Conversion Rate  — % leads que cerraron
+            · Funnel           — mini visual etapas del embudo
+            · Tiempo de Cierre — días promedio prospecto→ganado
+            · Leads Perdidos   — cantidad + motivo principal
+
+          BLOQUE DERECHO — Salud Financiera
+            · CPA              — inversión / clientes nuevos
+            · Pipeline Value   — valor potencial leads activos
+            · Valor Cliente    — revenue promedio por cliente
+            · ROI Campañas     — retorno sobre inversión total
+        ────────────────────────────────────────────────────── -->
+        <div class="diagnostico-row" id="diagnostico-gerencial">
+
+          <div class="section-block">
+            <h2 class="section-label">Diagnóstico del Embudo</h2>
+            <div class="kpis-grid" id="kpis-diagnostico"
+                 aria-label="KPIs de diagnóstico del embudo">
+              <!-- 4 × MetricCard — render.js inyecta aquí -->
+            </div>
+          </div>
+
+          <div class="section-block">
+            <h2 class="section-label">Salud Financiera</h2>
+            <div class="kpis-grid" id="kpis-financiera"
+                 aria-label="KPIs de salud financiera">
+              <!-- 4 × MetricCard — render.js inyecta aquí -->
+            </div>
+          </div>
+
+        </div>
+        <!-- /diagnostico-row -->
+
+        <!-- ──────────────────────────────────────────────────────
+          FILA 4 — TABLA DE CAMPAÑAS
+          ──────────────────────────────────────────────────────
+          TableCard() construida por render.js.
+          Columnas: Campaña | Canal | Leads | Conv. | ROI | Estado
+          render.js inyecta las filas en tbody#campanas-tbody
+          usando buildCampanaRow() por cada campaña.
+          El botón "Ver todas →" enlaza a campanas.html.
+        ────────────────────────────────────────────────────── -->
+        <div id="table-campanas" aria-label="Tabla de campañas">
+          <!-- TableCard — render.js inyecta aquí -->
+        </div>
+
+      </section>
+      <!-- /view-gerencial -->
+
+      <!-- ========================================================
+        VISTA OPERATIVA
+        Para el vendedor/coordinador que trabaja leads a diario.
+        Responde: ¿a quién contacto hoy? ¿qué está en riesgo?
+        Oculta por defecto (sin .view-active).
+      ======================================================== -->
+      <section class="dashboard-view"
+               id="view-operativa"
+               role="region"
+               aria-label="Vista operativa"
+               aria-hidden="true">
+
+        <!--
+          ENCABEZADO DE VISTA
+          render.js inyecta título y resumen del día:
+            <h1 class="view-title">Vista Operativa</h1>
+            <p class="view-sub">Hoy · 12 acciones pendientes</p>
+        -->
+        <div class="view-header" id="view-header-operativa"></div>
+
+        <!-- ──────────────────────────────────────────────────────
+          FILA 1 — ACCIÓN INMEDIATA
+          ──────────────────────────────────────────────────────
+          4 MetricCard() de alerta operativa.
+          Fuente: FALLBACK_DATA.operativa.metricas[]
+
+          · Leads Activos    — en funnel, sin contar ganados/perdidos
+          · Sin Contacto Hoy — superaron val_dias_sin_interaccion
+                               de tab_pmtros_marcom (color naranja)
+          · En Riesgo        — próximos a val_dias_expiracion_lead
+                               (color rojo, requiere acción urgente)
+          · Tareas Pendientes — fec_proxima_accion = hoy en
+                               tab_interacciones_lead
+        ────────────────────────────────────────────────────── -->
+        <div class="section-block">
+          <h2 class="section-label">Acción Inmediata</h2>
+          <div class="kpis-grid" id="kpis-operativa"
+               aria-label="KPIs de acción inmediata">
+            <!-- 4 × MetricCard — render.js inyecta aquí -->
+          </div>
+        </div>
+
+        <!-- ──────────────────────────────────────────────────────
+          FILA 2 — GRÁFICAS OPERATIVAS
+          ──────────────────────────────────────────────────────
+          2 ChartCard() en grid de 2 columnas.
+
+          #funnel-op  → hBarChart()
+            Leads por etapa del funnel (tab_etapas_funnel)
+            Datos: FALLBACK_DATA.operativa.funnel[]
+            { etapa, leads, color }
+
+          #temp-op    → donutChart()
+            Distribución de temperatura: frío / tibio / caliente
+            Calculado con val_score vs THRESHOLDS de config.js:
+              score < 40  → frío
+              score 40-69 → tibio
+              score >= 70 → caliente
+            Datos: FALLBACK_DATA.operativa.temperatura[]
+            { name, count, color, pct }
+        ────────────────────────────────────────────────────── -->
+        <div class="charts-row charts-row--2col" id="charts-operativa"
+             aria-label="Gráficas operativas">
+          <!-- 2 × ChartCard — render.js inyecta aquí -->
+        </div>
+
+        <!-- ──────────────────────────────────────────────────────
+          FILA 3 — TABLA DE LEADS RECIENTES
+          ──────────────────────────────────────────────────────
+          TableCard() construida por render.js.
+          Columnas: Lead | Empresa | Etapa | Score | Aging |
+                    Último contacto | Responsable
+          Ordenados por aging DESC (más estancados primero).
+          render.js inyecta filas en tbody#leads-tbody
+          usando buildLeadRow() por cada lead.
+          El botón "Ver todos →" enlaza a leads.html.
+        ────────────────────────────────────────────────────── -->
+        <div id="table-leads" aria-label="Tabla de leads recientes">
+          <!-- TableCard — render.js inyecta aquí -->
+        </div>
+
+        <!-- ──────────────────────────────────────────────────────
+          FILA 4 — ACCIONES DEL DÍA
+          ──────────────────────────────────────────────────────
+          Lista de tareas del vendedor para hoy.
+          render.js construye cada item con:
+            · Punto de color: rojo (urgente) / naranja / verde
+            · Nombre de la acción (ej: "Llamar a Carlos M.")
+            · Contexto (empresa + situación)
+            · Hora programada
+          Datos: FALLBACK_DATA.operativa.tareas[]
+          { urgencia, name, meta, time }
+        ────────────────────────────────────────────────────── -->
+        <div id="section-tareas" aria-label="Acciones del día">
+          <!-- Task list — render.js inyecta aquí -->
+        </div>
+
+      </section>
+      <!-- /view-operativa -->
+
+    </main>
+    <!-- /main-content -->
+
+  </div>
+  <!-- /main-wrap -->
+
+</div>
+<!-- /app-shell -->
+
+
+<!-- ================================================================
+  ELEMENTOS GLOBALES — fuera del grid, posición fixed
+================================================================ -->
+
+<!--
+  OVERLAY DEL SIDEBAR (móvil)
+  Capa semitransparente sobre el contenido cuando el sidebar
+  está abierto. events.js añade/quita .overlay-show.
+  Click en el overlay → cierra el sidebar.
+-->
+<div class="sb-overlay" id="sb-overlay" aria-hidden="true"></div>
+
+<!--
+  CONTENEDOR DE TOASTS
+  utils.js.showToast() y auth.js inyectan notificaciones aquí.
+  Posición: fixed bottom-right.
+  aria-live="polite" → el lector de pantalla anuncia cada toast.
+-->
+<div class="toast-container" id="toast-container"
+     role="status" aria-live="polite" aria-atomic="false"></div>
+
+
+<!-- ================================================================
+  SCRIPTS — ORDEN DE CARGA CRÍTICO
+  ──────────────────────────────────────────────────────────────────
+
+  font.js   → PRIMERO siempre. Aplica el tema guardado antes del
+              primer pintado del browser. Evita el FOUC (flash
+              blanco → oscuro al cargar en modo dark).
+              Expone: toggleDark() — función global
+
+  auth.js   → Verifica sesión activa. Sin sesión válida redirige
+              al login inmediatamente antes de renderizar nada.
+              Expone: Auth.requireAuth(), Auth.logout(),
+                      Auth.populateUserUI()
+
+  config.js → Constantes del dashboard. No tiene lógica.
+              Expone: NAV_ITEMS, ICONS, CHART_COLORS,
+                      THRESHOLDS, API, ENV, PERIODS
+
+  utils.js  → Funciones puras. No manipula el DOM directamente
+              ni hace fetch. Usadas por todos los demás archivos.
+              Expone: Utils.formatCurrency(), Utils.counter(),
+                      Utils.scoreClass(), Utils.showToast(), etc.
+
+  data.js   → Capa de datos. Fetch a la API (o JSON simulado
+              en dev). Si falla retorna FALLBACK_DATA.
+              Expone: getDashboardData(), FALLBACK_DATA
+
+  Componentes → Cada uno retorna un HTMLElement listo para el DOM.
+              No se auto-insertan. render.js los coloca.
+              metricCard.js → MetricCard(data) : HTMLElement
+              chartCard.js  → ChartCard(data)  : HTMLElement
+              tableCard.js  → TableCard(data)  : HTMLElement
+              alertItem.js  → AlertItem(data)  : HTMLElement
+
+  Gráficas  → Funciones que reciben (container, data) y dibujan
+              SVG puro dentro del container. Sin librerías.
+              barChart.js   → barChart(el, data)
+              donutChart.js → donutChart(el, data)
+              hBarChart.js  → hBarChart(el, data, type)
+
+  render.js → Usa todos los anteriores para construir el DOM
+              completo. Se ejecuta cuando todos los componentes
+              y gráficas ya están disponibles como funciones.
+
+  events.js → Conecta todos los addEventListener del dashboard.
+              Se ejecuta después de render.js para que los
+              elementos ya existan en el DOM.
+
+  init.js   → DOMContentLoaded: verifica sesión con Auth,
+              llama getDashboardData(), luego Render.* y Events.init().
+              Es el director de orquesta — nadie más llama a los demás.
+================================================================ -->
+
+<!-- Tema (evita FOUC) -->
+<script src="../js/font.js"></script>
+
+<!-- Autenticación -->
+<script src="../js/auth.js"></script>
+<script src="../js/utils.js"></script>
+
+
+<!-- Base -->
+<script src="../js/dashboard/config.js"></script>
+<script src="../js/dashboard/data.js"></script>
+
+<!-- Componentes -->
+<script src="../js/dashboard/components/metriccard.js"></script>
+<script src="../js/dashboard/components/chartcard.js"></script>
+<script src="../js/dashboard/render.js"></script>
+
+<!-- Gráficas -->
+<script src="../js/dashboard/charts/barchart.js"></script>
+<!-- Lógica -->
+<script src="../js/dashboard/init.js"></script>
+
+</body>
+</html>

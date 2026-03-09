@@ -1,0 +1,411 @@
+/* ================================================================
+   campanas.css — Estilos del módulo Campañas + Plantillas
+   Módulo  : Marketing y Comercial · ERP ADSO 3171727
+   Versión : 1.0
+   ================================================================ */
+
+/* ── Page header ─────────────────────────────────────────────── */
+.page-header {
+  display        : flex;
+  align-items    : flex-start;
+  justify-content: space-between;
+  margin-bottom  : 24px;
+  gap            : 16px;
+  flex-wrap      : wrap;
+}
+.page-title { font-family:var(--font); font-size:1.4rem; font-weight:700; color:var(--text); }
+.page-sub   { font-size:.82rem; color:var(--text-muted); margin-top:3px; }
+
+/* ── KPIs resumen ────────────────────────────────────────────── */
+.kpis-row {
+  display              : grid;
+  grid-template-columns: repeat(4,1fr);
+  gap                  : 16px;
+  margin-bottom        : 24px;
+}
+@media(max-width:1000px){ .kpis-row{ grid-template-columns:repeat(2,1fr); } }
+@media(max-width:560px) { .kpis-row{ grid-template-columns:1fr; } }
+
+.kpi-card {
+  background   : var(--card);
+  border       : 1px solid var(--border);
+  border-radius: var(--radius);
+  padding      : 16px 20px;
+  box-shadow   : var(--shadow-sm);
+  border-top   : 3px solid transparent;
+  transition   : box-shadow var(--dur), transform var(--dur);
+}
+.kpi-card:hover { box-shadow:var(--shadow); transform:translateY(-1px); }
+.kc-blue   { border-top-color:var(--accent);  }
+.kc-green  { border-top-color:var(--success); }
+.kc-purple { border-top-color:var(--info);    }
+.kc-orange { border-top-color:var(--warning); }
+
+.kpi-card-top { display:flex; align-items:center; justify-content:space-between; margin-bottom:10px; }
+.kc-icon {
+  width:32px; height:32px; border-radius:var(--radius-sm);
+  display:flex; align-items:center; justify-content:center;
+}
+.kc-icon svg { width:15px; height:15px; }
+.kci-blue   { background:var(--accent-bg);  color:var(--accent);  }
+.kci-green  { background:var(--success-bg); color:var(--success); }
+.kci-purple { background:var(--info-bg);    color:var(--info);    }
+.kci-orange { background:var(--warning-bg); color:var(--warning); }
+
+.kc-trend { font-size:.72rem; font-weight:600; padding:2px 7px; border-radius:20px; }
+.kct-up   { background:var(--success-bg); color:var(--success); }
+.kct-info { background:var(--accent-bg);  color:var(--accent);  }
+
+.kc-value { font-family:var(--font); font-size:1.5rem; font-weight:700; color:var(--text); line-height:1.1; margin-bottom:3px; }
+.kc-label { font-size:.78rem; color:var(--text-muted); font-weight:500; }
+
+/* ── Toolbar ─────────────────────────────────────────────────── */
+.toolbar {
+  display      : flex;
+  align-items  : center;
+  gap          : 10px;
+  margin-bottom: 20px;
+  flex-wrap    : wrap;
+}
+.filter-select {
+  padding:7px 10px; border:1px solid var(--border); border-radius:var(--radius-sm);
+  background:var(--card); color:var(--text); font-size:.82rem;
+  cursor:pointer; outline:none; transition:border-color var(--dur);
+}
+.filter-select:focus { border-color:var(--accent); }
+.toolbar-spacer { flex:1; }
+
+/* ── Tabla campañas ──────────────────────────────────────────── */
+.table-card {
+  background   : var(--card);
+  border       : 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow   : var(--shadow-sm);
+  overflow     : hidden;
+}
+.table-card-header {
+  display        : flex;
+  align-items    : center;
+  justify-content: space-between;
+  padding        : 16px 20px 14px;
+  border-bottom  : 1px solid var(--border);
+  flex-wrap      : wrap;
+  gap            : 10px;
+}
+.tc-title { font-family:var(--font); font-size:.875rem; font-weight:700; color:var(--text); }
+.tc-count {
+  background:var(--bg-2); border:1px solid var(--border);
+  border-radius:20px; padding:1px 9px;
+  font-size:.72rem; font-weight:600; color:var(--text-muted);
+}
+
+.table-scroll { overflow-x:auto; scrollbar-width:thin; scrollbar-color:var(--border) transparent; }
+
+.camp-table {
+  width:100%; border-collapse:collapse; font-size:.845rem;
+}
+.camp-table thead tr { border-bottom:1px solid var(--border); background:var(--card-2); }
+.camp-table th {
+  padding:10px 14px; text-align:left;
+  font-size:.72rem; font-weight:600; color:var(--text-muted);
+  text-transform:uppercase; letter-spacing:.05em; white-space:nowrap;
+  cursor:pointer; user-select:none;
+}
+.camp-table th:hover { color:var(--text); }
+.camp-table th.th-active { color:var(--accent); }
+.camp-table tbody tr {
+  border-bottom:1px solid var(--border);
+  transition:background var(--dur);
+  cursor:pointer;
+}
+.camp-table tbody tr:last-child { border-bottom:none; }
+.camp-table tbody tr:hover { background:var(--bg-2); }
+.camp-table td { padding:12px 14px; color:var(--text-2); white-space:nowrap; }
+
+/* Celda nombre */
+.camp-name-cell { display:flex; align-items:center; gap:10px; }
+.camp-tipo-icon {
+  width:32px; height:32px; border-radius:var(--radius-sm);
+  display:flex; align-items:center; justify-content:center; flex-shrink:0;
+}
+.camp-tipo-icon svg { width:14px; height:14px; }
+.cti-gen   { background:var(--accent-bg);  color:var(--accent);  }
+.cti-promo { background:var(--warning-bg); color:var(--warning); }
+.cti-nur   { background:var(--info-bg);    color:var(--info);    }
+.cti-re    { background:var(--success-bg); color:var(--success); }
+.cti-brand { background:var(--bg-2);       color:var(--text-muted); border:1px solid var(--border); }
+
+.camp-name  { font-weight:600; font-size:.855rem; color:var(--text); }
+.camp-seg   { font-size:.72rem; color:var(--text-muted); margin-top:1px; }
+
+/* ROI coloreado */
+.roi-high { color:var(--success); font-family:var(--font-mono); font-weight:700; }
+.roi-mid  { color:var(--warning); font-family:var(--font-mono); font-weight:700; }
+.roi-low  { color:var(--danger);  font-family:var(--font-mono); font-weight:700; }
+.roi-na   { color:var(--text-muted); font-family:var(--font-mono); }
+
+.mono-val { font-family:var(--font-mono); font-size:.82rem; }
+
+/* ── DRAWER ──────────────────────────────────────────────────── */
+.camp-drawer {
+  position  : fixed;
+  top       : 0; right:0;
+  width     : 500px;
+  max-width : 96vw;
+  height    : 100vh;
+  background: var(--card);
+  border-left:1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  z-index   : 400;
+  display   : flex;
+  flex-direction: column;
+  transform : translateX(100%);
+  transition: transform .32s var(--ease);
+  overflow  : hidden;
+}
+.camp-drawer.drawer-open { transform:translateX(0); }
+
+.drawer-overlay {
+  display   : none;
+  position  : fixed;
+  inset     : 0;
+  background: rgba(0,0,0,.35);
+  backdrop-filter: blur(2px);
+  z-index   : 399;
+}
+.drawer-overlay.drawer-overlay-show { display:block; }
+
+/* Drawer header */
+.cd-header {
+  display        : flex;
+  align-items    : flex-start;
+  justify-content: space-between;
+  padding        : 20px 22px 16px;
+  border-bottom  : 1px solid var(--border);
+  flex-shrink    : 0;
+  gap            : 12px;
+}
+.cd-title-block { flex:1; min-width:0; }
+.cd-nombre { font-family:var(--font); font-size:1.1rem; font-weight:700; color:var(--text); margin-bottom:6px; }
+.cd-badges { display:flex; gap:6px; flex-wrap:wrap; }
+.cd-close {
+  width:30px; height:30px; border-radius:var(--radius-sm);
+  display:flex; align-items:center; justify-content:center;
+  background:var(--bg-2); border:1px solid var(--border);
+  cursor:pointer; flex-shrink:0; color:var(--text-muted);
+  transition:all var(--dur);
+}
+.cd-close:hover { background:var(--danger-bg); color:var(--danger); border-color:var(--danger); }
+.cd-close svg { width:14px; height:14px; }
+
+/* Drawer body scroll */
+.cd-body {
+  flex    : 1;
+  overflow-y: auto;
+  padding : 0;
+  scrollbar-width:thin;
+  scrollbar-color:var(--border) transparent;
+}
+
+/* Secciones del drawer */
+.cd-section {
+  padding      : 16px 22px;
+  border-bottom: 1px solid var(--border);
+}
+.cd-section:last-child { border-bottom:none; }
+
+.cd-section-title {
+  font-size     : .72rem;
+  font-weight   : 600;
+  color         : var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  margin-bottom : 12px;
+}
+
+/* KPIs en el drawer */
+.cd-kpis {
+  display              : grid;
+  grid-template-columns: repeat(2,1fr);
+  gap                  : 10px;
+}
+.cd-kpi {
+  background   : var(--card-2);
+  border       : 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding      : 12px 14px;
+}
+.cd-kpi-val {
+  font-family: var(--font);
+  font-size  : 1.2rem;
+  font-weight: 700;
+  color      : var(--text);
+  line-height: 1.1;
+  margin-bottom:2px;
+}
+.cd-kpi-val.ckv-green  { color:var(--success); }
+.cd-kpi-val.ckv-blue   { color:var(--accent);  }
+.cd-kpi-val.ckv-purple { color:var(--info);    }
+.cd-kpi-val.ckv-orange { color:var(--warning); }
+.cd-kpi-lbl { font-size:.70rem; color:var(--text-muted); font-weight:500; }
+
+/* Gráfica de barras simple (CSS) */
+.cd-chart { display:flex; flex-direction:column; gap:6px; }
+.cc-row   { display:flex; align-items:center; gap:8px; }
+.cc-label { font-family:var(--font-mono); font-size:.68rem; color:var(--text-muted); width:60px; flex-shrink:0; }
+.cc-bar-wrap { flex:1; height:18px; background:var(--bg-2); border-radius:3px; overflow:hidden; }
+.cc-bar-fill {
+  height:100%; border-radius:3px;
+  background:linear-gradient(90deg,var(--accent),var(--info));
+  transition:width .7s var(--ease);
+  min-width:4px;
+}
+.cc-val { font-family:var(--font-mono); font-size:.70rem; color:var(--text-muted); width:28px; text-align:right; flex-shrink:0; }
+
+/* Presupuesto */
+.cd-presupuesto {}
+.cp-row {
+  display        : flex;
+  justify-content: space-between;
+  align-items    : center;
+  margin-bottom  : 6px;
+}
+.cp-label { font-size:.82rem; color:var(--text-2); }
+.cp-val   { font-family:var(--font-mono); font-size:.82rem; font-weight:600; color:var(--text); }
+.cp-bar-wrap {
+  height:10px; background:var(--bg-2); border-radius:5px;
+  overflow:hidden; margin-bottom:6px;
+}
+.cp-bar-fill {
+  height:100%; border-radius:5px;
+  background:linear-gradient(90deg,var(--accent),var(--info));
+  transition:width .8s var(--ease);
+}
+.cp-pct { font-size:.75rem; color:var(--text-muted); }
+
+/* Preview plantilla */
+.cd-plantilla-preview {
+  background   : var(--bg-2);
+  border       : 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding      : 12px 14px;
+  margin-bottom: 10px;
+}
+.cpp-nombre { font-size:.82rem; font-weight:600; color:var(--text); margin-bottom:4px; }
+.cpp-text   { font-size:.78rem; color:var(--text-muted); line-height:1.5; }
+.cpp-empty  { font-size:.82rem; color:var(--text-muted); font-style:italic; }
+
+/* Leads recientes en drawer */
+.cd-leads-list { display:flex; flex-direction:column; gap:8px; }
+.cd-lead-item  {
+  display:flex; align-items:center; gap:10px;
+  padding:8px 10px; background:var(--bg-2);
+  border:1px solid var(--border); border-radius:var(--radius-sm);
+}
+.cd-lead-info  { flex:1; min-width:0; }
+.cd-lead-name  { font-size:.82rem; font-weight:600; color:var(--text); }
+.cd-lead-emp   { font-size:.72rem; color:var(--text-muted); }
+.cd-lead-fecha { font-family:var(--font-mono); font-size:.70rem; color:var(--text-muted); flex-shrink:0; }
+
+/* ── MODAL NUEVA CAMPAÑA ─────────────────────────────────────── */
+.modal-overlay {
+  display   : none;
+  position  : fixed;
+  inset     : 0;
+  background: rgba(0,0,0,.45);
+  backdrop-filter:blur(4px);
+  z-index   : 500;
+  align-items:center;
+  justify-content:center;
+  padding   : 20px;
+}
+.modal-overlay.modal-show { display:flex; }
+
+.modal-box {
+  background   : var(--card);
+  border       : 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow   : var(--shadow-lg);
+  width        : 100%;
+  max-width    : 560px;
+  max-height   : 90vh;
+  overflow-y   : auto;
+  animation    : modalIn .25s var(--ease);
+}
+@keyframes modalIn {
+  from { opacity:0; transform:scale(.96) translateY(8px); }
+  to   { opacity:1; transform:scale(1)   translateY(0);   }
+}
+
+.modal-header {
+  display        : flex;
+  align-items    : center;
+  justify-content: space-between;
+  padding        : 20px 24px 16px;
+  border-bottom  : 1px solid var(--border);
+  position       : sticky;
+  top            : 0;
+  background     : var(--card);
+  z-index        : 1;
+}
+.modal-title { font-family:var(--font); font-size:1rem; font-weight:700; color:var(--text); }
+.modal-close {
+  width:28px; height:28px; border-radius:var(--radius-sm);
+  display:flex; align-items:center; justify-content:center;
+  background:var(--bg-2); border:1px solid var(--border);
+  cursor:pointer; color:var(--text-muted); transition:all var(--dur);
+}
+.modal-close:hover { background:var(--danger-bg); color:var(--danger); border-color:var(--danger); }
+.modal-close svg { width:14px; height:14px; }
+
+.modal-body { padding:20px 24px; }
+
+.form-grid-2 {
+  display              : grid;
+  grid-template-columns: 1fr 1fr;
+  gap                  : 14px;
+}
+@media(max-width:480px){ .form-grid-2{ grid-template-columns:1fr; } }
+
+.form-field { display:flex; flex-direction:column; gap:5px; }
+.form-field.ff-full { grid-column:1/-1; }
+
+.form-label {
+  font-size:.78rem; font-weight:600; color:var(--text-2);
+}
+.form-input, .form-select, .form-textarea {
+  padding:8px 11px; border:1px solid var(--border);
+  border-radius:var(--radius-sm); background:var(--bg);
+  color:var(--text); font-family:var(--font-body); font-size:.845rem;
+  outline:none; transition:border-color var(--dur), box-shadow var(--dur);
+}
+.form-input:focus, .form-select:focus, .form-textarea:focus {
+  border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-bg);
+}
+.form-textarea { resize:vertical; min-height:80px; }
+
+.modal-footer {
+  display        : flex;
+  justify-content: flex-end;
+  gap            : 10px;
+  padding        : 16px 24px 20px;
+  border-top     : 1px solid var(--border);
+}
+
+/* ── Animaciones ──────────────────────────────────────────────── */
+.anim { opacity:0; transform:translateY(10px); animation:fadeUp .45s var(--ease) forwards; }
+.anim-1{ animation-delay:.04s; }
+.anim-2{ animation-delay:.08s; }
+.anim-3{ animation-delay:.13s; }
+.anim-4{ animation-delay:.18s; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(10px); }
+  to   { opacity:1; transform:translateY(0);    }
+}
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media(max-width:768px){
+  .camp-drawer { width:100vw; }
+  .page-header { flex-direction:column; }
+}

@@ -1,0 +1,50 @@
+[
+  {
+    "id"         : "pl001",
+    "nombre"     : "Promo Black Friday Email",
+    "tipo"       : "Promocional / Ventas",
+    "asunto"     : "🔥 Oferta especial para {{nombre}} — Solo este Black Friday",
+    "variables"  : ["{{nombre}}", "{{empresa}}", "{{descuento}}", "{{fecha_limite}}"],
+    "creadoPor"  : "María López",
+    "creadoEn"   : "2025-10-15",
+    "ultimoUso"  : "2025-11-01",
+    "veces"      : 3,
+    "cuerpoHtml" : "<div style='font-family:sans-serif;max-width:600px;margin:0 auto'><div style='background:#0057FF;padding:32px 24px;text-align:center'><h1 style='color:#fff;margin:0;font-size:28px'>🔥 Black Friday</h1><p style='color:rgba(255,255,255,0.85);margin:8px 0 0'>Oferta exclusiva para ti</p></div><div style='padding:32px 24px;background:#fff'><p style='font-size:16px;color:#1a1a2e'>Hola <strong>{{nombre}}</strong>,</p><p style='color:#4a4a6a;line-height:1.7'>Tenemos una oferta especial pensada para <strong>{{empresa}}</strong> este Black Friday. Aprovecha descuentos de hasta el <strong>{{descuento}}</strong> en todos nuestros planes.</p><p style='color:#4a4a6a;line-height:1.7'>Esta oferta es válida solo hasta el <strong>{{fecha_limite}}</strong>. No dejes pasar esta oportunidad única.</p><div style='text-align:center;margin:32px 0'><a href='#' style='background:#0057FF;color:#fff;padding:14px 32px;border-radius:8px;text-decoration:none;font-weight:700;font-size:16px'>Ver oferta ahora →</a></div></div><div style='background:#f5f5f5;padding:16px 24px;text-align:center'><p style='color:#888;font-size:12px;margin:0'>© 2025 MARCOM · Si no deseas recibir estos correos, <a href='#' style='color:#0057FF'>haz clic aquí</a></p></div></div>"
+  },
+  {
+    "id"         : "pl002",
+    "nombre"     : "Demo SaaS Invitación",
+    "tipo"       : "Generación de Leads",
+    "asunto"     : "{{nombre}}, te invitamos a una demo exclusiva 🚀",
+    "variables"  : ["{{nombre}}", "{{empresa}}", "{{fecha_demo}}", "{{responsable}}"],
+    "creadoPor"  : "Carlos Ruiz",
+    "creadoEn"   : "2025-09-20",
+    "ultimoUso"  : "2025-10-10",
+    "veces"      : 2,
+    "cuerpoHtml" : "<div style='font-family:sans-serif;max-width:600px;margin:0 auto'><div style='background:#7C3AED;padding:32px 24px;text-align:center'><h1 style='color:#fff;margin:0;font-size:24px'>Demo exclusiva para {{empresa}}</h1></div><div style='padding:32px 24px;background:#fff'><p style='font-size:16px;color:#1a1a2e'>Hola <strong>{{nombre}}</strong>,</p><p style='color:#4a4a6a;line-height:1.7'>Te invitamos a una demo exclusiva de nuestra plataforma. En solo 30 minutos verás cómo <strong>{{empresa}}</strong> puede transformar su proceso comercial.</p><p style='color:#4a4a6a;line-height:1.7'><strong>Fecha propuesta:</strong> {{fecha_demo}}<br/><strong>Tu asesor:</strong> {{responsable}}</p><div style='text-align:center;margin:32px 0'><a href='#' style='background:#7C3AED;color:#fff;padding:14px 32px;border-radius:8px;text-decoration:none;font-weight:700;font-size:16px'>Confirmar asistencia →</a></div></div><div style='background:#f5f5f5;padding:16px 24px;text-align:center'><p style='color:#888;font-size:12px;margin:0'>© 2025 MARCOM · <a href='#' style='color:#7C3AED'>Cancelar suscripción</a></p></div></div>"
+  },
+  {
+    "id"         : "pl003",
+    "nombre"     : "LinkedIn Conexión B2B",
+    "tipo"       : "Generación de Leads",
+    "asunto"     : "Una propuesta de valor para {{empresa}}, {{nombre}}",
+    "variables"  : ["{{nombre}}", "{{empresa}}", "{{cargo}}", "{{beneficio}}"],
+    "creadoPor"  : "Ana Torres",
+    "creadoEn"   : "2026-01-05",
+    "ultimoUso"  : "2026-01-10",
+    "veces"      : 1,
+    "cuerpoHtml" : "<div style='font-family:sans-serif;max-width:600px;margin:0 auto'><div style='background:#0077B5;padding:32px 24px;text-align:center'><h1 style='color:#fff;margin:0;font-size:22px'>Conectemos, {{nombre}}</h1></div><div style='padding:32px 24px;background:#fff'><p style='font-size:16px;color:#1a1a2e'>Hola <strong>{{nombre}}</strong>,</p><p style='color:#4a4a6a;line-height:1.7'>Vi tu perfil y noté que eres <strong>{{cargo}}</strong> en <strong>{{empresa}}</strong>. Creo que nuestra solución puede ayudarte a <strong>{{beneficio}}</strong>.</p><p style='color:#4a4a6a;line-height:1.7'>¿Tendrías 15 minutos esta semana para conversar? Sin compromisos.</p><div style='text-align:center;margin:32px 0'><a href='#' style='background:#0077B5;color:#fff;padding:14px 32px;border-radius:8px;text-decoration:none;font-weight:700;font-size:16px'>Agendar llamada →</a></div></div><div style='background:#f5f5f5;padding:16px 24px;text-align:center'><p style='color:#888;font-size:12px;margin:0'>© 2026 MARCOM · <a href='#' style='color:#0077B5'>Cancelar suscripción</a></p></div></div>"
+  },
+  {
+    "id"         : "pl004",
+    "nombre"     : "Reactivación — Te extrañamos",
+    "tipo"       : "Re-engagement",
+    "asunto"     : "{{nombre}}, tenemos algo especial para tu regreso 💙",
+    "variables"  : ["{{nombre}}", "{{empresa}}", "{{meses_inactivo}}", "{{descuento}}"],
+    "creadoPor"  : "María López",
+    "creadoEn"   : "2026-01-28",
+    "ultimoUso"  : "2026-02-01",
+    "veces"      : 1,
+    "cuerpoHtml" : "<div style='font-family:sans-serif;max-width:600px;margin:0 auto'><div style='background:#00A76F;padding:32px 24px;text-align:center'><h1 style='color:#fff;margin:0;font-size:24px'>¡Te extrañamos, {{nombre}}! 💙</h1></div><div style='padding:32px 24px;background:#fff'><p style='font-size:16px;color:#1a1a2e'>Hola <strong>{{nombre}}</strong>,</p><p style='color:#4a4a6a;line-height:1.7'>Hace <strong>{{meses_inactivo}} meses</strong> que no sabemos nada de <strong>{{empresa}}</strong> y queremos reconectar. Hemos lanzado nuevas funcionalidades que creemos pueden interesarte.</p><p style='color:#4a4a6a;line-height:1.7'>Como bienvenida, te ofrecemos un <strong>{{descuento}} de descuento</strong> en tu próxima contratación.</p><div style='text-align:center;margin:32px 0'><a href='#' style='background:#00A76F;color:#fff;padding:14px 32px;border-radius:8px;text-decoration:none;font-weight:700;font-size:16px'>Ver novedades →</a></div></div><div style='background:#f5f5f5;padding:16px 24px;text-align:center'><p style='color:#888;font-size:12px;margin:0'>© 2026 MARCOM · <a href='#' style='color:#00A76F'>Cancelar suscripción</a></p></div></div>"
+  }
+]

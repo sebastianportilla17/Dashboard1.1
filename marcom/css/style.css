@@ -1,0 +1,960 @@
+/* ================================================================
+   style.css — Estilos Globales MARCOM
+   Módulo  : Marketing y Comercial · ERP ADSO 3171727
+   Versión : 5.1 — Corregido
+
+   PÁGINAS QUE USAN ESTE ARCHIVO
+   ──────────────────────────────────────────────────────────────
+   dashboard.html · leads.html · campanas.html
+   kpis.html · configuracion.html
+
+   QUÉ VIVE AQUÍ vs EN LOS CSS ESPECÍFICOS
+   ──────────────────────────────────────────────────────────────
+   style.css      → Todo lo compartido entre páginas:
+                    variables, reset, tipografía, layout del
+                    app shell (sidebar + header + main), badges,
+                    avatares, toasts, animaciones globales.
+
+   dashboard.css  → Solo lo exclusivo del dashboard
+   leads.css      → Solo lo exclusivo de leads.html
+   campanas.css   → Solo lo exclusivo de campanas.html
+
+   ÍNDICE
+   ──────────────────────────────────────────────────────────────
+    1. Variables — Tema Claro    (:root)
+    2. Variables — Tema Oscuro   (html.dark)
+    3. Reset universal
+    4. Tipografía base
+    5. App Shell — Grid Nivel 0
+    6. Sidebar
+       6a. Brand / Logo
+       6b. Navegación
+       6c. Footer usuario + logout
+    7. Main wrap
+    8. Header global
+       8a. Breadcrumb
+       8b. Toggle de vistas
+       8c. Acciones (fecha, notif, tema)
+    9. Main content
+   10. Utilitarios de texto
+   11. Utilitarios de layout
+   12. Badges de estado
+   13. Avatares
+   14. Colores semánticos de datos
+       14a. Score de leads
+       14b. Aging
+       14c. ROI
+   15. Botones base
+   16. Toasts
+   17. Overlay móvil
+   18. Animaciones globales
+   19. Responsive del shell
+       19a. ≤ 960px
+       19b. ≤ 768px
+       19c. ≤ 480px
+   ================================================================ */
+
+
+/* ================================================================
+   1. VARIABLES — TEMA CLARO
+   ================================================================ */
+:root {
+
+  /* Superficies */
+  --bg     : #F4F5F7;
+  --bg-2   : #ECEDF2;
+  --card   : #FFFFFF;
+  --card-2 : #F8F9FB;
+
+  /* Texto */
+  --text       : #0F1623;
+  --text-2     : #3D4655;
+  --text-muted : #7B8799;
+
+  /* Bordes */
+  --border   : #E2E6EF;
+  --border-2 : #C8CDD9;
+
+  /* Acento Principal */
+  --accent    : #0057FF;
+  --accent-2  : #0046CC;
+  --accent-bg : rgba(0, 87, 255, 0.08);
+
+  /* Colores Semánticos */
+  --success    : #00A76F;
+  --success-bg : rgba(0, 167, 111, 0.10);
+  --warning    : #F59E0B;
+  --warning-bg : rgba(245, 158, 11, 0.10);
+  --danger     : #E53935;
+  --danger-bg  : rgba(229, 57, 53, 0.10);
+  --info       : #6366F1;
+  --info-bg    : rgba(99, 102, 241, 0.10);
+
+  /* ── Sidebar Blanco ──────────────────────────────────────────
+     Fondo blanco con acento azul para item activo.
+     En modo oscuro html.dark lo sobreescribe automáticamente.
+  ────────────────────────────────────────────────────────── */
+  --sb-w           : 240px;
+  --sb-bg          : #FFFFFF;
+  --sb-text        : #6B7280;
+  --sb-hover       : #F3F4F6;
+  --sb-active      : rgba(0, 87, 255, 0.08);
+  --sb-active-text : #0057FF;
+
+  /* Layout */
+  --header-h : 60px;
+
+  /* Radios */
+  --radius-sm : 6px;
+  --radius    : 10px;
+  --radius-lg : 14px;
+
+  /* Sombras */
+  --shadow-sm : 0 1px 3px rgba(0,0,0,.06), 0 1px 2px rgba(0,0,0,.04);
+  --shadow    : 0 4px 12px rgba(0,0,0,.08), 0 2px 4px rgba(0,0,0,.04);
+  --shadow-lg : 0 10px 30px rgba(0,0,0,.12), 0 4px 10px rgba(0,0,0,.06);
+
+  /* Tipografía */
+  --font      : 'Sora', system-ui, sans-serif;
+  --font-body : 'IBM Plex Sans', system-ui, sans-serif;
+  --font-mono : 'IBM Plex Mono', monospace;
+
+  /* Animaciones */
+  --ease : cubic-bezier(0.16, 1, 0.3, 1);
+  --dur  : 200ms;
+}
+
+
+/* ================================================================
+   2. VARIABLES — TEMA OSCURO
+   ================================================================ */
+html.dark {
+
+  /* Superficies */
+  --bg     : #0A0E18;
+  --bg-2   : #111827;
+  --card   : #141C2E;
+  --card-2 : #1A2236;
+
+  /* Texto */
+  --text       : #EEF1F8;
+  --text-2     : #A8B0C0;
+  --text-muted : #5A6478;
+
+  /* Bordes */
+  --border   : #1E2A40;
+  --border-2 : #2A3850;
+
+  /* Acento */
+  --accent    : #4080FF;
+  --accent-2  : #3370FF;
+  --accent-bg : rgba(64, 128, 255, 0.14);
+
+  /* Semánticos */
+  --success    : #00C48C;
+  --success-bg : rgba(0, 196, 140, 0.14);
+  --warning    : #FBBF24;
+  --warning-bg : rgba(251, 191, 36, 0.14);
+  --danger     : #F04438;
+  --danger-bg  : rgba(240, 68, 56, 0.14);
+  --info       : #818CF8;
+  --info-bg    : rgba(129, 140, 248, 0.14);
+
+  /* Sidebar oscuro */
+  --sb-bg          : #070A12;
+  --sb-text        : #6B7485;
+  --sb-hover       : rgba(255, 255, 255, 0.05);
+  --sb-active      : rgba(64, 128, 255, 0.22);
+  --sb-active-text : #FFFFFF;
+
+  /* Sombras */
+  --shadow-sm : 0 1px 3px rgba(0,0,0,.30), 0 1px 2px rgba(0,0,0,.20);
+  --shadow    : 0 4px 12px rgba(0,0,0,.40), 0 2px 4px rgba(0,0,0,.20);
+  --shadow-lg : 0 10px 30px rgba(0,0,0,.50), 0 4px 10px rgba(0,0,0,.30);
+}
+
+
+/* ================================================================
+   3. RESET UNIVERSAL
+   ================================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin    : 0;
+  padding   : 0;
+}
+
+html {
+  font-size              : 16px;
+  -webkit-font-smoothing : antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering         : optimizeLegibility;
+}
+
+body {
+  font-family: var(--font-body);
+  background : var(--bg);
+  color      : var(--text);
+  line-height: 1.5;
+  min-height : 100vh;
+  transition : background var(--dur) var(--ease),
+               color      var(--dur) var(--ease);
+}
+
+a {
+  color          : var(--accent);
+  text-decoration: none;
+  transition     : color var(--dur);
+}
+a:hover { color: var(--accent-2); }
+
+button {
+  cursor     : pointer;
+  font-family: var(--font-body);
+  border     : none;
+  background : none;
+  line-height: 1;
+}
+
+input, select, textarea {
+  font-family: var(--font-body);
+  font-size  : 0.875rem;
+  color      : var(--text);
+}
+
+svg    { display: block; }
+ul, ol { list-style: none; }
+img    { max-width: 100%; display: block; }
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font);
+  color      : var(--text);
+  line-height: 1.2;
+  font-weight: 700;
+}
+
+
+/* ================================================================
+   4. TIPOGRAFÍA BASE
+   ================================================================ */
+h1 { font-size: 1.50rem; }
+h2 { font-size: 1.13rem; }
+h3 { font-size: 1.00rem; }
+h4 { font-size: 0.88rem; }
+
+p {
+  font-family: var(--font-body);
+  font-size  : 0.875rem;
+  color      : var(--text-2);
+  line-height: 1.6;
+}
+
+small {
+  font-size: 0.75rem;
+  color    : var(--text-muted);
+}
+
+
+/* ================================================================
+   5. APP SHELL — GRID NIVEL 0
+   ================================================================ */
+.app-shell {
+  display              : grid;
+  grid-template-columns: var(--sb-w) 1fr;
+  min-height           : 100vh;
+}
+
+
+/* ================================================================
+   6. SIDEBAR
+   ================================================================ */
+.sidebar {
+  background    : var(--sb-bg);
+  border-right  : 1px solid var(--border);
+  width         : var(--sb-w);
+  height        : 100vh;
+  position      : sticky;
+  top           : 0;
+  display       : flex;
+  flex-direction: column;
+  overflow-y    : auto;
+  overflow-x    : hidden;
+  z-index       : 100;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+  transition    : transform 0.28s var(--ease);
+}
+
+
+/* ── 6a. BRAND / LOGO ─────────────────────────────────────────── */
+.sb-brand {
+  display      : flex;
+  align-items  : center;
+  gap          : 11px;
+  padding      : 20px 18px 16px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink  : 0;
+}
+
+.sb-brand-icon {
+  width          : 36px;
+  height         : 36px;
+  background     : var(--accent);
+  border-radius  : var(--radius-sm);
+  display        : flex;
+  align-items    : center;
+  justify-content: center;
+  flex-shrink    : 0;
+}
+.sb-brand-icon svg { width: 18px; height: 18px; color: #fff; }
+
+.sb-brand-text { display: flex; flex-direction: column; gap: 2px; }
+
+.sb-brand-name {
+  font-family   : var(--font);
+  font-size     : 0.95rem;
+  font-weight   : 700;
+  color         : var(--text);
+  letter-spacing: 0.04em;
+  line-height   : 1;
+}
+
+.sb-brand-sub {
+  font-family: var(--font-body);
+  font-size  : 0.67rem;
+  color      : var(--text-muted);
+  line-height: 1;
+}
+
+
+/* ── 6b. NAVEGACIÓN ───────────────────────────────────────────── */
+.sb-nav {
+  flex          : 1;
+  padding       : 10px;
+  display       : flex;
+  flex-direction: column;
+  gap           : 2px;
+  overflow-y    : auto;
+  scrollbar-width: none;
+}
+
+.sb-section-label {
+  font-family   : var(--font-body);
+  font-size     : 0.63rem;
+  font-weight   : 600;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color         : rgba(0, 0, 0, 0.30);
+  padding       : 12px 10px 4px;
+}
+
+html.dark .sb-section-label {
+  color: rgba(255, 255, 255, 0.22);
+}
+
+.sb-item {
+  display        : flex;
+  align-items    : center;
+  gap            : 9px;
+  padding        : 9px 10px;
+  border-radius  : var(--radius-sm);
+  color          : var(--sb-text);
+  font-family    : var(--font-body);
+  font-size      : 0.845rem;
+  font-weight    : 500;
+  text-decoration: none;
+  transition     : background var(--dur) var(--ease),
+                   color      var(--dur) var(--ease);
+}
+.sb-item:hover  { background: var(--sb-hover); color: var(--text); text-decoration: none; }
+.sb-item.active { background: var(--sb-active); color: var(--sb-active-text); font-weight: 600; }
+
+html.dark .sb-item:hover { color: #fff; }
+
+.sb-item-icon     { width: 17px; height: 17px; flex-shrink: 0; opacity: .75; }
+.sb-item.active .sb-item-icon,
+.sb-item:hover  .sb-item-icon { opacity: 1; }
+.sb-item-icon svg { width: 17px; height: 17px; }
+
+.sb-item-label { flex: 1; line-height: 1; }
+
+.sb-badge {
+  min-width      : 18px;
+  height         : 18px;
+  padding        : 0 5px;
+  background     : var(--danger);
+  color          : #fff;
+  border-radius  : 10px;
+  font-size      : 0.63rem;
+  font-weight    : 700;
+  display        : none;
+  align-items    : center;
+  justify-content: center;
+}
+
+
+/* ── 6c. FOOTER: USUARIO + LOGOUT ────────────────────────────── */
+.sb-footer {
+  display    : flex;
+  align-items: center;
+  gap        : 8px;
+  padding    : 14px 16px;
+  border-top : 1px solid var(--border);
+  background : var(--card-2);
+  flex-shrink: 0;
+}
+
+.sb-user {
+  display    : flex;
+  align-items: center;
+  gap        : 9px;
+  flex       : 1;
+  min-width  : 0;
+}
+
+.sb-avatar {
+  width          : 32px;
+  height         : 32px;
+  border-radius  : 50%;
+  background     : var(--accent);
+  color          : #fff;
+  display        : flex;
+  align-items    : center;
+  justify-content: center;
+  font-family    : var(--font);
+  font-size      : 0.67rem;
+  font-weight    : 700;
+  flex-shrink    : 0;
+  letter-spacing : 0.03em;
+}
+
+.sb-user-text { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+
+.sb-user-name {
+  font-family  : var(--font-body);
+  font-size    : 0.80rem;
+  font-weight  : 600;
+  color        : var(--text);
+  white-space  : nowrap;
+  overflow     : hidden;
+  text-overflow: ellipsis;
+}
+
+.sb-user-role {
+  font-family: var(--font-body);
+  font-size  : 0.67rem;
+  color      : var(--text-muted);
+}
+
+.sb-logout {
+  width          : 30px;
+  height         : 30px;
+  border-radius  : var(--radius-sm);
+  display        : flex;
+  align-items    : center;
+  justify-content: center;
+  color          : var(--text-muted);
+  flex-shrink    : 0;
+  transition     : background var(--dur), color var(--dur);
+}
+.sb-logout:hover { background: var(--danger-bg); color: var(--danger); }
+.sb-logout svg   { width: 15px; height: 15px; }
+
+
+/* ================================================================
+   7. MAIN WRAP
+   ================================================================ */
+.main-wrap {
+  display       : flex;
+  flex-direction: column;
+  min-height    : 100vh;
+  min-width     : 0;
+  background    : var(--bg);
+}
+
+
+/* ================================================================
+   8. HEADER GLOBAL
+   ================================================================ */
+.app-header {
+  height       : var(--header-h);
+  background   : var(--card);
+  border-bottom: 1px solid var(--border);
+  display      : flex;
+  align-items  : center;
+  gap          : 12px;
+  padding      : 0 24px;
+  position     : sticky;
+  top          : 0;
+  z-index      : 90;
+  flex-shrink  : 0;
+}
+
+.mob-menu-btn {
+  display        : none;
+  width          : 34px;
+  height         : 34px;
+  border-radius  : var(--radius-sm);
+  align-items    : center;
+  justify-content: center;
+  color          : var(--text-2);
+  flex-shrink    : 0;
+  transition     : background var(--dur);
+}
+.mob-menu-btn:hover { background: var(--bg-2); }
+.mob-menu-btn svg   { width: 20px; height: 20px; }
+
+
+/* ── 8a. BREADCRUMB ───────────────────────────────────────────── */
+.hdr-breadcrumb {
+  display    : flex;
+  align-items: center;
+  gap        : 5px;
+  font-family: var(--font-body);
+  font-size  : 0.82rem;
+  flex-shrink: 0;
+}
+.bc-root    { color: var(--text-muted); }
+.bc-sep     { color: var(--border-2); font-size: 0.75rem; }
+.bc-current { color: var(--text); font-weight: 600; font-family: var(--font); }
+
+.hdr-spacer { flex: 1; }
+
+
+/* ── 8b. TOGGLE DE VISTAS ─────────────────────────────────────── */
+.view-toggle {
+  display      : flex;
+  align-items  : center;
+  background   : var(--bg-2);
+  border       : 1px solid var(--border);
+  border-radius: calc(var(--radius-sm) + 2px);
+  padding      : 3px;
+  gap          : 2px;
+  flex-shrink  : 0;
+}
+
+.vt-btn {
+  display      : flex;
+  align-items  : center;
+  gap          : 5px;
+  padding      : 5px 13px;
+  border-radius: var(--radius-sm);
+  font-family  : var(--font-body);
+  font-size    : 0.80rem;
+  font-weight  : 500;
+  color        : var(--text-muted);
+  white-space  : nowrap;
+  transition   : all var(--dur) var(--ease);
+}
+.vt-btn:hover { color: var(--text); }
+
+.vt-btn.vt-active,
+.vt-btn[aria-pressed="true"] {
+  background : var(--card);
+  color      : var(--accent);
+  font-weight: 600;
+  box-shadow : var(--shadow-sm);
+}
+.vt-btn svg { flex-shrink: 0; }
+
+
+/* ── 8c. ACCIONES DEL HEADER ──────────────────────────────────── */
+.hdr-actions {
+  display    : flex;
+  align-items: center;
+  gap        : 6px;
+  flex-shrink: 0;
+}
+
+.date-badge {
+  font-family : var(--font-mono);
+  font-size   : 0.74rem;
+  color       : var(--text-muted);
+  padding     : 4px 10px;
+  background  : var(--bg-2);
+  border      : 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  white-space : nowrap;
+}
+
+.hdr-icon-btn {
+  width          : 34px;
+  height         : 34px;
+  border-radius  : var(--radius-sm);
+  display        : flex;
+  align-items    : center;
+  justify-content: center;
+  color          : var(--text-2);
+  position       : relative;
+  transition     : background var(--dur), color var(--dur);
+}
+.hdr-icon-btn:hover { background: var(--bg-2); color: var(--text); }
+.hdr-icon-btn svg   { width: 18px; height: 18px; }
+
+.notif-dot {
+  position     : absolute;
+  top          : 6px;
+  right        : 6px;
+  width        : 7px;
+  height       : 7px;
+  border-radius: 50%;
+  background   : var(--danger);
+  border       : 2px solid var(--card);
+  display      : none;
+}
+.notif-dot.dot-active { display: block; }
+
+
+/* ================================================================
+   9. MAIN CONTENT
+   ================================================================ */
+.main-content {
+  flex          : 1;
+  padding       : 24px;
+  overflow-y    : auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+}
+
+
+/* ================================================================
+   10. UTILITARIOS DE TEXTO
+   ================================================================ */
+.t-muted   { color: var(--text-muted) !important; }
+.t-second  { color: var(--text-2)     !important; }
+.t-accent  { color: var(--accent)     !important; }
+.t-success { color: var(--success)    !important; }
+.t-warning { color: var(--warning)    !important; }
+.t-danger  { color: var(--danger)     !important; }
+
+.t-xs   { font-size: 0.70rem  !important; }
+.t-sm   { font-size: 0.80rem  !important; }
+.t-base { font-size: 0.875rem !important; }
+.t-lg   { font-size: 1rem     !important; }
+
+.t-normal { font-weight: 400 !important; }
+.t-medium { font-weight: 500 !important; }
+.t-semi   { font-weight: 600 !important; }
+.t-bold   { font-weight: 700 !important; }
+
+.t-mono { font-family: var(--font-mono) !important; }
+.t-body { font-family: var(--font-body) !important; }
+.t-sora { font-family: var(--font)      !important; }
+
+.t-truncate {
+  overflow     : hidden;
+  text-overflow: ellipsis;
+  white-space  : nowrap;
+}
+
+
+/* ================================================================
+   11. UTILITARIOS DE LAYOUT
+   ================================================================ */
+.d-flex       { display: flex; }
+.flex-center  { display: flex; align-items: center; justify-content: center; }
+.flex-between { display: flex; align-items: center; justify-content: space-between; }
+.flex-col     { display: flex; flex-direction: column; }
+.flex-1       { flex: 1; }
+.spacer       { flex: 1; }
+.w-full       { width: 100% !important; }
+.hidden       { display: none !important; }
+
+.gap-4  { gap: 4px;  }
+.gap-8  { gap: 8px;  }
+.gap-12 { gap: 12px; }
+.gap-16 { gap: 16px; }
+
+
+/* ================================================================
+   12. BADGES DE ESTADO
+   ================================================================ */
+.badge {
+  display        : inline-flex;
+  align-items    : center;
+  justify-content: center;
+  padding        : 2px 9px;
+  border-radius  : 20px;
+  font-family    : var(--font-body);
+  font-size      : 0.70rem;
+  font-weight    : 600;
+  letter-spacing : 0.02em;
+  white-space    : nowrap;
+  line-height    : 1.6;
+}
+
+.badge-success { background: var(--success-bg); color: var(--success); }
+.badge-warning { background: var(--warning-bg); color: var(--warning); }
+.badge-danger  { background: var(--danger-bg);  color: var(--danger);  }
+.badge-accent  { background: var(--accent-bg);  color: var(--accent);  }
+.badge-info    { background: var(--info-bg);    color: var(--info);    }
+.badge-neutral {
+  background: var(--bg-2);
+  color     : var(--text-muted);
+  border    : 1px solid var(--border);
+}
+
+
+/* ================================================================
+   13. AVATARES
+   ================================================================ */
+.avatar {
+  width          : 34px;
+  height         : 34px;
+  border-radius  : 50%;
+  display        : flex;
+  align-items    : center;
+  justify-content: center;
+  font-family    : var(--font);
+  font-size      : 0.70rem;
+  font-weight    : 700;
+  flex-shrink    : 0;
+  color          : #fff;
+  letter-spacing : 0.03em;
+}
+.av-blue   { background: #0057FF; }
+.av-green  { background: #00A76F; }
+.av-purple { background: #6366F1; }
+.av-orange { background: #F59E0B; }
+.av-red    { background: #E53935; }
+.av-teal   { background: #0891B2; }
+.av-pink   { background: #EC4899; }
+
+
+/* ================================================================
+   14. COLORES SEMÁNTICOS DE DATOS
+   ================================================================ */
+
+/* ── 14a. SCORE ── */
+.lead-cell  { display: flex; align-items: center; gap: 10px; }
+.lead-name  {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size  : 0.85rem;
+  color      : var(--text);
+}
+.lead-email {
+  font-family: var(--font-body);
+  font-size  : 0.72rem;
+  color      : var(--text-muted);
+  margin-top : 1px;
+}
+
+.score-wrap { display: flex; align-items: center; gap: 8px; }
+.score-bar  {
+  flex         : 1;
+  height       : 5px;
+  background   : var(--bg-2);
+  border-radius: 3px;
+  overflow     : hidden;
+  max-width    : 56px;
+}
+.score-fill { height: 100%; border-radius: 3px; }
+.sf-high    { background: var(--success); }
+.sf-mid     { background: var(--warning); }
+.sf-low     { background: var(--danger);  }
+
+.score-val { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; min-width: 24px; }
+.sv-high   { color: var(--success); }
+.sv-mid    { color: var(--warning); }
+.sv-low    { color: var(--danger);  }
+
+
+/* ── 14b. AGING ── */
+.aging-ok   { color: var(--success); font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; }
+.aging-warn { color: var(--warning); font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; }
+.aging-crit { color: var(--danger);  font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; }
+
+
+/* ── 14c. ROI ── */
+.roi-pos { color: var(--success); font-weight: 600; }
+.roi-neg { color: var(--danger);  font-weight: 600; }
+
+.roi-bar-wrap {
+  width        : 70px;
+  height       : 5px;
+  background   : var(--bg-2);
+  border-radius: 3px;
+  overflow     : hidden;
+}
+.roi-bar-fill { height: 100%; border-radius: 3px; }
+
+
+/* ================================================================
+   15. BOTONES BASE
+   ================================================================ */
+.btn-primary {
+  display        : inline-flex;
+  align-items    : center;
+  justify-content: center;
+  gap            : 7px;
+  padding        : 9px 18px;
+  border-radius  : var(--radius-sm);
+  background     : var(--accent);
+  color          : #fff;
+  font-family    : var(--font-body);
+  font-size      : 0.855rem;
+  font-weight    : 600;
+  transition     : background var(--dur), box-shadow var(--dur);
+  white-space    : nowrap;
+}
+.btn-primary:hover { background: var(--accent-2); box-shadow: var(--shadow-sm); }
+
+.btn-secondary {
+  display        : inline-flex;
+  align-items    : center;
+  gap            : 5px;
+  padding        : 7px 14px;
+  border-radius  : var(--radius-sm);
+  background     : var(--card);
+  color          : var(--text-2);
+  border         : 1px solid var(--border);
+  font-family    : var(--font-body);
+  font-size      : 0.82rem;
+  font-weight    : 500;
+  transition     : all var(--dur);
+  white-space    : nowrap;
+  text-decoration: none;
+}
+.btn-secondary:hover {
+  background     : var(--accent-bg);
+  color          : var(--accent);
+  border-color   : var(--accent);
+  text-decoration: none;
+}
+
+.btn-sm { padding: 5px 11px; font-size: 0.775rem; }
+
+
+/* ================================================================
+   16. TOASTS
+   ================================================================ */
+.toast-container {
+  position      : fixed;
+  bottom        : 24px;
+  right         : 24px;
+  display       : flex;
+  flex-direction: column;
+  gap           : 8px;
+  z-index       : 9999;
+  pointer-events: none;
+}
+
+.toast {
+  display       : flex;
+  align-items   : center;
+  gap           : 10px;
+  padding       : 12px 16px;
+  border-radius : var(--radius);
+  background    : var(--card);
+  color         : var(--text);
+  box-shadow    : var(--shadow-lg);
+  font-family   : var(--font-body);
+  font-size     : 0.855rem;
+  font-weight   : 500;
+  border-left   : 3px solid var(--border-2);
+  pointer-events: all;
+  max-width     : 360px;
+  animation     : toastIn .3s var(--ease);
+}
+
+.toast-success { border-left-color: var(--success); }
+.toast-warning { border-left-color: var(--warning); }
+.toast-danger  { border-left-color: var(--danger);  }
+.toast-info    { border-left-color: var(--accent);  }
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateX(12px); }
+  to   { opacity: 1; transform: translateX(0);    }
+}
+
+
+/* ================================================================
+   17. OVERLAY MÓVIL
+   ================================================================ */
+.sb-overlay {
+  display        : none;
+  position       : fixed;
+  inset          : 0;
+  background     : rgba(0,0,0,.45);
+  z-index        : 99;
+  backdrop-filter: blur(2px);
+}
+.sb-overlay.overlay-show { display: block; }
+
+
+/* ================================================================
+   18. ANIMACIONES GLOBALES
+   ================================================================ */
+.anim {
+  opacity  : 0;
+  transform: translateY(10px);
+  animation: fadeUp .45s var(--ease) forwards;
+}
+.anim-1 { animation-delay: .05s; }
+.anim-2 { animation-delay: .10s; }
+.anim-3 { animation-delay: .15s; }
+.anim-4 { animation-delay: .20s; }
+.anim-5 { animation-delay: .25s; }
+.anim-6 { animation-delay: .30s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg);   }
+  to   { transform: rotate(360deg); }
+}
+
+
+/* ================================================================
+   19. RESPONSIVE DEL SHELL
+   ================================================================ */
+
+/* ── 19a. ≤ 960px ── */
+@media (max-width: 960px) {
+  :root { --sb-w: 210px; }
+  .date-badge   { display: none; }
+  .main-content { padding: 20px; }
+}
+
+/* ── 19b. ≤ 768px ── */
+@media (max-width: 768px) {
+  .app-shell { grid-template-columns: 1fr; }
+
+  .sidebar {
+    position : fixed;
+    left     : 0;
+    top      : 0;
+    height   : 100vh;
+    transform: translateX(-100%);
+    z-index  : 200;
+  }
+
+  .sidebar.sidebar-open {
+    transform : translateX(0);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .mob-menu-btn { display: flex; }
+  .app-header   { padding: 0 16px; gap: 8px; }
+
+  .vt-btn {
+    padding  : 6px 10px;
+    font-size: 0;
+    gap      : 0;
+  }
+  .vt-btn svg { width: 15px; height: 15px; }
+
+  .main-content { padding: 16px; }
+}
+
+/* ── 19c. ≤ 480px ── */
+@media (max-width: 480px) {
+  .hdr-breadcrumb  { display: none; }
+  .app-header      { padding: 0 12px; }
+  .main-content    { padding: 12px; }
+  .toast-container { right: 12px; left: 12px; bottom: 12px; }
+  .toast           { max-width: 100%; }
+}

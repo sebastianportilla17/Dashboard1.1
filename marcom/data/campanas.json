@@ -1,0 +1,201 @@
+{
+  "meta": { "periodo": "2025-2026", "simulado": true },
+
+  "filtros": {
+    "canales"      : ["Todos", "Email", "Redes Sociales", "Google/Meta Ads", "WhatsApp", "SEO/Contenido", "Referidos"],
+    "estados"      : ["Todos", "Activa", "Pausada", "Borrador", "Finalizada"],
+    "responsables" : ["Todos", "María López", "Carlos Ruiz", "Ana Torres", "Pedro Mora"],
+    "periodos"     : ["Todo el tiempo", "Este mes", "Último trimestre", "Este año"]
+  },
+
+  "resumen": {
+    "totalCampanas" : 12,
+    "activas"       : 5,
+    "leadsTotal"    : 847,
+    "roiPromedio"   : 187
+  },
+
+  "campanas": [
+    {
+      "id"          : "camp001",
+      "nombre"      : "Promo Black Friday",
+      "tipo"        : "Promocional / Ventas",
+      "canal"       : "Email",
+      "estado"      : "Finalizada",
+      "leads"       : 214,
+      "conversiones": 32,
+      "roi"         : 220,
+      "costoPorLead": 12,
+      "presupuesto" : 5000000,
+      "gastoActual" : 3200000,
+      "inicio"      : "2025-11-01",
+      "fin"         : "2025-11-30",
+      "responsable" : "María López",
+      "segmento"    : "Grandes empresas",
+      "plantillaId" : "pl001",
+      "plantillaNombre": "Promo Black Friday Email",
+      "plantillaPreview": "Hola {{nombre}}, tenemos una oferta especial para ti este Black Friday. Aprovecha descuentos de hasta el 40% en todos nuestros planes...",
+      "rendimiento" : [
+        { "fecha":"2025-11-01", "leads":8  },
+        { "fecha":"2025-11-05", "leads":15 },
+        { "fecha":"2025-11-10", "leads":28 },
+        { "fecha":"2025-11-15", "leads":42 },
+        { "fecha":"2025-11-20", "leads":55 },
+        { "fecha":"2025-11-25", "leads":38 },
+        { "fecha":"2025-11-30", "leads":28 }
+      ],
+      "leadsRecientes": [
+        { "nombre":"Juan Pérez",    "empresa":"TechCorp",   "fecha":"2025-11-12" },
+        { "nombre":"Ana Ruiz",      "empresa":"Startup Y",  "fecha":"2025-11-11" },
+        { "nombre":"Luis Vargas",   "empresa":"Grupo Norte","fecha":"2025-11-10" }
+      ]
+    },
+    {
+      "id"          : "camp002",
+      "nombre"      : "Demo SaaS B2B",
+      "tipo"        : "Generación de Leads",
+      "canal"       : "Google/Meta Ads",
+      "estado"      : "Pausada",
+      "leads"       : 120,
+      "conversiones": 18,
+      "roi"         : 150,
+      "costoPorLead": 28,
+      "presupuesto" : 8000000,
+      "gastoActual" : 5600000,
+      "inicio"      : "2025-10-10",
+      "fin"         : "2025-11-20",
+      "responsable" : "Carlos Ruiz",
+      "segmento"    : "Medianas empresas",
+      "plantillaId" : "pl002",
+      "plantillaNombre": "Demo SaaS Invitación",
+      "plantillaPreview": "Hola {{nombre}}, te invitamos a una demo exclusiva de nuestra plataforma SaaS. En 30 minutos verás cómo {{empresa}} puede...",
+      "rendimiento" : [
+        { "fecha":"2025-10-10", "leads":5  },
+        { "fecha":"2025-10-15", "leads":18 },
+        { "fecha":"2025-10-20", "leads":32 },
+        { "fecha":"2025-10-25", "leads":28 },
+        { "fecha":"2025-11-01", "leads":22 },
+        { "fecha":"2025-11-10", "leads":15 }
+      ],
+      "leadsRecientes": [
+        { "nombre":"Sofía Herrera",  "empresa":"FinServ",    "fecha":"2025-11-08" },
+        { "nombre":"Diego Mora",     "empresa":"Retail Plus","fecha":"2025-11-07" }
+      ]
+    },
+    {
+      "id"          : "camp003",
+      "nombre"      : "LinkedIn B2B Q1",
+      "tipo"        : "Generación de Leads",
+      "canal"       : "Redes Sociales",
+      "estado"      : "Activa",
+      "leads"       : 98,
+      "conversiones": 14,
+      "roi"         : 180,
+      "costoPorLead": 19,
+      "presupuesto" : 4000000,
+      "gastoActual" : 1800000,
+      "inicio"      : "2026-01-10",
+      "fin"         : "2026-03-31",
+      "responsable" : "Ana Torres",
+      "segmento"    : "Directivos y gerentes",
+      "plantillaId" : "pl003",
+      "plantillaNombre": "LinkedIn Conexión B2B",
+      "plantillaPreview": "Hola {{nombre}}, vi tu perfil en LinkedIn y creo que nuestra solución puede ser de gran valor para {{empresa}}...",
+      "rendimiento" : [
+        { "fecha":"2026-01-10", "leads":4  },
+        { "fecha":"2026-01-20", "leads":12 },
+        { "fecha":"2026-02-01", "leads":22 },
+        { "fecha":"2026-02-15", "leads":31 },
+        { "fecha":"2026-03-01", "leads":29 }
+      ],
+      "leadsRecientes": [
+        { "nombre":"Camila Ríos",   "empresa":"InnovaCorp",  "fecha":"2026-03-07" },
+        { "nombre":"Jorge Salinas", "empresa":"Tech Andina", "fecha":"2026-03-05" },
+        { "nombre":"Valentina Cruz","empresa":"Retail XYZ",  "fecha":"2026-03-03" }
+      ]
+    },
+    {
+      "id"          : "camp004",
+      "nombre"      : "Reactivación Clientes 2024",
+      "tipo"        : "Re-engagement",
+      "canal"       : "Email",
+      "estado"      : "Activa",
+      "leads"       : 65,
+      "conversiones": 22,
+      "roi"         : 310,
+      "costoPorLead": 8,
+      "presupuesto" : 1500000,
+      "gastoActual" : 520000,
+      "inicio"      : "2026-02-01",
+      "fin"         : "2026-04-30",
+      "responsable" : "María López",
+      "segmento"    : "Clientes inactivos +6 meses",
+      "plantillaId" : "pl004",
+      "plantillaNombre": "Reactivación — Te extrañamos",
+      "plantillaPreview": "Hola {{nombre}}, hace un tiempo que no sabemos de ti. Queremos contarte las novedades de {{empresa}} y tenemos algo especial para tu regreso...",
+      "rendimiento" : [
+        { "fecha":"2026-02-01", "leads":6  },
+        { "fecha":"2026-02-15", "leads":18 },
+        { "fecha":"2026-03-01", "leads":25 },
+        { "fecha":"2026-03-08", "leads":16 }
+      ],
+      "leadsRecientes": [
+        { "nombre":"Roberto Silva",  "empresa":"Grupo Alfa",  "fecha":"2026-03-06" },
+        { "nombre":"Patricia Gómez", "empresa":"Distribuidora Central", "fecha":"2026-03-04" }
+      ]
+    },
+    {
+      "id"          : "camp005",
+      "nombre"      : "SEO Orgánico Blog Q1",
+      "tipo"        : "Branding / Reconocimiento",
+      "canal"       : "SEO/Contenido",
+      "estado"      : "Activa",
+      "leads"       : 187,
+      "conversiones": 21,
+      "roi"         : 95,
+      "costoPorLead": 5,
+      "presupuesto" : 2000000,
+      "gastoActual" : 950000,
+      "inicio"      : "2026-01-01",
+      "fin"         : "2026-03-31",
+      "responsable" : "Pedro Mora",
+      "segmento"    : "Público general B2B",
+      "plantillaId" : null,
+      "plantillaNombre": null,
+      "plantillaPreview": null,
+      "rendimiento" : [
+        { "fecha":"2026-01-01", "leads":22 },
+        { "fecha":"2026-01-15", "leads":35 },
+        { "fecha":"2026-02-01", "leads":48 },
+        { "fecha":"2026-02-15", "leads":42 },
+        { "fecha":"2026-03-01", "leads":40 }
+      ],
+      "leadsRecientes": [
+        { "nombre":"Andrés Mora",   "empresa":"FinServ Colombia", "fecha":"2026-03-07" },
+        { "nombre":"Diana Castillo","empresa":"Construcciones Norte","fecha":"2026-03-05" }
+      ]
+    },
+    {
+      "id"          : "camp006",
+      "nombre"      : "Nurturing Leads Fríos",
+      "tipo"        : "Nutrición (Nurturing)",
+      "canal"       : "Email",
+      "estado"      : "Borrador",
+      "leads"       : 0,
+      "conversiones": 0,
+      "roi"         : 0,
+      "costoPorLead": 0,
+      "presupuesto" : 3000000,
+      "gastoActual" : 0,
+      "inicio"      : "2026-04-01",
+      "fin"         : "2026-06-30",
+      "responsable" : "Carlos Ruiz",
+      "segmento"    : "Leads score < 40",
+      "plantillaId" : "pl001",
+      "plantillaNombre": "Promo Black Friday Email",
+      "plantillaPreview": "Hola {{nombre}}, sabemos que estás evaluando opciones. Queremos ayudarte a tomar la mejor decisión para {{empresa}}...",
+      "rendimiento" : [],
+      "leadsRecientes": []
+    }
+  ]
+}

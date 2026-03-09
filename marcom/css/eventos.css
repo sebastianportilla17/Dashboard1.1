@@ -1,0 +1,607 @@
+/* ================================================================
+   eventos.css — Modulo Eventos · MARCOM ERP ADSO 3171727
+   Version : 1.2 — Corregido: incluye todas las clases KPI
+                   (no asume que vienen de style.css)
+
+   DEPENDE de: style.css (variables CSS, reset, .badge, .avatar,
+   .btn-primary, .btn-secondary, .btn-sm, .sb-*)
+
+   Prefijos propios:
+     .kpi-card .kc-* .kci-* .kct-*  → tarjetas KPI (autocontenido)
+     .ev-*    → tabla de eventos
+     .cal-*   → calendario mensual
+     .evd-*   → drawer detalle evento
+     .eti-*   → icono tipo evento
+================================================================ */
+
+
+/* ── 1. ANIMACIONES ─────────────────────────────────────────── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.anim   { opacity: 0; animation: fadeUp .38s ease forwards; }
+.anim-1 { animation-delay: .05s; }
+.anim-2 { animation-delay: .12s; }
+.anim-3 { animation-delay: .19s; }
+.anim-4 { animation-delay: .26s; }
+
+
+/* ================================================================
+   2. KPI CARDS — AUTOCONTENIDO
+   Identico al bloque de campanas.css. No depende de style.css.
+================================================================ */
+
+/* Grid contenedor */
+.kpis-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* Tarjeta base */
+.kpi-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow .2s, transform .2s;
+}
+.kpi-card:hover {
+  box-shadow: 0 8px 28px rgba(0,0,0,.12);
+  transform: translateY(-2px);
+}
+
+/* Fila superior: icono + tendencia */
+.kpi-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+/* Contenedor icono — tamano FIJO, SVG contenido */
+.kc-icon {
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+/* SVG dentro del icono: siempre 18x18, nunca mas grande */
+.kc-icon svg {
+  width: 18px !important;
+  height: 18px !important;
+  flex-shrink: 0;
+  display: block;
+}
+
+/* Valor numerico grande */
+.kc-value {
+  font-family: 'Sora', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text-1);
+  letter-spacing: -.02em;
+}
+
+/* Etiqueta descriptiva */
+.kc-label {
+  font-size: .78rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  line-height: 1.3;
+}
+
+/* Chip de tendencia */
+.kc-trend {
+  font-size: .70rem;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 20px;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+/* Variantes de tendencia */
+.kct-up   { background: color-mix(in srgb,#00C48C 15%,transparent); color: #00A076; }
+.kct-down { background: color-mix(in srgb,#F04438 15%,transparent); color: #D32F2F; }
+.kct-info { background: color-mix(in srgb,#0057FF 12%,transparent); color: var(--accent); }
+.kct-warn { background: color-mix(in srgb,#F79009 15%,transparent); color: #B45309; }
+
+/* Colores de tarjeta (borde superior) */
+.kc-blue   { border-top: 3px solid #0057FF; }
+.kc-green  { border-top: 3px solid #00C48C; }
+.kc-purple { border-top: 3px solid #7C3AED; }
+.kc-orange { border-top: 3px solid #F79009; }
+.kc-teal   { border-top: 3px solid #0EA5E9; }
+.kc-red    { border-top: 3px solid #F04438; }
+
+/* Colores de icono por variante */
+.kci-blue   { background: color-mix(in srgb,#0057FF 15%,transparent); color: #0057FF; }
+.kci-green  { background: color-mix(in srgb,#00C48C 15%,transparent); color: #00A076; }
+.kci-purple { background: color-mix(in srgb,#7C3AED 15%,transparent); color: #7C3AED; }
+.kci-orange { background: color-mix(in srgb,#F79009 15%,transparent); color: #B45309; }
+.kci-teal   { background: color-mix(in srgb,#0EA5E9 15%,transparent); color: #0284C7; }
+.kci-red    { background: color-mix(in srgb,#F04438 15%,transparent); color: #D32F2F; }
+
+/* Responsive KPIs */
+@media (max-width: 1100px) {
+  .kpis-row { grid-template-columns: repeat(2, 1fr); }
+  .kc-value { font-size: 1.7rem; }
+}
+@media (max-width: 600px) {
+  .kpis-row { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kpi-card { padding: 14px 14px 12px; }
+  .kc-value { font-size: 1.5rem; }
+  .kc-icon  { width: 30px; height: 30px; min-width: 30px; border-radius: 8px; }
+  .kc-icon svg { width: 15px !important; height: 15px !important; }
+}
+@media (max-width: 380px) {
+  .kpis-row { grid-template-columns: 1fr; }
+}
+
+
+/* ── 3. TOOLBAR ─────────────────────────────────────────────── */
+.toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+/* Toggle Calendario / Lista */
+.view-toggle {
+  display: flex;
+  gap: 4px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 3px;
+}
+.vt-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--text-2);
+  font-size: .78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .18s, color .18s;
+  white-space: nowrap;
+}
+.vt-btn svg { width: 14px; height: 14px; flex-shrink: 0; }
+.vt-btn.vt-active,
+.vt-btn:hover {
+  background: var(--bg-card);
+  color: var(--accent);
+  box-shadow: 0 1px 4px rgba(0,0,0,.08);
+}
+
+.toolbar .form-select {
+  padding: 6px 10px;
+  font-size: .78rem;
+  min-width: 130px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-card);
+  color: var(--text-1);
+  outline: none;
+  cursor: pointer;
+  transition: border-color .18s;
+}
+.toolbar .form-select:focus { border-color: var(--accent); }
+
+@media (max-width: 640px) {
+  .toolbar .form-select { min-width: 110px; font-size: .72rem; }
+  .vt-btn { padding: 5px 10px; font-size: .72rem; }
+}
+
+
+/* ── 4. VISTAS ──────────────────────────────────────────────── */
+.eventos-view             { display: none; }
+.eventos-view.view-active { display: block; }
+
+
+/* ── 5. NAV CALENDARIO ──────────────────────────────────────── */
+.cal-nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  flex-wrap: wrap;
+}
+.cal-mes-label {
+  font-family: 'Sora', sans-serif;
+  font-size: .95rem;
+  font-weight: 700;
+  color: var(--text-1);
+  min-width: 150px;
+  text-align: center;
+}
+.cal-nav-btn {
+  width: 32px; height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--bg-card);
+  color: var(--text-2);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: background .18s, color .18s, border-color .18s;
+  flex-shrink: 0;
+}
+.cal-nav-btn svg { width: 14px; height: 14px; }
+.cal-nav-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+
+/* ── 6. CALENDARIO GRID ─────────────────────────────────────── */
+.cal-wrap {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.cal-header-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-2);
+}
+.cal-header-cell {
+  padding: 10px 0;
+  text-align: center;
+  font-size: .68rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.cal-cell {
+  min-height: 96px;
+  padding: 6px 5px;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  transition: background .15s;
+  overflow: hidden;
+}
+.cal-cell:nth-child(7n) { border-right: none; }
+.cal-cell:hover         { background: var(--bg-2); }
+
+.cal-empty { background: var(--bg-2); opacity: .45; }
+
+.cal-num {
+  display: inline-block;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 3px;
+  line-height: 1;
+}
+.cal-num-hoy {
+  background: var(--accent);
+  color: #fff;
+  border-radius: 50%;
+  width: 20px; height: 20px;
+  display: inline-flex;
+  align-items: center; justify-content: center;
+  font-size: .68rem;
+}
+.cal-hoy { background: color-mix(in srgb, var(--accent) 6%, transparent); }
+
+.cal-ev-chip {
+  display: block;
+  font-size: .65rem;
+  font-weight: 500;
+  padding: 2px 5px;
+  border-radius: 4px;
+  margin-bottom: 2px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 1.5;
+  transition: opacity .15s, transform .15s;
+}
+.cal-ev-chip:hover { opacity: .82; transform: translateX(2px); }
+
+.cal-ev-chip.ev-estado-activo     { background: color-mix(in srgb,#00C48C 18%,transparent); color: #00A076; border-left: 2px solid #00C48C; }
+.cal-ev-chip.ev-estado-finalizado { background: color-mix(in srgb,#94A3B8 18%,transparent); color: var(--text-2); border-left: 2px solid #94A3B8; }
+.cal-ev-chip.ev-estado-cancelado  { background: color-mix(in srgb,#F04438 18%,transparent); color: #D32F2F; border-left: 2px solid #F04438; }
+.cal-ev-chip.ev-estado-borrador   { background: color-mix(in srgb,#F79009 18%,transparent); color: #B45309; border-left: 2px solid #F79009; }
+
+@media (max-width: 900px) {
+  .cal-cell    { min-height: 72px; padding: 4px 3px; }
+  .cal-ev-chip { font-size: .60rem; }
+}
+@media (max-width: 600px) {
+  .cal-cell        { min-height: 52px; padding: 3px 2px; }
+  .cal-ev-chip     { font-size: .56rem; padding: 1px 3px; }
+  .cal-header-cell { font-size: .60rem; padding: 7px 0; }
+}
+
+
+/* ── 7. TABLA EVENTOS ───────────────────────────────────────── */
+.table-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.table-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.tc-title { font-weight: 700; font-size: .92rem; color: var(--text-1); }
+.tc-count {
+  background: var(--bg-2); color: var(--text-2);
+  font-size: .72rem; font-weight: 600;
+  padding: 2px 8px; border-radius: 20px;
+  font-family: 'IBM Plex Mono', monospace;
+}
+
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+
+.eventos-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .82rem;
+  min-width: 700px;
+}
+.eventos-table th {
+  padding: 10px 14px;
+  text-align: left;
+  font-size: .68rem; font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: .05em;
+  white-space: nowrap;
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--border);
+}
+.eventos-table td {
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-1);
+  vertical-align: middle;
+}
+.evento-row { cursor: pointer; transition: background .15s; }
+.evento-row:hover { background: var(--bg-2); }
+.evento-row:last-child td { border-bottom: none; }
+
+.ev-name-cell { display: flex; align-items: center; gap: 10px; }
+.ev-tipo-icon {
+  width: 32px; height: 32px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+.eti-feria        { background: color-mix(in srgb,#0057FF 14%,transparent); }
+.eti-webinar      { background: color-mix(in srgb,#7C3AED 14%,transparent); }
+.eti-lanzamiento  { background: color-mix(in srgb,#F79009 14%,transparent); }
+.eti-taller       { background: color-mix(in srgb,#00C48C 14%,transparent); }
+.eti-conferencia  { background: color-mix(in srgb,#F04438 14%,transparent); }
+.eti-default      { background: var(--bg-2); }
+
+.ev-name  { font-weight: 600; color: var(--text-1); font-size: .84rem; line-height: 1.3; }
+.ev-lugar { font-size: .70rem; color: var(--text-muted); margin-top: 2px; }
+
+.ev-asist-cell { display: flex; flex-direction: column; gap: 4px; }
+.ev-asist-bar  { width: 76px; height: 4px; background: var(--bg-2); border-radius: 2px; overflow: hidden; }
+.ev-asist-fill { height: 100%; background: var(--accent); border-radius: 2px; transition: width .4s ease; }
+.ev-tipo-badge { font-size: .68rem; white-space: nowrap; }
+
+.btn-icon {
+  width: 28px; height: 28px;
+  border: 1px solid var(--border); border-radius: 6px;
+  background: var(--bg-card); color: var(--text-2);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: background .15s, color .15s, border-color .15s;
+  flex-shrink: 0;
+}
+.btn-icon svg { width: 14px; height: 14px; pointer-events: none; }
+.btn-icon:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+.mono-val { font-family: 'IBM Plex Mono', monospace; font-size: .80rem; }
+.t-sm     { font-size: .78rem; }
+.t-muted  { color: var(--text-muted); }
+.t-second { color: var(--text-2); }
+
+
+/* ── 8. DRAWER ──────────────────────────────────────────────── */
+.ev-drawer {
+  position: fixed;
+  top: 0; right: -490px;
+  width: 464px; max-width: 100vw;
+  height: 100vh;
+  background: var(--bg-card);
+  border-left: 1px solid var(--border);
+  z-index: 600;
+  display: flex; flex-direction: column;
+  transition: right .3s cubic-bezier(.4,0,.2,1);
+  box-shadow: -8px 0 40px rgba(0,0,0,.15);
+}
+.ev-drawer.drawer-open { right: 0; }
+
+.cd-header {
+  display: flex; align-items: flex-start;
+  justify-content: space-between;
+  padding: 20px 20px 16px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.cd-title-block { flex: 1; min-width: 0; }
+.cd-nombre {
+  font-family: 'Sora', sans-serif;
+  font-size: 1rem; font-weight: 700;
+  color: var(--text-1); margin-bottom: 8px;
+  word-break: break-word; line-height: 1.3;
+}
+.cd-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.cd-close {
+  width: 32px; height: 32px;
+  border: 1px solid var(--border); border-radius: 8px;
+  background: transparent; color: var(--text-2);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; flex-shrink: 0; margin-left: 12px;
+  transition: background .15s, color .15s;
+}
+.cd-close svg { width: 14px; height: 14px; pointer-events: none; }
+.cd-close:hover { background: var(--bg-2); color: var(--text-1); }
+
+.cd-body { flex: 1; overflow-y: auto; padding: 0 20px 24px; }
+.cd-section { margin-top: 20px; }
+.cd-section-title {
+  font-size: .70rem; font-weight: 700;
+  color: var(--text-muted); text-transform: uppercase;
+  letter-spacing: .07em; margin-bottom: 10px;
+}
+
+.evd-info-grid  { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.evd-info-item  { display: flex; flex-direction: column; gap: 3px; }
+.evd-info-full  { grid-column: 1 / -1; }
+.evd-info-label {
+  font-size: .66rem; color: var(--text-muted);
+  text-transform: uppercase; letter-spacing: .04em; font-weight: 700;
+}
+.evd-info-val { font-size: .82rem; color: var(--text-1); font-weight: 500; }
+
+.cd-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.evd-kpi { background: var(--bg-2); border-radius: 10px; padding: 10px 8px; text-align: center; }
+.evd-kpi-val {
+  font-family: 'Sora', sans-serif;
+  font-size: 1.15rem; font-weight: 800;
+  color: var(--text-1); line-height: 1;
+}
+.evd-kpi-lbl { font-size: .60rem; color: var(--text-muted); margin-top: 4px; font-weight: 500; line-height: 1.3; }
+
+.ckv-blue   { color: var(--accent) !important; }
+.ckv-green  { color: #00C48C       !important; }
+.ckv-purple { color: #7C3AED       !important; }
+.ckv-orange { color: #F79009       !important; }
+
+.cp-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+.cp-label { font-size: .76rem; color: var(--text-2); }
+.cp-val   { font-size: .82rem; font-weight: 600; font-family: 'IBM Plex Mono', monospace; color: var(--text-1); }
+.cp-bar-wrap { height: 6px; background: var(--bg-2); border-radius: 3px; overflow: hidden; margin: 8px 0 4px; }
+.cp-bar-fill { height: 100%; background: var(--accent); border-radius: 3px; transition: width .5s ease; }
+.cp-pct { font-size: .70rem; color: var(--text-muted); text-align: right; }
+
+.evd-leads-list { display: flex; flex-direction: column; gap: 7px; }
+.evd-lead-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px; background: var(--bg-2);
+  border-radius: 10px; transition: background .15s;
+}
+.evd-lead-item:hover { background: var(--border); }
+.evd-lead-info { flex: 1; min-width: 0; }
+.evd-lead-name { font-size: .82rem; font-weight: 600; color: var(--text-1); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.evd-lead-emp  { font-size: .70rem; color: var(--text-muted); }
+.evd-lead-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 3px; flex-shrink: 0; }
+
+.score-val { font-family: 'IBM Plex Mono', monospace; font-weight: 700; }
+.sv-high   { color: #00C48C; }
+.sv-mid    { color: #F79009; }
+.sv-low    { color: #F04438; }
+
+.evd-empty { font-size: .82rem; color: var(--text-muted); padding: 8px 0; }
+
+.cd-footer { padding: 14px 20px; border-top: 1px solid var(--border); flex-shrink: 0; }
+.w-full    { width: 100%; justify-content: center; }
+
+.drawer-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.42); z-index: 599; backdrop-filter: blur(2px); }
+.drawer-overlay-show { display: block; }
+
+
+/* ── 9. MODAL ───────────────────────────────────────────────── */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(0,0,0,.52); z-index: 700;
+  align-items: center; justify-content: center;
+  backdrop-filter: blur(4px);
+}
+.modal-overlay.modal-show { display: flex; }
+
+.modal-box {
+  background: var(--bg-card); border: 1px solid var(--border);
+  border-radius: 20px; width: 560px; max-width: 95vw; max-height: 92vh;
+  display: flex; flex-direction: column;
+  box-shadow: 0 24px 64px rgba(0,0,0,.22); overflow: hidden;
+}
+.modal-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 24px 16px; border-bottom: 1px solid var(--border); flex-shrink: 0;
+}
+.modal-title { font-family: 'Sora', sans-serif; font-size: 1rem; font-weight: 700; color: var(--text-1); }
+.modal-close {
+  width: 30px; height: 30px; border: 1px solid var(--border); border-radius: 8px;
+  background: transparent; color: var(--text-2);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background .15s;
+}
+.modal-close:hover { background: var(--bg-2); }
+.modal-body   { flex: 1; overflow-y: auto; padding: 20px 24px; }
+.modal-footer { display: flex; gap: 10px; justify-content: flex-end; padding: 14px 24px; border-top: 1px solid var(--border); flex-shrink: 0; }
+
+.form-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-field  { display: flex; flex-direction: column; gap: 5px; }
+.ff-full     { grid-column: 1 / -1; }
+.form-label  { font-size: .76rem; font-weight: 600; color: var(--text-2); }
+.form-input,
+.form-select {
+  padding: 8px 11px; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--bg-2); color: var(--text-1);
+  font-size: .84rem; font-family: 'IBM Plex Sans', sans-serif;
+  outline: none; transition: border-color .18s;
+  width: 100%; box-sizing: border-box;
+}
+.form-input:focus,
+.form-select:focus { border-color: var(--accent); }
+
+@media (max-width: 540px) {
+  .form-grid-2 { grid-template-columns: 1fr; }
+  .ff-full     { grid-column: 1; }
+}
+
+
+/* ── 10. RESPONSIVE GENERAL ─────────────────────────────────── */
+@media (max-width: 900px) {
+  .ev-drawer { width: 100vw; }
+}
+@media (max-width: 768px) {
+  .eventos-table th,
+  .eventos-table td { padding: 8px 10px; }
+}
+@media (max-width: 480px) {
+  .cd-kpis       { grid-template-columns: repeat(2, 1fr); }
+  .evd-info-grid { grid-template-columns: 1fr; }
+}

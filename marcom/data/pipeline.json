@@ -1,0 +1,123 @@
+{
+  "meta": { "periodo": "Marzo 2026", "simulado": true },
+
+  "filtros": {
+    "vendedores": ["Todos", "Ana Torres", "Pedro Ruiz", "Luis Mora"],
+    "campanas"  : ["Todas", "Black Friday Digital", "LinkedIn B2B Q1", "SEO Orgánico Blog", "Referidos Partner"],
+    "periodos"  : ["Este mes", "Último trimestre", "Este año"]
+  },
+
+  "resumen": {
+    "totalLeads"    : 868,
+    "valorPipeline" : 1840000000,
+    "tasaConversion": 23.4,
+    "tiempoPromedio": 18
+  },
+
+  "etapas": [
+    {
+      "id"         : 1,
+      "nombre"     : "Prospecto",
+      "leads"      : 287,
+      "valor"      : 2100000000,
+      "tiempoProm" : 2,
+      "color"      : "#94A3B8",
+      "colorLight" : "rgba(148,163,184,0.12)",
+      "pctAnterior": 100,
+      "conversion" : 69
+    },
+    {
+      "id"         : 2,
+      "nombre"     : "Contactado",
+      "leads"      : 198,
+      "valor"      : 1450000000,
+      "tiempoProm" : 5,
+      "color"      : "#0057FF",
+      "colorLight" : "rgba(0,87,255,0.10)",
+      "pctAnterior": 69,
+      "conversion" : 78
+    },
+    {
+      "id"         : 3,
+      "nombre"     : "Interesado",
+      "leads"      : 154,
+      "valor"      : 980000000,
+      "tiempoProm" : 8,
+      "color"      : "#7C3AED",
+      "colorLight" : "rgba(124,58,237,0.10)",
+      "pctAnterior": 78,
+      "conversion" : 64
+    },
+    {
+      "id"         : 4,
+      "nombre"     : "Propuesta",
+      "leads"      : 98,
+      "valor"      : 720000000,
+      "tiempoProm" : 12,
+      "color"      : "#F79009",
+      "colorLight" : "rgba(247,144,9,0.10)",
+      "pctAnterior": 64,
+      "conversion" : 63
+    },
+    {
+      "id"         : 5,
+      "nombre"     : "Negociación",
+      "leads"      : 62,
+      "valor"      : 480000000,
+      "tiempoProm" : 18,
+      "color"      : "#F04438",
+      "colorLight" : "rgba(240,68,56,0.10)",
+      "pctAnterior": 63,
+      "conversion" : null
+    },
+    {
+      "id"         : 6,
+      "nombre"     : "Ganado",
+      "leads"      : 69,
+      "valor"      : 284500000,
+      "tiempoProm" : null,
+      "color"      : "#00A76F",
+      "colorLight" : "rgba(0,167,111,0.10)",
+      "pctAnterior": null,
+      "conversion" : null
+    },
+    {
+      "id"         : 7,
+      "nombre"     : "Perdido",
+      "leads"      : 87,
+      "valor"      : null,
+      "tiempoProm" : null,
+      "color"      : "#6B7280",
+      "colorLight" : "rgba(107,114,128,0.10)",
+      "pctAnterior": null,
+      "conversion" : null,
+      "motivoTop"  : "Precio muy alto (34%)"
+    }
+  ],
+
+  "motivosPerdida": [
+    { "motivo": "Precio muy alto",       "cantidad": 30, "pct": 34 },
+    { "motivo": "Eligió la competencia", "cantidad": 21, "pct": 24 },
+    { "motivo": "Sin presupuesto",       "cantidad": 18, "pct": 21 },
+    { "motivo": "No era el momento",     "cantidad": 11, "pct": 13 },
+    { "motivo": "Sin respuesta",         "cantidad":  7, "pct":  8 }
+  ],
+
+  "leads": [
+    { "id":"l001", "nombre":"Carlos Mendoza",   "empresa":"TechCorp S.A.",        "etapa":"Prospecto",   "etapaId":1, "score":45, "valor":12000000, "vendedor":"Ana Torres",  "diasEtapa":2,  "ultimoContacto":"2026-03-07" },
+    { "id":"l002", "nombre":"Laura Jiménez",    "empresa":"Innovatech",           "etapa":"Contactado",  "etapaId":2, "score":62, "valor":8200000,  "vendedor":"Pedro Ruiz",  "diasEtapa":5,  "ultimoContacto":"2026-03-05" },
+    { "id":"l003", "nombre":"Roberto Silva",    "empresa":"Grupo Alfa",           "etapa":"Interesado",  "etapaId":3, "score":70, "valor":22000000, "vendedor":"Ana Torres",  "diasEtapa":8,  "ultimoContacto":"2026-03-01" },
+    { "id":"l004", "nombre":"Marcela Ríos",     "empresa":"Soluciones XYZ",       "etapa":"Prospecto",   "etapaId":1, "score":38, "valor":3200000,  "vendedor":"Luis Mora",   "diasEtapa":16, "ultimoContacto":"2026-02-22" },
+    { "id":"l005", "nombre":"Felipe Vargas",    "empresa":"Distribuidora Sur",    "etapa":"Negociación", "etapaId":5, "score":91, "valor":9800000,  "vendedor":"Pedro Ruiz",  "diasEtapa":3,  "ultimoContacto":"2026-03-08" },
+    { "id":"l006", "nombre":"Diana Castillo",   "empresa":"Construcciones Norte", "etapa":"Propuesta",   "etapaId":4, "score":64, "valor":14500000, "vendedor":"Luis Mora",   "diasEtapa":9,  "ultimoContacto":"2026-03-03" },
+    { "id":"l007", "nombre":"Andrés Mora",      "empresa":"FinServ Colombia",     "etapa":"Interesado",  "etapaId":3, "score":77, "valor":28000000, "vendedor":"Ana Torres",  "diasEtapa":6,  "ultimoContacto":"2026-03-01" },
+    { "id":"l008", "nombre":"Valentina Cruz",   "empresa":"Retail Express",       "etapa":"Contactado",  "etapaId":2, "score":55, "valor":6500000,  "vendedor":"Pedro Ruiz",  "diasEtapa":4,  "ultimoContacto":"2026-02-28" },
+    { "id":"l009", "nombre":"Jorge Patiño",     "empresa":"Agro Sur S.A.",        "etapa":"Propuesta",   "etapaId":4, "score":68, "valor":18000000, "vendedor":"Luis Mora",   "diasEtapa":11, "ultimoContacto":"2026-02-25" },
+    { "id":"l010", "nombre":"Sofía Herrera",    "empresa":"Médica Plus",          "etapa":"Negociación", "etapaId":5, "score":83, "valor":32000000, "vendedor":"Ana Torres",  "diasEtapa":7,  "ultimoContacto":"2026-03-06" },
+    { "id":"l011", "nombre":"Camilo Restrepo",  "empresa":"LogiTrans",            "etapa":"Ganado",      "etapaId":6, "score":95, "valor":15000000, "vendedor":"Pedro Ruiz",  "diasEtapa":0,  "ultimoContacto":"2026-03-08" },
+    { "id":"l012", "nombre":"Natalia Gómez",    "empresa":"EduTech SAS",          "etapa":"Perdido",     "etapaId":7, "score":30, "valor":0,        "vendedor":"Luis Mora",   "diasEtapa":0,  "ultimoContacto":"2026-02-10" },
+    { "id":"l013", "nombre":"Ricardo Peña",     "empresa":"Industrias Beta",      "etapa":"Prospecto",   "etapaId":1, "score":42, "valor":7500000,  "vendedor":"Ana Torres",  "diasEtapa":3,  "ultimoContacto":"2026-03-06" },
+    { "id":"l014", "nombre":"Paola Vargas",     "empresa":"Clínica Central",      "etapa":"Interesado",  "etapaId":3, "score":71, "valor":19000000, "vendedor":"Pedro Ruiz",  "diasEtapa":10, "ultimoContacto":"2026-02-27" },
+    { "id":"l015", "nombre":"Hernán López",     "empresa":"Constructora Omega",   "etapa":"Contactado",  "etapaId":2, "score":58, "valor":11000000, "vendedor":"Luis Mora",   "diasEtapa":6,  "ultimoContacto":"2026-03-02" }
+  ]
+}

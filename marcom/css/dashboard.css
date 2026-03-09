@@ -1,0 +1,761 @@
+/* ================================================================
+   dashboard.css — Estilos Exclusivos del Dashboard MARCOM
+   Módulo  : Marketing y Comercial · ERP ADSO 3171727
+   Versión : 5.0 — Definitivo
+
+   SÓLO PARA: src/dashboard.html
+   El layout global (app-shell, sidebar, header, main-content,
+   badges, avatares, toasts) está en style.css.
+
+   QUÉ VIVE AQUÍ
+   ──────────────────────────────────────────────────────────────
+   Todo lo que es exclusivo de la vista del dashboard:
+   grids de KPIs, metric cards, chart cards, gráficas SVG,
+   tablas de leads y campañas, fila de diagnóstico, tareas.
+
+   SISTEMA DE GRIDS DEL DASHBOARD
+   ──────────────────────────────────────────────────────────────
+   (El Nivel 0 — app-shell — vive en style.css)
+
+   Nivel 1 · Vistas
+     .dashboard-view → display:block, flujo normal de secciones
+
+   Nivel 2 · Grids de KPIs
+     .kpis-grid        → repeat(4, 1fr)  Tendencias / Acción Inmediata
+     .diagnostico-row  → repeat(2, 1fr)  dos bloques lado a lado
+     .diagnostico-row .kpis-grid → repeat(2, 1fr)  dentro de cada bloque
+
+   Nivel 3 · Fila de gráficas
+     .charts-row       → repeat(3, 1fr)  vista gerencial (3 gráficas)
+     .charts-row--2col → repeat(2, 1fr)  vista operativa (2 gráficas)
+
+   BREAKPOINTS (solo los que afectan al dashboard)
+   ──────────────────────────────────────────────────────────────
+   1280px → charts-row de 3 a 2 cols · tercera ocupa ancho completo
+    960px → kpis-grid de 4 a 2 cols · diagnostico-row apila · charts en 1 col
+    768px → kpis-grid se mantiene en 2 cols
+    480px → kpis-grid de 2 a 1 col
+
+   ÍNDICE
+   ──────────────────────────────────────────────────────────────
+    1. Vistas — show / hide
+    2. Encabezados de vista
+    3. Section blocks y labels
+    4. Grid de KPIs — Nivel 2
+    5. Metric Cards
+    6. Fila diagnóstico — Nivel 2 (2 bloques)
+    7. Charts row — Nivel 3
+    8. Chart Cards
+    9. Gráficas SVG
+       9a. Bar Chart (barras verticales)
+       9b. Donut Chart
+       9c. HBar Chart (barras horizontales)
+   10. Tablas de datos
+   11. Tareas del día
+   12. Responsive del dashboard
+       12a. ≤ 1280px
+       12b. ≤ 960px
+       12c. ≤ 768px
+       12d. ≤ 480px
+   ================================================================ */
+
+
+/* ================================================================
+   1. VISTAS — SHOW / HIDE
+   ──────────────────────────────────────────────────────────────
+   Solo una vista es visible a la vez.
+   events.js agrega/quita .view-active al pulsar el toggle.
+   aria-hidden se sincroniza para accesibilidad.
+   ================================================================ */
+.dashboard-view            { display: none; }
+.dashboard-view.view-active { display: block; }
+
+
+/* ================================================================
+   2. ENCABEZADOS DE VISTA
+   ──────────────────────────────────────────────────────────────
+   render.js inyecta aquí:
+     <h1 class="view-title">Dashboard Gerencial</h1>
+     <p  class="view-sub">Período: Marzo 2026</p>
+   ================================================================ */
+.view-header { margin-bottom: 20px; }
+
+.view-title {
+  font-family: var(--font);
+  font-size  : 1.35rem;
+  font-weight: 700;
+  color      : var(--text);
+  line-height: 1.2;
+}
+
+.view-sub {
+  font-family: var(--font-body);
+  font-size  : 0.82rem;
+  color      : var(--text-muted);
+  margin-top : 3px;
+}
+
+
+/* ================================================================
+   3. SECTION BLOCKS Y LABELS
+   ──────────────────────────────────────────────────────────────
+   Cada bloque de KPIs tiene su label de sección encima.
+   .section-block agrupa label + grid para margen consistente.
+   ================================================================ */
+.section-block { margin-bottom: 20px; }
+
+.section-label {
+  display       : flex;
+  align-items   : center;
+  gap           : 8px;
+  font-family   : var(--font-body);
+  font-size     : 0.70rem;
+  font-weight   : 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color         : var(--text-muted);
+  margin-bottom : 10px;
+  padding-left  : 1px;
+}
+
+/* Línea decorativa que acompaña al label */
+.section-label::after {
+  content   : '';
+  flex      : 1;
+  height    : 1px;
+  background: var(--border);
+}
+
+
+/* ================================================================
+   4. GRID DE KPIs — NIVEL 2
+   ──────────────────────────────────────────────────────────────
+   .kpis-grid → 4 columnas iguales para las 4 metric cards
+   de "Tendencias y Rendimiento" y "Acción Inmediata".
+   Las secciones de diagnóstico usan su propio grid de 2 cols
+   definido en la sección 6 (.diagnostico-row .kpis-grid).
+   ================================================================ */
+.kpis-grid {
+  display              : grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap                  : 14px;
+}
+
+
+/* ================================================================
+   5. METRIC CARDS
+   ──────────────────────────────────────────────────────────────
+   MetricCard.js crea:
+     <article class="metric-card mc-[color] anim anim-N">
+   El borde superior coloreado identifica visualmente el tipo
+   de métrica. El JS anima el valor con Utils.counter().
+   ================================================================ */
+.metric-card {
+  background   : var(--card);
+  border       : 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding      : 18px 20px;
+  box-shadow   : var(--shadow-sm);
+  position     : relative;
+  overflow     : hidden;
+  border-top   : 3px solid var(--border);   /* sobreescrito por variante */
+  transition   : box-shadow var(--dur) var(--ease),
+                 transform  var(--dur) var(--ease);
+}
+.metric-card:hover {
+  box-shadow: var(--shadow);
+  transform : translateY(-1px);
+}
+
+/* Variantes — color del borde superior */
+.mc-blue   { border-top-color: var(--accent);  }
+.mc-green  { border-top-color: var(--success); }
+.mc-orange { border-top-color: var(--warning); }
+.mc-red    { border-top-color: var(--danger);  }
+.mc-purple { border-top-color: var(--info);    }
+
+/* Fila superior: ícono + badge de tendencia */
+.mc-top {
+  display        : flex;
+  align-items    : center;
+  justify-content: space-between;
+  margin-bottom  : 14px;
+}
+
+/* Ícono cuadrado con fondo semitransparente */
+.mc-icon {
+  width          : 36px;
+  height         : 36px;
+  border-radius  : var(--radius-sm);
+  display        : flex;
+  align-items    : center;
+  justify-content: center;
+  flex-shrink    : 0;
+}
+.mc-icon svg { width: 17px; height: 17px; }
+
+/* Variantes de color del ícono */
+.ic-blue   { background: var(--accent-bg);  color: var(--accent);  }
+.ic-green  { background: var(--success-bg); color: var(--success); }
+.ic-orange { background: var(--warning-bg); color: var(--warning); }
+.ic-red    { background: var(--danger-bg);  color: var(--danger);  }
+.ic-purple { background: var(--info-bg);    color: var(--info);    }
+
+/* Badge de tendencia (ej: "↑ 18.2%", "⚠ urgente") */
+.mc-trend {
+  font-family : var(--font-body);
+  font-size   : 0.72rem;
+  font-weight : 600;
+  padding     : 2px 8px;
+  border-radius: 20px;
+}
+.tr-up   { background: var(--success-bg); color: var(--success); }
+.tr-down { background: var(--danger-bg);  color: var(--danger);  }
+.tr-warn { background: var(--warning-bg); color: var(--warning); }
+.tr-info { background: var(--accent-bg);  color: var(--accent);  }
+
+/* Valor numérico — el dato principal de la card */
+.mc-value {
+  font-family   : var(--font-mono);
+  font-size     : 1.85rem;
+  font-weight   : 700;
+  color         : var(--text);
+  line-height   : 1.1;
+  letter-spacing: -0.02em;
+}
+/* Valor en rojo para métricas críticas */
+.mc-value.val-danger { color: var(--danger); }
+
+/* Label descriptivo debajo del valor */
+.mc-label {
+  font-family: var(--font-body);
+  font-size  : 0.76rem;
+  color      : var(--text-muted);
+  margin-top : 4px;
+  line-height: 1.4;
+}
+
+/* Pie de card — meta, contexto o comparativo */
+.mc-footer {
+  font-family: var(--font-body);
+  font-size  : 0.73rem;
+  color      : var(--text-2);
+  margin-top : 12px;
+  padding-top: 10px;
+  border-top : 1px solid var(--border);
+  line-height: 1.4;
+}
+
+
+/* ================================================================
+   6. FILA DIAGNÓSTICO — NIVEL 2
+   ──────────────────────────────────────────────────────────────
+   Dos bloques en paralelo: Diagnóstico del Embudo + Salud Financiera.
+   Cada bloque tiene su propio .section-block con 4 KPIs en 2 cols.
+   ================================================================ */
+.diagnostico-row {
+  display              : grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap                  : 14px;
+  margin-bottom        : 20px;
+}
+
+/* Dentro del bloque diagnóstico los KPIs van en 2 columnas */
+.diagnostico-row .kpis-grid {
+  grid-template-columns: repeat(2, 1fr);
+}
+
+
+/* ================================================================
+   7. CHARTS ROW — NIVEL 3
+   ──────────────────────────────────────────────────────────────
+   .charts-row       → 3 columnas para vista gerencial
+   .charts-row--2col → 2 columnas para vista operativa
+   ================================================================ */
+.charts-row {
+  display              : grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap                  : 14px;
+  margin-bottom        : 20px;
+}
+
+.charts-row--2col {
+  display              : grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap                  : 14px;
+  margin-bottom        : 20px;
+}
+
+
+/* ================================================================
+   8. CHART CARDS
+   ──────────────────────────────────────────────────────────────
+   ChartCard.js crea <div class="card anim anim-N"> con un
+   header y el .chart-slot donde cada función de charts/ dibuja.
+   ================================================================ */
+.card {
+  background   : var(--card);
+  border       : 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding      : 20px;
+  box-shadow   : var(--shadow-sm);
+  transition   : box-shadow var(--dur);
+}
+.card:hover { box-shadow: var(--shadow); }
+
+/* Header: título a la izquierda + badge/acción a la derecha */
+.card-header {
+  display        : flex;
+  align-items    : flex-start;
+  justify-content: space-between;
+  margin-bottom  : 16px;
+  gap            : 8px;
+}
+.card-header-right {
+  display    : flex;
+  align-items: center;
+  gap        : 6px;
+  flex-shrink: 0;
+}
+
+.card-title {
+  font-family: var(--font);
+  font-size  : 0.90rem;
+  font-weight: 700;
+  color      : var(--text);
+  line-height: 1.2;
+}
+.card-sub {
+  font-family: var(--font-body);
+  font-size  : 0.74rem;
+  color      : var(--text-muted);
+  margin-top : 2px;
+}
+
+/* Slot donde cada función de charts/ inyecta el SVG */
+.chart-slot { min-height: 155px; }
+
+
+/* ================================================================
+   9. GRÁFICAS SVG
+   ──────────────────────────────────────────────────────────────
+   Estilos para los SVGs puros generados por js/dashboard/charts/
+   Sin librerías externas — todo dibujado con elementos SVG.
+   ================================================================ */
+
+/* ── 9a. BAR CHART — barras verticales comparativas ──────────── */
+.bar-chart {
+  display    : flex;
+  align-items: flex-end;
+  gap        : 10px;
+  height     : 140px;
+  padding-top: 8px;
+}
+
+/* Columna: grupo de barras + label del eje X */
+.bar-col {
+  display       : flex;
+  flex-direction: column;
+  align-items   : center;
+  gap           : 6px;
+  flex          : 1;
+}
+
+/* Par de barras (leads + conversiones) */
+.bar-pair {
+  display    : flex;
+  align-items: flex-end;
+  gap        : 3px;
+}
+
+/* Barra individual */
+.bar {
+  width        : 14px;
+  min-height   : 2px;
+  border-radius: 3px 3px 0 0;
+  transition   : height .8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.bar-leads { background: var(--accent);  }
+.bar-conv  { background: var(--success); opacity: .85; }
+
+/* Label eje X (mes abreviado) */
+.bar-label {
+  font-family: var(--font-body);
+  font-size  : 0.67rem;
+  color      : var(--text-muted);
+  font-weight: 500;
+}
+
+/* Leyenda compartida entre charts */
+.chart-legend {
+  display    : flex;
+  align-items: center;
+  gap        : 16px;
+  margin-top : 10px;
+  flex-wrap  : wrap;
+}
+.legend-item {
+  display    : flex;
+  align-items: center;
+  gap        : 6px;
+  font-family: var(--font-body);
+  font-size  : 0.72rem;
+  color      : var(--text-muted);
+}
+.legend-dot {
+  width        : 8px;
+  height       : 8px;
+  border-radius: 2px;
+  flex-shrink  : 0;
+}
+
+
+/* ── 9b. DONUT CHART ──────────────────────────────────────────── */
+
+/* SVG del donut centrado */
+.donut-wrap {
+  position: relative;
+  width   : 120px;
+  height  : 120px;
+  margin  : 0 auto 12px;
+}
+/* rotate(-90deg) para que el arco empiece desde arriba */
+.donut-svg { transform: rotate(-90deg); }
+
+/* Valor y label centrados dentro del donut */
+.donut-center {
+  position       : absolute;
+  inset          : 0;
+  display        : flex;
+  flex-direction : column;
+  align-items    : center;
+  justify-content: center;
+}
+.donut-value {
+  font-family   : var(--font-mono);
+  font-size     : 1.3rem;
+  font-weight   : 700;
+  color         : var(--text);
+  line-height   : 1;
+  letter-spacing: -0.02em;
+}
+.donut-lbl {
+  font-family: var(--font-body);
+  font-size  : 0.65rem;
+  color      : var(--text-muted);
+  margin-top : 2px;
+}
+
+/* Leyenda del donut: punto + nombre + valor */
+.donut-legend     { display: flex; flex-direction: column; gap: 6px; }
+.donut-legend-row { display: flex; align-items: center; gap: 8px; }
+.donut-legend-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.donut-legend-name {
+  flex       : 1;
+  font-family: var(--font-body);
+  font-size  : 0.76rem;
+  color      : var(--text-2);
+}
+.donut-legend-val {
+  font-family: var(--font-mono);
+  font-size  : 0.76rem;
+  font-weight: 600;
+  color      : var(--text);
+}
+
+
+/* ── 9c. HBAR CHART — barras horizontales ─────────────────────── */
+
+/* Fila de una barra horizontal */
+.h-bar-row    { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
+.h-bar-row:last-child { margin-bottom: 0; }
+
+/* Label a la izquierda — ancho fijo para alinear las barras */
+.h-bar-label {
+  font-family  : var(--font-body);
+  font-size    : 0.76rem;
+  color        : var(--text-2);
+  width        : 72px;
+  flex-shrink  : 0;
+  white-space  : nowrap;
+  overflow     : hidden;
+  text-overflow: ellipsis;
+}
+
+/* Track: fondo gris de la barra */
+.h-bar-track {
+  flex         : 1;
+  height       : 8px;
+  background   : var(--bg-2);
+  border-radius: 4px;
+  overflow     : hidden;
+}
+
+/* Fill: barra coloreada — width animado desde 0 vía JS */
+.h-bar-fill {
+  height       : 100%;
+  border-radius: 4px;
+  transition   : width 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Valor a la derecha */
+.h-bar-value {
+  font-family: var(--font-mono);
+  font-size  : 0.76rem;
+  font-weight: 600;
+  width      : 52px;
+  text-align : right;
+  flex-shrink: 0;
+}
+.h-bar-pos { color: var(--success); }
+.h-bar-neg { color: var(--danger);  }
+
+
+/* ================================================================
+   10. TABLAS DE DATOS
+   ──────────────────────────────────────────────────────────────
+   TableCard.js crea .table-card con toolbar, scroll y tabla.
+   Se usa tanto para campañas (gerencial) como leads (operativa).
+   ================================================================ */
+.table-card {
+  background   : var(--card);
+  border       : 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow     : hidden;
+  box-shadow   : var(--shadow-sm);
+  margin-bottom: 20px;
+}
+
+/* Toolbar: título + contador + botón "Ver todos" */
+.table-toolbar {
+  display      : flex;
+  align-items  : center;
+  gap          : 10px;
+  padding      : 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.table-title {
+  font-family: var(--font);
+  font-size  : 0.90rem;
+  font-weight: 700;
+  color      : var(--text);
+}
+
+/* Badge numérico del total */
+.table-count {
+  min-width      : 22px;
+  height         : 22px;
+  padding        : 0 7px;
+  background     : var(--accent-bg);
+  color          : var(--accent);
+  border-radius  : 12px;
+  font-family    : var(--font-body);
+  font-size      : 0.70rem;
+  font-weight    : 700;
+  display        : flex;
+  align-items    : center;
+  justify-content: center;
+}
+
+/* Tabla */
+.table-scroll  { overflow-x: auto; }
+
+.data-table {
+  width          : 100%;
+  border-collapse: collapse;
+  font-size      : 0.84rem;
+}
+
+.data-table th {
+  padding       : 10px 16px;
+  text-align    : left;
+  font-family   : var(--font-body);
+  font-size     : 0.68rem;
+  font-weight   : 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color         : var(--text-muted);
+  background    : var(--card-2);
+  border-bottom : 1px solid var(--border);
+  white-space   : nowrap;
+}
+
+.data-table td {
+  padding      : 12px 16px;
+  color        : var(--text-2);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  font-family  : var(--font-body);
+}
+.data-table tbody tr:last-child td { border-bottom: none; }
+.data-table tbody tr:hover td      { background: var(--bg); }
+
+/* Celda de nombre de lead: avatar + nombre + email */
+.lead-cell  { display: flex; align-items: center; gap: 10px; }
+.lead-name  { font-weight: 600; font-size: 0.85rem; color: var(--text); }
+.lead-email { font-size: 0.72rem; color: var(--text-muted); margin-top: 1px; }
+
+/* Score bar dentro de tabla */
+.score-wrap { display: flex; align-items: center; gap: 8px; }
+.score-bar  { flex: 1; height: 5px; background: var(--bg-2); border-radius: 3px; overflow: hidden; max-width: 56px; }
+.score-fill { height: 100%; border-radius: 3px; }
+.sf-high    { background: var(--success); }
+.sf-mid     { background: var(--warning); }
+.sf-low     { background: var(--danger);  }
+.score-val  { font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; min-width: 24px; }
+.sv-high    { color: var(--success); }
+.sv-mid     { color: var(--warning); }
+.sv-low     { color: var(--danger);  }
+
+
+/* ================================================================
+   11. TAREAS DEL DÍA
+   ──────────────────────────────────────────────────────────────
+   Lista de acciones del vendedor ordenadas por urgencia.
+   render.js construye cada .task-item con su clase de urgencia.
+   ================================================================ */
+.tasks-card {
+  background   : var(--card);
+  border       : 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow     : hidden;
+  box-shadow   : var(--shadow-sm);
+  margin-bottom: 20px;
+}
+
+.tasks-header {
+  display      : flex;
+  align-items  : center;
+  gap          : 10px;
+  padding      : 14px 20px;
+  border-bottom: 1px solid var(--border);
+}
+.tasks-title {
+  font-family: var(--font);
+  font-size  : 0.90rem;
+  font-weight: 700;
+  color      : var(--text);
+}
+
+.tasks-list {
+  padding       : 10px 16px 14px;
+  display       : flex;
+  flex-direction: column;
+  gap           : 6px;
+}
+
+/* Item individual de tarea */
+.task-item {
+  display      : flex;
+  align-items  : center;
+  gap          : 12px;
+  padding      : 10px 12px;
+  border-radius: var(--radius-sm);
+  background   : var(--bg);
+  border       : 1px solid var(--border);
+  transition   : background var(--dur);
+}
+.task-item:hover { background: var(--bg-2); }
+
+/* Punto de color según urgencia */
+.task-dot            { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.td-urgent .task-dot { background: var(--danger);  }
+.td-normal .task-dot { background: var(--warning); }
+.td-ok     .task-dot { background: var(--success); }
+
+/* Contenido de la tarea */
+.task-body { flex: 1; min-width: 0; }
+.task-name { font-family: var(--font-body); font-size: 0.84rem; font-weight: 600; color: var(--text); }
+.task-meta { font-family: var(--font-body); font-size: 0.73rem; color: var(--text-muted); margin-top: 2px; }
+
+/* Hora programada */
+.task-time {
+  font-family: var(--font-mono);
+  font-size  : 0.73rem;
+  color      : var(--text-muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+
+/* ================================================================
+   12. RESPONSIVE DEL DASHBOARD
+   ──────────────────────────────────────────────────────────────
+   Solo afecta los grids internos del dashboard.
+   El responsive del shell (sidebar, header) está en style.css.
+   ================================================================ */
+
+/* ── 12a. ≤ 1280px ────────────────────────────────────────────── */
+@media (max-width: 1280px) {
+
+  /* Gráficas gerenciales: de 3 a 2 columnas */
+  .charts-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  /* Tercera gráfica ocupa el ancho completo */
+  .charts-row > *:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+
+/* ── 12b. ≤ 960px ─────────────────────────────────────────────── */
+@media (max-width: 960px) {
+
+  /* KPIs principales: de 4 a 2 columnas */
+  .kpis-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Diagnóstico: los 2 bloques apilan verticalmente */
+  .diagnostico-row {
+    grid-template-columns: 1fr;
+  }
+
+  /* Dentro de diagnóstico: los KPIs vuelven a 2 columnas */
+  .diagnostico-row .kpis-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  /* Todas las gráficas en 1 columna */
+  .charts-row,
+  .charts-row--2col {
+    grid-template-columns: 1fr;
+  }
+  .charts-row > *:last-child {
+    grid-column: auto;
+  }
+}
+
+
+/* ── 12c. ≤ 768px ─────────────────────────────────────────────── */
+@media (max-width: 768px) {
+
+  /* KPIs: mantiene 2 columnas en tablet */
+  .kpis-grid { grid-template-columns: repeat(2, 1fr); }
+
+  /* Tabla: scroll horizontal */
+  .data-table { min-width: 580px; }
+
+  /* Valor KPI un poco más pequeño */
+  .mc-value { font-size: 1.65rem; }
+}
+
+
+/* ── 12d. ≤ 480px ─────────────────────────────────────────────── */
+@media (max-width: 480px) {
+
+  /* KPIs: 1 sola columna */
+  .kpis-grid { grid-template-columns: 1fr; }
+
+  /* Diagnóstico: también 1 columna */
+  .diagnostico-row .kpis-grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Valor KPI compacto */
+  .mc-value { font-size: 1.5rem; }
+
+  /* Menos padding interno */
+  .main-content { padding: 12px; }
+}

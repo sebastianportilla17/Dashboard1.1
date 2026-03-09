@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="es">
+<!--
+╔══════════════════════════════════════════════════════════════════════╗
+║  eventos.html — Módulo Eventos                                      ║
+║  Módulo  : Marketing y Comercial · ERP ADSO 3171727                 ║
+║  Versión : 1.0                                                       ║
+║                                                                      ║
+║  Vistas:                                                             ║
+║    · Calendario — grid mensual con eventos posicionados             ║
+║    · Lista      — tabla completa con filtros                        ║
+║                                                                      ║
+║  SCRIPTS (orden crítico — igual que todos los módulos):             ║
+║  font.js → auth.js → config.js → utils.js                          ║
+║  → eventos/data.js → eventos/render.js → eventos/init.js           ║
+╚══════════════════════════════════════════════════════════════════════╝
+-->
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta http-equiv="Cache-Control" content="no-store"/>
+  <title>Eventos · MARCOM</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/eventos.css"/>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- ═══════════════════════════════════════════════════════
+       SIDEBAR — estructura idéntica a todos los módulos
+  ═══════════════════════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Navegación principal">
+    <div class="sb-brand">
+      <div class="sb-brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="18" y1="20" x2="18" y2="10"/>
+          <line x1="12" y1="20" x2="12" y2="4"/>
+          <line x1="6"  y1="20" x2="6"  y2="14"/>
+        </svg>
+      </div>
+      <div class="sb-brand-text">
+        <span class="sb-brand-name">MARCOM</span>
+        <span class="sb-brand-sub">Marketing &amp; Comercial</span>
+      </div>
+    </div>
+    <nav class="sb-nav" id="sb-nav" aria-label="Menú principal">
+      <!-- init.js inyecta aquí desde NAV_ITEMS -->
+    </nav>
+    <div class="sb-footer">
+      <div class="sb-user">
+        <div class="sb-avatar" data-user-avatar>AD</div>
+        <div class="sb-user-text">
+          <span class="sb-user-name" data-user-name>Cargando...</span>
+          <span class="sb-user-role" data-user-role></span>
+        </div>
+      </div>
+      <button class="sb-logout" id="btn-logout" title="Cerrar sesión" aria-label="Cerrar sesión">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <div class="main-wrap">
+
+    <!-- ═══════════════════════════════════════════════════════
+         HEADER — estructura idéntica a campanas.html
+    ═══════════════════════════════════════════════════════ -->
+    <header class="app-header" role="banner">
+      <button class="mob-menu-btn" id="mob-menu-btn" aria-label="Abrir menú" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6"  x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+
+      <nav class="hdr-breadcrumb" aria-label="Breadcrumb">
+        <span class="bc-root">MARCOM</span>
+        <span class="bc-sep">›</span>
+        <span class="bc-current">Eventos</span>
+      </nav>
+
+      <div class="hdr-spacer"></div>
+
+      <!-- Toggle vistas: Calendario ↔ Lista -->
+      <div class="view-toggle" role="group" aria-label="Cambiar vista">
+        <button class="vt-btn vt-active" data-view="calendario" aria-pressed="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="4" width="18" height="18" rx="2"/>
+            <line x1="16" y1="2" x2="16" y2="6"/>
+            <line x1="8"  y1="2" x2="8"  y2="6"/>
+            <line x1="3"  y1="10" x2="21" y2="10"/>
+          </svg>
+          Calendario
+        </button>
+        <button class="vt-btn" data-view="lista" aria-pressed="false">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="8" y1="6"  x2="21" y2="6"/>
+            <line x1="8" y1="12" x2="21" y2="12"/>
+            <line x1="8" y1="18" x2="21" y2="18"/>
+            <line x1="3" y1="6"  x2="3.01" y2="6"/>
+            <line x1="3" y1="12" x2="3.01" y2="12"/>
+            <line x1="3" y1="18" x2="3.01" y2="18"/>
+          </svg>
+          Lista
+        </button>
+      </div>
+
+      <div class="hdr-actions">
+        <span class="date-badge" id="date-badge"></span>
+        <button class="hdr-icon-btn" id="btn-notif" aria-label="Notificaciones">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+        </button>
+        <button class="hdr-icon-btn" id="btn-dark" aria-label="Cambiar tema">
+          <svg id="dark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════════════════
+         MAIN CONTENT
+    ═══════════════════════════════════════════════════════ -->
+    <main class="main-content" id="main-content">
+
+      <!-- Page header -->
+      <div class="page-header anim anim-1">
+        <div>
+          <h1 class="page-title">Eventos</h1>
+          <p class="page-sub" id="eventos-sub">Cargando...</p>
+        </div>
+        <button class="btn-primary" id="btn-nuevo-evento">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="12" y1="5" x2="12" y2="19"/>
+            <line x1="5"  y1="12" x2="19" y2="12"/>
+          </svg>
+          Nuevo Evento
+        </button>
+      </div>
+
+      <!-- KPIs -->
+      <div class="kpis-row" id="eventos-kpis"></div>
+
+      <!-- Toolbar filtros -->
+      <div class="toolbar anim anim-2">
+        <select class="filter-select" id="f-ev-estado"><option value="Todos">Estado: Todos</option></select>
+        <select class="filter-select" id="f-ev-tipo"><option value="Todos">Tipo: Todos</option></select>
+        <select class="filter-select" id="f-ev-resp"><option value="Todos">Responsable: Todos</option></select>
+      </div>
+
+      <!-- ── VISTA CALENDARIO ──────────────────────────────── -->
+      <div class="eventos-view view-active" id="view-calendario" aria-hidden="false">
+
+        <!-- Navegación del mes -->
+        <div class="cal-nav anim anim-3">
+          <button class="btn-icon cal-nav-btn" id="cal-prev" title="Mes anterior">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="15 18 9 12 15 6"/>
+            </svg>
+          </button>
+          <span class="cal-mes-label" id="cal-mes-label">—</span>
+          <button class="btn-icon cal-nav-btn" id="cal-next" title="Mes siguiente">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="9 18 15 12 9 6"/>
+            </svg>
+          </button>
+          <button class="btn-secondary btn-sm" id="cal-hoy">Hoy</button>
+        </div>
+
+        <!-- Grid del calendario — render.js inyecta aquí -->
+        <div class="cal-wrap anim anim-4" id="eventos-calendario"></div>
+
+      </div>
+
+      <!-- ── VISTA LISTA ───────────────────────────────────── -->
+      <div class="eventos-view" id="view-lista" aria-hidden="true">
+        <div class="table-card anim anim-3">
+          <div class="table-card-header">
+            <div style="display:flex;align-items:center;gap:8px">
+              <span class="tc-title">Todos los Eventos</span>
+              <span class="tc-count" id="ev-count">0</span>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table class="eventos-table">
+              <thead>
+                <tr>
+                  <th>Evento</th>
+                  <th>Tipo</th>
+                  <th>Estado</th>
+                  <th>Fecha</th>
+                  <th>Asistentes / Invitados</th>
+                  <th>Presupuesto</th>
+                  <th>Responsable</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="eventos-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     DRAWER LATERAL — Detalle del Evento
+     Estructura idéntica al camp-drawer de campanas.html
+═══════════════════════════════════════════════════════ -->
+<div class="ev-drawer" id="ev-drawer" role="complementary" aria-label="Detalle del evento">
+
+  <!-- Header -->
+  <div class="cd-header">
+    <div class="cd-title-block">
+      <div class="cd-nombre" id="evd-nombre">—</div>
+      <div class="cd-badges" id="evd-badges"></div>
+    </div>
+    <button class="cd-close" id="evd-close" aria-label="Cerrar detalle">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <line x1="18" y1="6" x2="6" y2="18"/>
+        <line x1="6"  y1="6" x2="18" y2="18"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="cd-body">
+
+    <!-- Info general -->
+    <div class="cd-section">
+      <div class="cd-section-title">Información General</div>
+      <div id="evd-info"></div>
+    </div>
+
+    <!-- KPIs del evento -->
+    <div class="cd-section">
+      <div class="cd-section-title">Métricas del Evento</div>
+      <div class="cd-kpis" id="evd-kpis"></div>
+    </div>
+
+    <!-- Presupuesto -->
+    <div class="cd-section">
+      <div class="cd-section-title">Presupuesto vs Gasto</div>
+      <div class="cd-presupuesto" id="evd-presupuesto"></div>
+    </div>
+
+    <!-- Leads asociados -->
+    <div class="cd-section">
+      <div class="cd-section-title">Leads Asociados</div>
+      <div id="evd-leads"></div>
+    </div>
+
+  </div>
+
+  <!-- Footer: acciones -->
+  <div class="cd-footer">
+    <button class="btn-primary w-full" onclick="document.getElementById('btn-nuevo-evento').click()">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+        <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+      </svg>
+      Gestionar Asistentes
+    </button>
+  </div>
+</div>
+<div class="drawer-overlay" id="drawer-overlay"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     MODAL — NUEVO / EDITAR EVENTO
+═══════════════════════════════════════════════════════ -->
+<div class="modal-overlay" id="modal-evento">
+  <div class="modal-box">
+    <div class="modal-header">
+      <span class="modal-title" id="modal-ev-title">Nuevo Evento</span>
+      <button class="modal-close" id="modal-ev-close" aria-label="Cerrar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="18" y1="6" x2="6" y2="18"/>
+          <line x1="6"  y1="6" x2="18" y2="18"/>
+        </svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid-2">
+
+        <div class="form-field ff-full">
+          <label class="form-label">Nombre del evento *</label>
+          <input class="form-input" id="mev-nombre" placeholder="Ej: Webinar Transformación Digital Q2"/>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label">Tipo de evento</label>
+          <select class="form-select" id="mev-tipo">
+            <option>Webinar</option>
+            <option>Feria</option>
+            <option>Lanzamiento</option>
+            <option>Taller</option>
+            <option>Conferencia</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label">Responsable</label>
+          <select class="form-select" id="mev-resp">
+            <option>Ana Torres</option>
+            <option>Pedro Ruiz</option>
+            <option>Luis Mora</option>
+            <option>María López</option>
+          </select>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label">Fecha inicio *</label>
+          <input class="form-input" id="mev-inicio" type="date"/>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label">Fecha fin</label>
+          <input class="form-input" id="mev-fin" type="date"/>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label">Lugar / Plataforma</label>
+          <input class="form-input" id="mev-lugar" placeholder="Ej: Zoom, Hotel Tequendama..."/>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label">Ciudad</label>
+          <input class="form-input" id="mev-ciudad" placeholder="Ej: Bogotá / Virtual"/>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label">Cupo máximo</label>
+          <input class="form-input" id="mev-cupo" type="number" placeholder="0"/>
+        </div>
+
+        <div class="form-field">
+          <label class="form-label">Presupuesto ($)</label>
+          <input class="form-input" id="mev-presup" type="number" placeholder="0"/>
+        </div>
+
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-secondary" id="modal-ev-cancel">Cancelar</button>
+      <button class="btn-primary"   id="modal-ev-guardar">Crear Evento</button>
+    </div>
+  </div>
+</div>
+
+<!-- Overlays globales -->
+<div class="sb-overlay"      id="sb-overlay"></div>
+<div class="toast-container" id="toast-container" role="status" aria-live="polite"></div>
+
+<!-- ═══════════════════════════════════════════════════════
+     SCRIPTS — orden crítico idéntico a todos los módulos
+═══════════════════════════════════════════════════════ -->
+<script src="../js/font.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/dashboard/config.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/eventos/data.js"></script>
+<script src="../js/eventos/render.js"></script>
+<script src="../js/eventos/init.js"></script>
+
+</body>
+</html>
