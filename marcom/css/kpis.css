@@ -1,0 +1,727 @@
+/* ================================================================
+   kpis.css — Estilos Exclusivos del Módulo KPI
+   Módulo  : Marketing y Comercial · ERP ADSO 3171727
+   Versión : 1.0
+
+   SÓLO PARA: src/kpis.html
+   El layout global (app-shell, sidebar, header, etc.) está en style.css.
+
+   ÍNDICE
+   ──────────────────────────────────────────────────────────────
+    1. Encabezado de página + filtro de período
+    2. Bloques KPI (contenedor genérico)
+    3. Bloque 1 — KPIs Ejecutivos (grid 3×2)
+       3a. Tarjeta ejecutiva
+    4. Bloque 2 — Funnel de Ventas
+       4a. Visual del funnel (barras horizontales progresivas)
+       4b. Stats de conversión por etapa
+    5. Bloque 3 — Tabla de campañas
+    6. Bloque 4 — Canales (grid de cards)
+    7. Bloque 5 — Gestión comercial
+       7a. Alertas (leads sin interacción / en riesgo)
+       7b. Ranking de vendedores
+    8. Estados vacíos
+    9. Responsive
+   ================================================================ */
+
+
+/* ================================================================
+   1. ENCABEZADO DE PÁGINA + FILTRO DE PERÍODO
+   ================================================================ */
+.page-header {
+  display        : flex;
+  align-items    : center;
+  justify-content: space-between;
+  margin-bottom  : 24px;
+  gap            : 16px;
+  flex-wrap      : wrap;
+}
+
+.page-title {
+  font-family: var(--font);
+  font-size  : 1.35rem;
+  font-weight: 700;
+  color      : var(--text);
+  line-height: 1.2;
+}
+
+.page-sub {
+  font-family: var(--font-body);
+  font-size  : 0.82rem;
+  color      : var(--text-muted);
+  margin-top : 3px;
+}
+
+/* Grupo de botones de período */
+.kpi-period-filter {
+  display      : flex;
+  align-items  : center;
+  background   : var(--bg-2);
+  border       : 1px solid var(--border);
+  border-radius: calc(var(--radius-sm) + 2px);
+  padding      : 3px;
+  gap          : 2px;
+  flex-shrink  : 0;
+}
+
+.period-btn {
+  padding      : 6px 16px;
+  border-radius: var(--radius-sm);
+  font-family  : var(--font-body);
+  font-size    : 0.80rem;
+  font-weight  : 500;
+  color        : var(--text-muted);
+  transition   : all var(--dur) var(--ease);
+  white-space  : nowrap;
+}
+.period-btn:hover       { color: var(--text); }
+.period-btn.period-active {
+  background : var(--card);
+  color      : var(--accent);
+  font-weight: 600;
+  box-shadow : var(--shadow-sm);
+}
+
+
+/* ================================================================
+   2. BLOQUES KPI — CONTENEDOR GENÉRICO
+   ================================================================ */
+.kpi-block {
+  background   : var(--card);
+  border       : 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding      : 22px 24px;
+  box-shadow   : var(--shadow-sm);
+  margin-bottom: 20px;
+  transition   : box-shadow var(--dur);
+}
+.kpi-block:hover { box-shadow: var(--shadow); }
+
+/* Cabecera de cada bloque */
+.kpi-block-header {
+  display        : flex;
+  align-items    : center;
+  justify-content: space-between;
+  margin-bottom  : 20px;
+  gap            : 8px;
+}
+
+/* Label con ícono — simula .section-label de dashboard */
+.kpi-block-label {
+  display       : flex;
+  align-items   : center;
+  gap           : 7px;
+  font-family   : var(--font-body);
+  font-size     : 0.70rem;
+  font-weight   : 600;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color         : var(--text-muted);
+}
+.kpi-block-label svg { opacity: .7; flex-shrink: 0; }
+
+/* Sub-texto a la derecha */
+.kpi-block-sub {
+  font-family: var(--font-body);
+  font-size  : 0.74rem;
+  color      : var(--text-muted);
+}
+
+
+/* ================================================================
+   3. BLOQUE 1 — KPIs EJECUTIVOS
+   ================================================================ */
+.exec-kpis-grid {
+  display              : grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap                  : 14px;
+}
+
+/* ── 3a. TARJETA EJECUTIVA ─────────────────────────────────────── */
+.exec-card {
+  background   : var(--card-2);
+  border       : 1px solid var(--border);
+  border-radius: var(--radius);
+  padding      : 18px 20px;
+  border-left  : 3px solid var(--border);
+  transition   : box-shadow var(--dur) var(--ease),
+                 transform  var(--dur) var(--ease);
+  position     : relative;
+  overflow     : hidden;
+}
+.exec-card:hover {
+  box-shadow: var(--shadow);
+  transform : translateY(-1px);
+}
+
+/* Variantes de borde izquierdo */
+.ec-blue   { border-left-color: var(--accent);  }
+.ec-green  { border-left-color: var(--success); }
+.ec-orange { border-left-color: var(--warning); }
+.ec-red    { border-left-color: var(--danger);  }
+.ec-purple { border-left-color: var(--info);    }
+
+/* Fila superior: label + badge de tendencia */
+.ec-top {
+  display        : flex;
+  align-items    : center;
+  justify-content: space-between;
+  margin-bottom  : 10px;
+}
+
+.ec-label {
+  font-family   : var(--font-body);
+  font-size     : 0.72rem;
+  font-weight   : 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color         : var(--text-muted);
+}
+
+/* Badge tendencia (reutiliza clases de dashboard.css) */
+.ec-trend {
+  font-family : var(--font-body);
+  font-size   : 0.68rem;
+  font-weight : 600;
+  padding     : 2px 7px;
+  border-radius: 20px;
+}
+.et-up   { background: var(--success-bg); color: var(--success); }
+.et-down { background: var(--danger-bg);  color: var(--danger);  }
+.et-warn { background: var(--warning-bg); color: var(--warning); }
+.et-info { background: var(--accent-bg);  color: var(--accent);  }
+
+/* Valor numérico */
+.ec-value {
+  font-family   : var(--font-mono);
+  font-size     : 1.75rem;
+  font-weight   : 700;
+  color         : var(--text);
+  line-height   : 1.1;
+  letter-spacing: -0.02em;
+}
+.ec-value.val-danger { color: var(--danger); }
+
+/* Footer: contexto o comparativo */
+.ec-footer {
+  font-family: var(--font-body);
+  font-size  : 0.72rem;
+  color      : var(--text-2);
+  margin-top : 10px;
+  padding-top: 8px;
+  border-top : 1px solid var(--border);
+  line-height: 1.4;
+}
+
+/* Ícono decorativo de fondo (sutil) */
+.ec-bg-icon {
+  position  : absolute;
+  right     : 14px;
+  bottom    : 10px;
+  opacity   : 0.045;
+  pointer-events: none;
+}
+html.dark .ec-bg-icon { opacity: 0.06; }
+.ec-bg-icon svg { width: 48px; height: 48px; }
+
+
+/* ================================================================
+   4. BLOQUE 2 — FUNNEL DE VENTAS
+   ================================================================ */
+.funnel-layout {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap    : 24px;
+  align-items: start;
+}
+
+/* ── 4a. VISUAL DEL FUNNEL ─────────────────────────────────────── */
+.funnel-visual { display: flex; flex-direction: column; gap: 8px; }
+
+.funnel-row {
+  display    : flex;
+  align-items: center;
+  gap        : 12px;
+}
+
+/* Etiqueta de la etapa */
+.funnel-label {
+  font-family  : var(--font-body);
+  font-size    : 0.78rem;
+  font-weight  : 500;
+  color        : var(--text-2);
+  width        : 110px;
+  flex-shrink  : 0;
+  white-space  : nowrap;
+  overflow     : hidden;
+  text-overflow: ellipsis;
+}
+
+/* Track de la barra */
+.funnel-track {
+  flex         : 1;
+  height       : 28px;
+  background   : var(--bg-2);
+  border-radius: var(--radius-sm);
+  overflow     : hidden;
+  position     : relative;
+}
+
+/* Fill de la barra — ancho % animado via JS */
+.funnel-fill {
+  height       : 100%;
+  border-radius: var(--radius-sm);
+  transition   : width 1s cubic-bezier(0.16, 1, 0.3, 1);
+  display      : flex;
+  align-items  : center;
+  padding-left : 10px;
+}
+
+/* Número de leads dentro de la barra */
+.funnel-count-inner {
+  font-family: var(--font-mono);
+  font-size  : 0.74rem;
+  font-weight: 600;
+  color      : rgba(255,255,255,0.9);
+  white-space: nowrap;
+}
+
+/* % de conversión desde etapa anterior */
+.funnel-pct {
+  font-family: var(--font-mono);
+  font-size  : 0.72rem;
+  font-weight: 600;
+  width      : 48px;
+  text-align : right;
+  flex-shrink: 0;
+  color      : var(--text-muted);
+}
+.fp-good { color: var(--success); }
+.fp-warn { color: var(--warning); }
+.fp-bad  { color: var(--danger);  }
+
+
+/* ── 4b. STATS DE CONVERSIÓN ───────────────────────────────────── */
+.funnel-stats {
+  background   : var(--bg);
+  border       : 1px solid var(--border);
+  border-radius: var(--radius);
+  padding      : 16px 18px;
+  display      : flex;
+  flex-direction: column;
+  gap          : 14px;
+}
+
+.fs-title {
+  font-family: var(--font);
+  font-size  : 0.80rem;
+  font-weight: 700;
+  color      : var(--text);
+  margin-bottom: 2px;
+}
+
+.fs-item {
+  display       : flex;
+  flex-direction: column;
+  gap           : 4px;
+  padding-bottom: 12px;
+  border-bottom : 1px solid var(--border);
+}
+.fs-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+.fs-label {
+  font-family: var(--font-body);
+  font-size  : 0.72rem;
+  color      : var(--text-muted);
+}
+
+.fs-val {
+  font-family   : var(--font-mono);
+  font-size     : 1.10rem;
+  font-weight   : 700;
+  color         : var(--text);
+  letter-spacing: -0.01em;
+}
+.fs-val.fv-good { color: var(--success); }
+.fs-val.fv-warn { color: var(--warning); }
+.fs-val.fv-bad  { color: var(--danger);  }
+
+.fs-sub {
+  font-family: var(--font-body);
+  font-size  : 0.68rem;
+  color      : var(--text-muted);
+}
+
+
+/* ================================================================
+   5. BLOQUE 3 — TABLA DE CAMPAÑAS
+   ================================================================ */
+.camp-kpi-table-wrap { overflow-x: auto; }
+
+.kpi-table {
+  width          : 100%;
+  border-collapse: collapse;
+  font-size      : 0.84rem;
+}
+
+.kpi-table th {
+  padding       : 9px 14px;
+  text-align    : left;
+  font-family   : var(--font-body);
+  font-size     : 0.67rem;
+  font-weight   : 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color         : var(--text-muted);
+  background    : var(--bg);
+  border-bottom : 1px solid var(--border);
+  white-space   : nowrap;
+}
+
+.kpi-table td {
+  padding      : 12px 14px;
+  color        : var(--text-2);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  font-family  : var(--font-body);
+}
+.kpi-table tbody tr:last-child td { border-bottom: none; }
+.kpi-table tbody tr:hover td      { background: var(--bg); }
+
+/* Barra de conv. rate dentro de celda */
+.cr-wrap { display: flex; align-items: center; gap: 8px; }
+.cr-bar  {
+  width        : 60px;
+  height       : 5px;
+  background   : var(--bg-2);
+  border-radius: 3px;
+  overflow     : hidden;
+  flex-shrink  : 0;
+}
+.cr-fill  { height: 100%; border-radius: 3px; }
+.crf-high { background: var(--success); }
+.crf-mid  { background: var(--warning); }
+.crf-low  { background: var(--danger);  }
+
+.cr-val  { font-family: var(--font-mono); font-size: 0.76rem; font-weight: 600; }
+.crv-high { color: var(--success); }
+.crv-mid  { color: var(--warning); }
+.crv-low  { color: var(--danger);  }
+
+/* ROI positivo / negativo */
+.roi-pos { color: var(--success); font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; }
+.roi-neg { color: var(--danger);  font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600; }
+
+/* Nombre de campaña */
+.camp-name {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size  : 0.84rem;
+  color      : var(--text);
+}
+.camp-tipo {
+  font-family: var(--font-body);
+  font-size  : 0.70rem;
+  color      : var(--text-muted);
+  margin-top : 2px;
+}
+
+
+/* ================================================================
+   6. BLOQUE 4 — CANALES (grid de cards)
+   ================================================================ */
+.canal-grid {
+  display              : grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap                  : 12px;
+}
+
+/* Card de canal */
+.canal-card {
+  background   : var(--bg);
+  border       : 1px solid var(--border);
+  border-radius: var(--radius);
+  padding      : 16px;
+  transition   : box-shadow var(--dur), transform var(--dur);
+  border-top   : 3px solid var(--border);
+}
+.canal-card:hover {
+  box-shadow: var(--shadow);
+  transform : translateY(-1px);
+}
+
+/* Variantes de color de borde */
+.cc-blue   { border-top-color: var(--accent);  }
+.cc-green  { border-top-color: var(--success); }
+.cc-orange { border-top-color: var(--warning); }
+.cc-purple { border-top-color: var(--info);    }
+.cc-teal   { border-top-color: #0891B2;        }
+
+/* Nombre del canal */
+.cc-name {
+  font-family: var(--font);
+  font-size  : 0.82rem;
+  font-weight: 700;
+  color      : var(--text);
+  margin-bottom: 12px;
+  display    : flex;
+  align-items: center;
+  gap        : 6px;
+}
+
+/* Ícono canal */
+.cc-icon {
+  width          : 24px;
+  height         : 24px;
+  border-radius  : var(--radius-sm);
+  display        : flex;
+  align-items    : center;
+  justify-content: center;
+  flex-shrink    : 0;
+  font-size      : 0.70rem;
+  font-weight    : 700;
+}
+
+/* Métrica principal */
+.cc-metric-main {
+  font-family   : var(--font-mono);
+  font-size     : 1.50rem;
+  font-weight   : 700;
+  color         : var(--text);
+  line-height   : 1;
+  letter-spacing: -0.02em;
+  margin-bottom : 2px;
+}
+.cc-metric-label {
+  font-family: var(--font-body);
+  font-size  : 0.68rem;
+  color      : var(--text-muted);
+  margin-bottom: 10px;
+}
+
+/* Stats secundarios */
+.cc-stats {
+  display       : flex;
+  flex-direction: column;
+  gap           : 6px;
+  padding-top   : 10px;
+  border-top    : 1px solid var(--border);
+}
+.cc-stat-row {
+  display        : flex;
+  align-items    : center;
+  justify-content: space-between;
+  font-family    : var(--font-body);
+  font-size      : 0.70rem;
+}
+.cc-stat-label { color: var(--text-muted); }
+.cc-stat-val   { font-family: var(--font-mono); font-weight: 600; color: var(--text-2); }
+
+
+/* ================================================================
+   7. BLOQUE 5 — GESTIÓN COMERCIAL
+   ================================================================ */
+.comercial-layout {
+  display: grid;
+  grid-template-columns: 1fr 320px;
+  gap    : 20px;
+  align-items: start;
+}
+
+/* ── 7a. ALERTAS ───────────────────────────────────────────────── */
+.comercial-alerts { display: flex; flex-direction: column; gap: 10px; }
+
+.ca-section-title {
+  font-family: var(--font);
+  font-size  : 0.82rem;
+  font-weight: 700;
+  color      : var(--text);
+  margin-bottom: 6px;
+}
+
+/* Item de alerta: lead sin interacción o en riesgo */
+.alert-item {
+  display      : flex;
+  align-items  : center;
+  gap          : 12px;
+  padding      : 12px 14px;
+  background   : var(--bg);
+  border       : 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  border-left  : 3px solid var(--border);
+  transition   : background var(--dur);
+}
+.alert-item:hover     { background: var(--bg-2); }
+.ai-urgent            { border-left-color: var(--danger);  }
+.ai-warn              { border-left-color: var(--warning); }
+
+/* Punto de urgencia */
+.ai-dot {
+  width        : 8px;
+  height       : 8px;
+  border-radius: 50%;
+  flex-shrink  : 0;
+}
+.ai-urgent .ai-dot { background: var(--danger); }
+.ai-warn   .ai-dot { background: var(--warning); }
+
+/* Contenido */
+.ai-body  { flex: 1; min-width: 0; }
+.ai-name  { font-family: var(--font-body); font-size: 0.84rem; font-weight: 600; color: var(--text); }
+.ai-meta  {
+  font-family  : var(--font-body);
+  font-size    : 0.72rem;
+  color        : var(--text-muted);
+  margin-top   : 2px;
+  white-space  : nowrap;
+  overflow     : hidden;
+  text-overflow: ellipsis;
+}
+
+/* Badge de días sin contacto */
+.ai-days {
+  font-family  : var(--font-mono);
+  font-size    : 0.70rem;
+  font-weight  : 600;
+  padding      : 3px 8px;
+  border-radius: 20px;
+  white-space  : nowrap;
+  flex-shrink  : 0;
+}
+.ai-urgent .ai-days { background: var(--danger-bg);  color: var(--danger);  }
+.ai-warn   .ai-days { background: var(--warning-bg); color: var(--warning); }
+
+
+/* ── 7b. RANKING DE VENDEDORES ─────────────────────────────────── */
+.vendedor-ranking {
+  background   : var(--bg);
+  border       : 1px solid var(--border);
+  border-radius: var(--radius);
+  padding      : 16px 18px;
+}
+
+.vr-title {
+  font-family  : var(--font);
+  font-size    : 0.82rem;
+  font-weight  : 700;
+  color        : var(--text);
+  margin-bottom: 14px;
+}
+
+.vr-list { display: flex; flex-direction: column; gap: 10px; }
+
+.vr-item {
+  display    : flex;
+  align-items: center;
+  gap        : 10px;
+}
+
+/* Posición numerada */
+.vr-pos {
+  font-family: var(--font-mono);
+  font-size  : 0.72rem;
+  font-weight: 700;
+  color      : var(--text-muted);
+  width      : 16px;
+  text-align : center;
+  flex-shrink: 0;
+}
+.vr-pos.pos-1 { color: #F59E0B; }
+.vr-pos.pos-2 { color: #94A3B8; }
+.vr-pos.pos-3 { color: #B45309; }
+
+.vr-avatar {
+  width          : 30px;
+  height         : 30px;
+  border-radius  : 50%;
+  display        : flex;
+  align-items    : center;
+  justify-content: center;
+  font-family    : var(--font);
+  font-size      : 0.63rem;
+  font-weight    : 700;
+  color          : #fff;
+  flex-shrink    : 0;
+}
+
+.vr-info  { flex: 1; min-width: 0; }
+.vr-name  { font-family: var(--font-body); font-size: 0.80rem; font-weight: 600; color: var(--text); }
+.vr-leads { font-family: var(--font-body); font-size: 0.68rem; color: var(--text-muted); margin-top: 1px; }
+
+/* Mini barra de rendimiento */
+.vr-bar-wrap {
+  width        : 56px;
+  height       : 5px;
+  background   : var(--bg-2);
+  border-radius: 3px;
+  overflow     : hidden;
+  flex-shrink  : 0;
+}
+.vr-bar-fill {
+  height       : 100%;
+  background   : var(--accent);
+  border-radius: 3px;
+  transition   : width 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.vr-conv {
+  font-family: var(--font-mono);
+  font-size  : 0.72rem;
+  font-weight: 600;
+  color      : var(--success);
+  width      : 38px;
+  text-align : right;
+  flex-shrink: 0;
+}
+
+
+/* ================================================================
+   8. ESTADOS VACÍOS
+   ================================================================ */
+.empty-state {
+  display        : flex;
+  flex-direction : column;
+  align-items    : center;
+  justify-content: center;
+  padding        : 40px 24px;
+  color          : var(--text-muted);
+  font-family    : var(--font-body);
+  font-size      : 0.84rem;
+  gap            : 8px;
+  text-align     : center;
+}
+.empty-state svg { opacity: .3; }
+
+
+/* ================================================================
+   9. RESPONSIVE
+   ================================================================ */
+
+/* ≤ 1280px */
+@media (max-width: 1280px) {
+  .canal-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* ≤ 960px */
+@media (max-width: 960px) {
+  .exec-kpis-grid { grid-template-columns: repeat(2, 1fr); }
+  .canal-grid     { grid-template-columns: repeat(2, 1fr); }
+  .funnel-layout  { grid-template-columns: 1fr; }
+  .funnel-stats   { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .fs-title       { grid-column: 1 / -1; }
+  .comercial-layout { grid-template-columns: 1fr; }
+}
+
+/* ≤ 768px */
+@media (max-width: 768px) {
+  .kpi-block    { padding: 16px; }
+  .kpi-table    { min-width: 620px; }
+  .canal-grid   { grid-template-columns: repeat(2, 1fr); }
+  .page-header  { flex-direction: column; align-items: flex-start; gap: 12px; }
+}
+
+/* ≤ 480px */
+@media (max-width: 480px) {
+  .exec-kpis-grid { grid-template-columns: 1fr; }
+  .canal-grid     { grid-template-columns: 1fr; }
+}

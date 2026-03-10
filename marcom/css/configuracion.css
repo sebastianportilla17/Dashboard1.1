@@ -1,0 +1,542 @@
+/* ================================================================
+   configuracion.css — Estilos Exclusivos de Configuración MARCOM
+   Módulo  : Marketing y Comercial · ERP ADSO 3171727
+   Versión : 1.0
+
+   SÓLO PARA: src/configuracion.html
+   El layout global vive en style.css.
+
+   ÍNDICE
+   ──────────────────────────────────────────────────────────────
+    1. Encabezado de página
+    2. Tabs de navegación horizontal
+    3. Paneles de contenido (show/hide)
+    4. Info banner de sección
+    5. Grid de parámetros (Tab 1)
+       5a. Param card — campo de formulario
+       5b. Param card — indicador solo lectura
+    6. Tablas de configuración (Tabs 2,3,5,6,7)
+    7. Toggle de estado (switch)
+    8. Segmentación — criterios + valores (Tab 4)
+    9. Aviso SECURE (Tab 7)
+   10. Responsive
+   ================================================================ */
+
+
+/* ================================================================
+   1. ENCABEZADO DE PÁGINA
+   ================================================================ */
+.page-header {
+  display        : flex;
+  align-items    : center;
+  justify-content: space-between;
+  margin-bottom  : 20px;
+  gap            : 16px;
+  flex-wrap      : wrap;
+}
+.page-title {
+  font-family: var(--font);
+  font-size  : 1.35rem;
+  font-weight: 700;
+  color      : var(--text);
+  line-height: 1.2;
+}
+.page-sub {
+  font-family: var(--font-body);
+  font-size  : 0.82rem;
+  color      : var(--text-muted);
+  margin-top : 3px;
+}
+
+
+/* ================================================================
+   2. TABS DE NAVEGACIÓN HORIZONTAL
+   ================================================================ */
+.cfg-tabs-wrap {
+  display      : flex;
+  align-items  : center;
+  gap          : 2px;
+  background   : var(--card);
+  border       : 1px solid var(--border);
+  border-radius: var(--radius);
+  padding      : 5px;
+  margin-bottom: 20px;
+  overflow-x   : auto;
+  scrollbar-width: none;
+  flex-wrap    : nowrap;
+}
+.cfg-tabs-wrap::-webkit-scrollbar { display: none; }
+
+.cfg-tab {
+  display      : inline-flex;
+  align-items  : center;
+  gap          : 6px;
+  padding      : 8px 16px;
+  border-radius: var(--radius-sm);
+  font-family  : var(--font-body);
+  font-size    : 0.82rem;
+  font-weight  : 500;
+  color        : var(--text-muted);
+  white-space  : nowrap;
+  transition   : all var(--dur) var(--ease);
+  flex-shrink  : 0;
+}
+.cfg-tab:hover { color: var(--text); background: var(--bg-2); }
+
+.cfg-tab.cfg-tab-active {
+  background : var(--accent-bg);
+  color      : var(--accent);
+  font-weight: 600;
+  box-shadow : var(--shadow-sm);
+}
+.cfg-tab svg { flex-shrink: 0; }
+
+
+/* ================================================================
+   3. PANELES DE CONTENIDO
+   ================================================================ */
+.cfg-panel             { display: none; }
+.cfg-panel.cfg-panel-active { display: block; }
+
+
+/* ================================================================
+   4. INFO BANNER DE SECCIÓN
+   ================================================================ */
+.cfg-section-info {
+  display      : flex;
+  align-items  : flex-start;
+  gap          : 12px;
+  padding      : 14px 18px;
+  background   : var(--card);
+  border       : 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 16px;
+  box-shadow   : var(--shadow-sm);
+}
+
+/* Ícono cuadrado */
+.csi-icon {
+  width          : 38px;
+  height         : 38px;
+  border-radius  : var(--radius-sm);
+  display        : flex;
+  align-items    : center;
+  justify-content: center;
+  flex-shrink    : 0;
+}
+.ic-blue   { background: var(--accent-bg);  color: var(--accent);  }
+.ic-green  { background: var(--success-bg); color: var(--success); }
+.ic-orange { background: var(--warning-bg); color: var(--warning); }
+.ic-red    { background: var(--danger-bg);  color: var(--danger);  }
+.ic-purple { background: var(--info-bg);    color: var(--info);    }
+
+.csi-title {
+  font-family: var(--font);
+  font-size  : 0.90rem;
+  font-weight: 700;
+  color      : var(--text);
+  line-height: 1.2;
+}
+.csi-sub {
+  font-family: var(--font-body);
+  font-size  : 0.74rem;
+  color      : var(--text-muted);
+  margin-top : 3px;
+  line-height: 1.5;
+}
+.csi-sub code {
+  font-family  : var(--font-mono);
+  font-size    : 0.72rem;
+  background   : var(--bg-2);
+  border       : 1px solid var(--border);
+  border-radius: 4px;
+  padding      : 1px 5px;
+  color        : var(--accent);
+}
+
+
+/* ================================================================
+   5. GRID DE PARÁMETROS (Tab 1)
+   ================================================================ */
+.params-grid {
+  display              : grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap                  : 14px;
+}
+
+/* ── 5a. PARAM CARD — campo editable ──────────────────────────── */
+.param-card {
+  background   : var(--card);
+  border       : 1px solid var(--border);
+  border-radius: var(--radius);
+  padding      : 18px 20px;
+  box-shadow   : var(--shadow-sm);
+  transition   : box-shadow var(--dur);
+}
+.param-card:hover { box-shadow: var(--shadow); }
+
+/* Cabecera: nombre del parámetro */
+.pc-label {
+  font-family: var(--font);
+  font-size  : 0.84rem;
+  font-weight: 700;
+  color      : var(--text);
+  margin-bottom: 4px;
+}
+
+/* Descripción / ayuda */
+.pc-desc {
+  font-family  : var(--font-body);
+  font-size    : 0.73rem;
+  color        : var(--text-muted);
+  margin-bottom: 14px;
+  line-height  : 1.5;
+}
+
+/* Campo de input */
+.pc-input-wrap {
+  display    : flex;
+  align-items: center;
+  gap        : 8px;
+}
+
+.pc-input {
+  flex         : 1;
+  padding      : 8px 12px;
+  background   : var(--bg);
+  border       : 1px solid var(--border-2);
+  border-radius: var(--radius-sm);
+  font-family  : var(--font-mono);
+  font-size    : 0.90rem;
+  font-weight  : 600;
+  color        : var(--text);
+  transition   : border-color var(--dur), box-shadow var(--dur);
+  min-width    : 0;
+}
+.pc-input:focus {
+  outline     : none;
+  border-color: var(--accent);
+  box-shadow  : 0 0 0 3px var(--accent-bg);
+}
+.pc-input:disabled {
+  opacity: .55;
+  cursor : not-allowed;
+}
+
+/* Unidad (días, %, $) */
+.pc-unit {
+  font-family : var(--font-body);
+  font-size   : 0.74rem;
+  font-weight : 500;
+  color       : var(--text-muted);
+  flex-shrink : 0;
+  white-space : nowrap;
+}
+
+/* Rango min/max debajo del input */
+.pc-range {
+  font-family: var(--font-body);
+  font-size  : 0.68rem;
+  color      : var(--text-muted);
+  margin-top : 6px;
+}
+
+/* Constraint de coherencia entre dos campos */
+.pc-constraint {
+  display      : flex;
+  align-items  : center;
+  gap          : 6px;
+  margin-top   : 8px;
+  font-family  : var(--font-body);
+  font-size    : 0.70rem;
+  color        : var(--warning);
+  background   : var(--warning-bg);
+  border-radius: var(--radius-sm);
+  padding      : 5px 8px;
+}
+.pc-constraint svg { flex-shrink: 0; }
+
+
+/* ================================================================
+   6. TABLAS DE CONFIGURACIÓN (Tabs 2, 3, 5, 6, 7)
+   ================================================================ */
+.cfg-table-wrap {
+  background   : var(--card);
+  border       : 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow     : hidden;
+  box-shadow   : var(--shadow-sm);
+  overflow-x   : auto;
+}
+
+.cfg-table {
+  width          : 100%;
+  border-collapse: collapse;
+  font-size      : 0.84rem;
+}
+
+.cfg-table th {
+  padding       : 10px 16px;
+  text-align    : left;
+  font-family   : var(--font-body);
+  font-size     : 0.67rem;
+  font-weight   : 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color         : var(--text-muted);
+  background    : var(--bg);
+  border-bottom : 1px solid var(--border);
+  white-space   : nowrap;
+}
+
+.cfg-table td {
+  padding      : 13px 16px;
+  color        : var(--text-2);
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  font-family  : var(--font-body);
+}
+.cfg-table tbody tr:last-child td { border-bottom: none; }
+.cfg-table tbody tr:hover td      { background: var(--bg); }
+
+/* ID de tabla */
+.cfg-id {
+  font-family: var(--font-mono);
+  font-size  : 0.74rem;
+  color      : var(--text-muted);
+  background : var(--bg-2);
+  padding    : 2px 6px;
+  border-radius: 4px;
+  border     : 1px solid var(--border);
+}
+
+/* Nombre de elemento */
+.cfg-name {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size  : 0.84rem;
+  color      : var(--text);
+}
+
+/* Descripción */
+.cfg-desc {
+  font-family: var(--font-body);
+  font-size  : 0.74rem;
+  color      : var(--text-muted);
+  line-height: 1.5;
+}
+
+/* Badge de tipo (etapa final / normal) */
+.badge-final   { background: var(--danger-bg);  color: var(--danger);  }
+.badge-normal  { background: var(--accent-bg);  color: var(--accent);  }
+
+/* Avatar para usuarios */
+.usr-avatar {
+  width          : 32px;
+  height         : 32px;
+  border-radius  : 50%;
+  display        : flex;
+  align-items    : center;
+  justify-content: center;
+  font-family    : var(--font);
+  font-size      : 0.63rem;
+  font-weight    : 700;
+  color          : #fff;
+  flex-shrink    : 0;
+}
+
+.usr-cell {
+  display    : flex;
+  align-items: center;
+  gap        : 10px;
+}
+.usr-name  { font-family: var(--font-body); font-weight: 600; font-size: 0.84rem; color: var(--text); }
+.usr-email { font-family: var(--font-body); font-size: 0.72rem; color: var(--text-muted); margin-top: 1px; }
+
+
+/* ================================================================
+   7. TOGGLE DE ESTADO (switch on/off)
+   ================================================================ */
+.state-toggle {
+  display    : flex;
+  align-items: center;
+  gap        : 8px;
+  cursor     : default; /* solo lectura en esta versión */
+}
+
+/* Track del switch */
+.toggle-track {
+  width        : 36px;
+  height       : 20px;
+  border-radius: 10px;
+  position     : relative;
+  transition   : background var(--dur);
+  flex-shrink  : 0;
+}
+.toggle-track.t-on  { background: var(--success); }
+.toggle-track.t-off { background: var(--border-2); }
+
+/* Thumb */
+.toggle-thumb {
+  width        : 14px;
+  height       : 14px;
+  border-radius: 50%;
+  background   : #fff;
+  position     : absolute;
+  top          : 3px;
+  transition   : left var(--dur) var(--ease);
+  box-shadow   : 0 1px 3px rgba(0,0,0,.2);
+}
+.toggle-track.t-on  .toggle-thumb { left: 19px; }
+.toggle-track.t-off .toggle-thumb { left:  3px; }
+
+/* Label del estado */
+.toggle-label {
+  font-family: var(--font-body);
+  font-size  : 0.74rem;
+  font-weight: 600;
+}
+.toggle-track.t-on  + .toggle-label { color: var(--success); }
+.toggle-track.t-off + .toggle-label { color: var(--text-muted); }
+
+
+/* ================================================================
+   8. SEGMENTACIÓN — CRITERIOS + VALORES (Tab 4)
+   ================================================================ */
+.seg-criterios { display: flex; flex-direction: column; gap: 16px; }
+
+/* Card por criterio */
+.seg-criterio-block {
+  background   : var(--card);
+  border       : 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow     : hidden;
+  box-shadow   : var(--shadow-sm);
+}
+
+/* Cabecera del criterio */
+.seg-crit-header {
+  display        : flex;
+  align-items    : center;
+  justify-content: space-between;
+  padding        : 14px 18px;
+  background     : var(--bg);
+  border-bottom  : 1px solid var(--border);
+  gap            : 10px;
+}
+
+.seg-crit-name {
+  font-family: var(--font);
+  font-size  : 0.88rem;
+  font-weight: 700;
+  color      : var(--text);
+}
+.seg-crit-desc {
+  font-family: var(--font-body);
+  font-size  : 0.73rem;
+  color      : var(--text-muted);
+  margin-top : 2px;
+}
+
+/* Tabla de valores del criterio */
+.seg-valores-table {
+  width          : 100%;
+  border-collapse: collapse;
+}
+
+.seg-valores-table th {
+  padding       : 8px 16px;
+  text-align    : left;
+  font-family   : var(--font-body);
+  font-size     : 0.65rem;
+  font-weight   : 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color         : var(--text-muted);
+  border-bottom : 1px solid var(--border);
+  white-space   : nowrap;
+}
+
+.seg-valores-table td {
+  padding      : 11px 16px;
+  border-bottom: 1px solid var(--border);
+  font-family  : var(--font-body);
+  font-size    : 0.82rem;
+  color        : var(--text-2);
+  vertical-align: middle;
+}
+.seg-valores-table tbody tr:last-child td { border-bottom: none; }
+.seg-valores-table tbody tr:hover td      { background: var(--bg); }
+
+/* Barra de peso del valor (1–10) */
+.peso-wrap {
+  display    : flex;
+  align-items: center;
+  gap        : 8px;
+}
+.peso-bar-track {
+  width        : 70px;
+  height       : 6px;
+  background   : var(--bg-2);
+  border-radius: 3px;
+  overflow     : hidden;
+  flex-shrink  : 0;
+}
+.peso-bar-fill {
+  height       : 100%;
+  border-radius: 3px;
+  background   : var(--accent);
+  transition   : width 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.peso-val {
+  font-family: var(--font-mono);
+  font-size  : 0.74rem;
+  font-weight: 600;
+  color      : var(--text-2);
+  min-width  : 24px;
+}
+
+
+/* ================================================================
+   9. AVISO SECURE (Tab 7)
+   ================================================================ */
+.secure-notice {
+  display      : flex;
+  align-items  : flex-start;
+  gap          : 10px;
+  padding      : 12px 16px;
+  background   : var(--accent-bg);
+  border       : 1px solid rgba(0,87,255,.18);
+  border-radius: var(--radius-sm);
+  margin-bottom: 16px;
+  font-family  : var(--font-body);
+  font-size    : 0.80rem;
+  color        : var(--text-2);
+  line-height  : 1.5;
+}
+.secure-notice svg { color: var(--accent); flex-shrink: 0; margin-top: 1px; }
+.secure-notice strong { color: var(--text); }
+
+
+/* ================================================================
+  10. RESPONSIVE
+   ================================================================ */
+
+/* ≤ 960px */
+@media (max-width: 960px) {
+  .params-grid { grid-template-columns: 1fr; }
+}
+
+/* ≤ 768px */
+@media (max-width: 768px) {
+  .cfg-tabs-wrap { padding: 3px; gap: 1px; }
+  .cfg-tab       { padding: 7px 11px; font-size: 0.76rem; }
+  .cfg-table     { min-width: 520px; }
+  .page-header   { flex-direction: column; align-items: flex-start; }
+}
+
+/* ≤ 480px */
+@media (max-width: 480px) {
+  .cfg-tab { font-size: 0; gap: 0; padding: 8px 10px; }
+  .cfg-tab svg { width: 16px; height: 16px; }
+}

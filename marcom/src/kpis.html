@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es">
+<!--
+╔══════════════════════════════════════════════════════════════════════╗
+║  kpis.html — Módulo Reportes KPI                                    ║
+║  Módulo  : Marketing y Comercial · ERP ADSO 3171727                 ║
+║  Versión : 1.0                                                       ║
+║                                                                      ║
+║  ESTRUCTURA                                                          ║
+║  ── Filtro global de período                                         ║
+║  ── Bloque 1: KPIs Ejecutivos (6 tarjetas)                          ║
+║  ── Bloque 2: Funnel de Ventas                                       ║
+║  ── Bloque 3: Rendimiento de Campañas                                ║
+║  ── Bloque 4: Rendimiento por Canal                                  ║
+║  ── Bloque 5: Gestión Comercial                                      ║
+╚══════════════════════════════════════════════════════════════════════╝
+-->
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta http-equiv="Cache-Control" content="no-store"/>
+  <title>Reportes KPI · MARCOM</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet"/>
+
+  <link rel="stylesheet" href="../css/style.css"/>
+  <link rel="stylesheet" href="../css/kpis.css"/>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- ═══════════════════════════════════════════════════════
+       SIDEBAR
+  ═══════════════════════════════════════════════════════ -->
+  <aside class="sidebar" id="sidebar" role="navigation" aria-label="Navegación principal">
+    <div class="sb-brand">
+      <div class="sb-brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+          <line x1="18" y1="20" x2="18" y2="10"/>
+          <line x1="12" y1="20" x2="12" y2="4"/>
+          <line x1="6"  y1="20" x2="6"  y2="14"/>
+        </svg>
+      </div>
+      <div class="sb-brand-text">
+        <span class="sb-brand-name">MARCOM</span>
+        <span class="sb-brand-sub">Marketing &amp; Comercial</span>
+      </div>
+    </div>
+    <nav class="sb-nav" id="sb-nav" aria-label="Menú principal"></nav>
+    <div class="sb-footer">
+      <div class="sb-user">
+        <div class="sb-avatar" data-user-avatar>AD</div>
+        <div class="sb-user-text">
+          <span class="sb-user-name" data-user-name>Cargando...</span>
+          <span class="sb-user-role" data-user-role></span>
+        </div>
+      </div>
+      <button class="sb-logout" id="btn-logout" aria-label="Cerrar sesión" title="Cerrar sesión">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <polyline points="16 17 21 12 16 7"/>
+          <line x1="21" y1="12" x2="9" y2="12"/>
+        </svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════════════════
+       MAIN WRAP
+  ═══════════════════════════════════════════════════════ -->
+  <div class="main-wrap">
+
+    <!-- HEADER -->
+    <header class="app-header" role="banner">
+      <button class="mob-menu-btn" id="mob-menu-btn" aria-label="Abrir menú" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="6"  x2="21" y2="6"/>
+          <line x1="3" y1="12" x2="21" y2="12"/>
+          <line x1="3" y1="18" x2="21" y2="18"/>
+        </svg>
+      </button>
+      <nav class="hdr-breadcrumb" aria-label="Breadcrumb">
+        <span class="bc-root">MARCOM</span>
+        <span class="bc-sep">›</span>
+        <span class="bc-current" aria-current="page">Reportes KPI</span>
+      </nav>
+      <div class="hdr-spacer"></div>
+      <div class="hdr-actions">
+        <span class="date-badge" id="date-badge"></span>
+        <button class="hdr-icon-btn" id="btn-notif" aria-label="Notificaciones">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"/>
+          </svg>
+          <span class="notif-dot" id="notif-dot"></span>
+        </button>
+        <button class="hdr-icon-btn" id="btn-dark" aria-label="Cambiar tema">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content" id="main-content" role="main">
+
+      <!-- ── Encabezado de página + filtro período ─────────── -->
+      <div class="page-header anim anim-1">
+        <div>
+          <h1 class="page-title">Reportes KPI</h1>
+          <p class="page-sub" id="page-sub">Indicadores clave de rendimiento · Marketing &amp; Comercial</p>
+        </div>
+        <div class="kpi-period-filter" id="period-filter">
+          <button class="period-btn period-active" data-period="mes">Este mes</button>
+          <button class="period-btn" data-period="trimestre">Trimestre</button>
+          <button class="period-btn" data-period="anio">Este año</button>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════════════════
+           BLOQUE 1 — KPIs EJECUTIVOS
+      ══════════════════════════════════════════════════ -->
+      <div class="kpi-block anim anim-2">
+        <div class="kpi-block-header">
+          <div class="kpi-block-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+            </svg>
+            Resumen Ejecutivo
+          </div>
+          <span class="kpi-block-sub" id="bloque1-sub">Período actual</span>
+        </div>
+        <div class="exec-kpis-grid" id="exec-kpis-grid">
+          <!-- render.js inyecta aquí -->
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════════════════
+           BLOQUE 2 — FUNNEL DE VENTAS
+      ══════════════════════════════════════════════════ -->
+      <div class="kpi-block anim anim-3">
+        <div class="kpi-block-header">
+          <div class="kpi-block-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+              <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
+            </svg>
+            Funnel de Ventas
+          </div>
+          <span class="kpi-block-sub">Distribución de leads por etapa</span>
+        </div>
+        <div class="funnel-layout">
+          <!-- Izquierda: visualización del funnel -->
+          <div class="funnel-visual" id="funnel-visual">
+            <!-- render.js inyecta aquí -->
+          </div>
+          <!-- Derecha: métricas de conversión entre etapas -->
+          <div class="funnel-stats" id="funnel-stats">
+            <!-- render.js inyecta aquí -->
+          </div>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════════════════
+           BLOQUE 3 — RENDIMIENTO DE CAMPAÑAS
+      ══════════════════════════════════════════════════ -->
+      <div class="kpi-block anim anim-4">
+        <div class="kpi-block-header">
+          <div class="kpi-block-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+              <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+            </svg>
+            Rendimiento de Campañas
+          </div>
+          <span class="kpi-block-sub">Comparación entre campañas activas</span>
+        </div>
+        <div class="camp-kpi-table-wrap">
+          <table class="kpi-table" id="camp-kpi-table">
+            <thead>
+              <tr>
+                <th>Campaña</th>
+                <th>Canal</th>
+                <th>Leads</th>
+                <th>Conversiones</th>
+                <th>Conv. Rate</th>
+                <th>CPL</th>
+                <th>ROI</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="camp-kpi-tbody">
+              <!-- render.js inyecta aquí -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════════════════
+           BLOQUE 4 — RENDIMIENTO POR CANAL
+      ══════════════════════════════════════════════════ -->
+      <div class="kpi-block anim anim-5">
+        <div class="kpi-block-header">
+          <div class="kpi-block-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+              <rect x="3" y="3" width="7" height="7"/>
+              <rect x="14" y="3" width="7" height="7"/>
+              <rect x="14" y="14" width="7" height="7"/>
+              <rect x="3" y="14" width="7" height="7"/>
+            </svg>
+            Rendimiento por Canal
+          </div>
+          <span class="kpi-block-sub">Leads y conversión según medio de captación</span>
+        </div>
+        <div class="canal-grid" id="canal-grid">
+          <!-- render.js inyecta aquí -->
+        </div>
+      </div>
+
+      <!-- ══════════════════════════════════════════════════
+           BLOQUE 5 — GESTIÓN COMERCIAL
+      ══════════════════════════════════════════════════ -->
+      <div class="kpi-block anim anim-6">
+        <div class="kpi-block-header">
+          <div class="kpi-block-label">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="9" cy="7" r="4"/>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+            </svg>
+            Gestión Comercial
+          </div>
+          <span class="kpi-block-sub">Actividad del equipo de ventas</span>
+        </div>
+        <div class="comercial-layout">
+          <!-- Alertas de vendedores -->
+          <div class="comercial-alerts" id="comercial-alerts">
+            <!-- render.js inyecta aquí -->
+          </div>
+          <!-- Ranking de vendedores -->
+          <div class="vendedor-ranking" id="vendedor-ranking">
+            <!-- render.js inyecta aquí -->
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div><!-- /main-wrap -->
+</div><!-- /app-shell -->
+
+<!-- Overlays globales -->
+<div class="sb-overlay"      id="sb-overlay"      aria-hidden="true"></div>
+<div class="toast-container" id="toast-container" role="status" aria-live="polite"></div>
+
+<!-- SCRIPTS -->
+<script src="../js/font.js"></script>
+<script src="../js/auth.js"></script>
+<script src="../js/utils.js"></script>
+<script src="../js/dashboard/config.js"></script>
+<script src="../js/kpis/data.js"></script>
+<script src="../js/kpis/render.js"></script>
+<script src="../js/kpis/init.js"></script>
+</body>
+</html>

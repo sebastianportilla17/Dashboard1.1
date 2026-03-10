@@ -207,6 +207,39 @@
 }
 .toolbar .form-select:focus { border-color: var(--accent); }
 
+/* ── Fix: filter-select modo oscuro ── */
+.filter-select {
+  padding          : 6px 10px;
+  font-size        : .78rem;
+  min-width        : 130px;
+  border           : 1px solid var(--border);
+  border-radius    : 8px;
+  background       : var(--bg-card);
+  color            : var(--text-1);
+  outline          : none;
+  cursor           : pointer;
+  font-family      : 'IBM Plex Sans', sans-serif;
+  font-weight      : 500;
+  transition       : border-color .18s, background .18s, color .18s;
+  appearance       : none;
+  -webkit-appearance: none;
+  background-image : url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2.5'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 10px center;
+  padding-right    : 30px;
+}
+.filter-select:focus { border-color: var(--accent); }
+
+/* Forzar modo oscuro en el dropdown nativo */
+html.dark .filter-select {
+  color-scheme: dark;
+}
+
+.filter-select option {
+  background: var(--bg-card);
+  color      : var(--text-1);
+}
+
 @media (max-width: 640px) {
   .toolbar .form-select { min-width: 110px; font-size: .72rem; }
   .vt-btn { padding: 5px 10px; font-size: .72rem; }
